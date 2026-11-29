@@ -425,98 +425,179 @@ Use Call by Value for passing the required values to functions. Original marks m
 
 #include <stdio.h>
 
-// 1. Calculate total marks obtained
-int calculateTotal(int m1, int m2, int m3, int m4, int m5) {
-    int total = m1 + m2 + m3 + m4 + m5;
-    m1 = m2 = m3 = m4 = m5 = 0; // Local copies modified; originals remain unchanged
-    return total;
+// 1. Function to calculate total marks
+int calculateTotal(int m, int p, int c, int e, int cs) {
+    return m + p + c + e + cs;
 }
 
-// 2. Calculate overall percentage (out of 500)
-float calculateOverallPercentage(int total) {
-    float percentage = ((float)total / 500.0) * 100.0;
-    total = 0;
-    return percentage;
+// 2. Function to calculate overall percentage
+float calculatePercentage(int total, int maxTotal) {
+    return ((float)total / maxTotal) * 100;
 }
 
-// 3. Calculate average marks
-float calculateAverage(int total) {
-    float avg = (float)total / 5.0;
-    total = 0;
-    return avg;
+// 3. Function to calculate average marks
+float calculateAverage(int total, int count) {
+    return (float)total / count;
 }
 
-// 4. Find highest marks
-int findHighest(int m1, int m2, int m3, int m4, int m5) {
-    int max = m1;
-    if (m2 > max) max = m2;
-    if (m3 > max) max = m3;
-    if (m4 > max) max = m4;
-    if (m5 > max) max = m5;
-    m1 = m2 = m3 = m4 = m5 = 0;
+// 4. Function to find highest marks
+int findHighest(int m, int p, int c, int e, int cs) {
+    int max = m;
+    if (p > max) max = p;
+    if (c > max) max = c;
+    if (e > max) max = e;
+    if (cs > max) max = cs;
     return max;
 }
 
-// 5. Find lowest marks
-int findLowest(int m1, int m2, int m3, int m4, int m5) {
-    int min = m1;
-    if (m2 < min) min = m2;
-    if (m3 < min) min = m3;
-    if (m4 < min) min = m4;
-    if (m5 < min) min = m5;
-    m1 = m2 = m3 = m4 = m5 = 0;
+// 5. Function to find lowest marks
+int findLowest(int m, int p, int c, int e, int cs) {
+    int min = m;
+    if (p < min) min = p;
+    if (c < min) min = c;
+    if (e < min) min = e;
+    if (cs < min) min = cs;
     return min;
 }
 
-// 6. Calculate percentage of an individual subject (out of 100)
-float calculateSubjectPercentage(int mark) {
-    float subPerc = ((float)mark / 100.0) * 100.0;
-    mark = 0;
-    return subPerc;
+// 6. Function to calculate and print percentage of each subject
+void subjectPercentages(int m, int p, int c, int e, int cs) {
+    printf("6. Percentage in Each Subject:\n");
+    printf("   - Mathematics: %.2f%%\n", (m / 100.0) * 100);
+    printf("   - Physics: %.2f%%\n", (p / 100.0) * 100);
+    printf("   - Chemistry: %.2f%%\n", (c / 100.0) * 100);
+    printf("   - English: %.2f%%\n", (e / 100.0) * 100);
+    printf("   - Computer Science: %.2f%%\n\n", (cs / 100.0) * 100);
+}
+
+// 7. Function to display original marks
+void displayOriginalMarks(int m, int p, int c, int e, int cs) {
+    printf("7. Original Marks Obtained:\n");
+    printf("   - Mathematics: %d\n", m);
+    printf("   - Physics: %d\n", p);
+    printf("   - Chemistry: %d\n", c);
+    printf("   - English: %d\n", e);
+    printf("   - Computer Science: %d\n", cs);
 }
 
 int main() {
+    // Marks obtained by the student
     int math = 85;
     int physics = 78;
     int chemistry = 92;
     int english = 88;
     int compSci = 95;
 
-    // Performing calculations using Call by Value
-    int totalMarks = calculateTotal(math, physics, chemistry, english, compSci);
-    float overallPercentage = calculateOverallPercentage(totalMarks);
-    float averageMarks = calculateAverage(totalMarks);
-    int highestMarks = findHighest(math, physics, chemistry, english, compSci);
-    int lowestMarks = findLowest(math, physics, chemistry, english, compSci);
+    int totalSubjects = 5;
+    int maxMarksPerSubject = 100;
+    int maxTotalMarks = totalSubjects * maxMarksPerSubject;
 
-    // Display Academic Performance Summary
-    printf("--- Student Academic Performance Summary ---\n");
-    printf("Total Marks (out of 500): %d\n", totalMarks);
-    printf("Overall Percentage:       %.2f%%\n", overallPercentage);
-    printf("Average Marks:            %.2f\n", averageMarks);
-    printf("Highest Marks:            %d\n", highestMarks);
-    printf("Lowest Marks:             %d\n", lowestMarks);
-    printf("--------------------------------------------\n");
+    printf("=== Student Academic Performance Management System ===\n\n");
 
-    // 6. Display percentage of each subject
-    printf("Subject-wise Percentage:\n");
-    printf("Mathematics:              %.2f%%\n", calculateSubjectPercentage(math));
-    printf("Physics:                  %.2f%%\n", calculateSubjectPercentage(physics));
-    printf("Chemistry:                %.2f%%\n", calculateSubjectPercentage(chemistry));
-    printf("English:                  %.2f%%\n", calculateSubjectPercentage(english));
-    printf("Computer Science:         %.2f%%\n", calculateSubjectPercentage(compSci));
-    printf("--------------------------------------------\n");
+    // 1. Total marks
+    int total = calculateTotal(math, physics, chemistry, english, compSci);
+    printf("1. Total Marks Obtained: %d / %d\n", total, maxTotalMarks);
 
-    // 7. Display original marks after all calculations
-    printf("Original Subject Marks:\n");
-    printf("Mathematics:              %d\n", math);
-    printf("Physics:                  %d\n", physics);
-    printf("Chemistry:                %d\n", chemistry);
-    printf("English:                  %d\n", english);
-    printf("Computer Science:         %d\n", compSci);
+    // 2. Overall percentage
+    float percentage = calculatePercentage(total, maxTotalMarks);
+    printf("2. Overall Percentage: %.2f%%\n", percentage);
+
+    // 3. Average marks
+    float average = calculateAverage(total, totalSubjects);
+    printf("3. Average Marks: %.2f\n", average);
+
+    // 4. Highest marks
+    int highest = findHighest(math, physics, chemistry, english, compSci);
+    printf("4. Highest Marks: %d\n", highest);
+
+    // 5. Lowest marks
+    int lowest = findLowest(math, physics, chemistry, english, compSci);
+    printf("5. Lowest Marks: %d\n\n", lowest);
+
+    // 6. Percentage of each subject
+    subjectPercentages(math, physics, chemistry, english, compSci);
+
+    // 7. Display original marks
+    displayOriginalMarks(math, physics, chemistry, english, compSci);
 
     return 0;
 }
+===============================================================================================================
+PYTHON
+-------------------
+# 1. Function to calculate total marks
+def calculate_total(marks_dict):
+    return sum(marks_dict.values())
+
+# 2. Function to calculate overall percentage
+def calculate_percentage(total, max_total):
+    return (total / max_total) * 100
+
+# 3. Function to calculate average marks
+def calculate_average(total, count):
+    return total / count
+
+# 4. Function to find highest marks
+def find_highest(marks_dict):
+    return max(marks_dict.values())
+
+# 5. Function to find lowest marks
+def find_lowest(marks_dict):
+    return min(marks_dict.values())
+
+# 6. Function to calculate and print percentage of each subject
+def subject_percentages(marks_dict):
+    print("6. Percentage in Each Subject:")
+    for subject, marks in marks_dict.items():
+        perc = (marks / 100) * 100
+        print(f"   - {subject}: {perc:.2f}%")
+    print()
+
+# 7. Function to display original marks
+def display_original_marks(marks_dict):
+    print("7. Original Marks Obtained:")
+    for subject, marks in marks_dict.items():
+        print(f"   - {subject}: {marks}")
+
+# --- Main Program ---
+student_marks = {
+    "Mathematics": 85,
+    "Physics": 78,
+    "Chemistry": 92,
+    "English": 88,
+    "Computer Science": 95
+}
+
+total_subjects = len(student_marks)
+max_total_marks = total_subjects * 100
+
+print("=== Student Academic Performance Management System ===\n")
+
+# 1. Total marks
+total = calculate_total(student_marks)
+print(f"1. Total Marks Obtained: {total} / {max_total_marks}")
+
+# 2. Overall percentage
+percentage = calculate_percentage(total, max_total_marks)
+print(f"2. Overall Percentage: {percentage:.2f}%")
+
+# 3. Average marks
+average = calculate_average(total, total_subjects)
+print(f"3. Average Marks: {average:.2f}")
+
+# 4. Highest marks
+highest = find_highest(student_marks)
+print(f"4. Highest Marks: {highest}")
+
+# 5. Lowest marks
+lowest = find_lowest(student_marks)
+print(f"5. Lowest Marks: {lowest}\n")
+
+# 6. Percentage of each subject
+subject_percentages(student_marks)
+
+# 7. Display original marks
+display_original_marks(student_marks)
 ===============================================================================================================
 Question 4: Hotel Reservation and Billing System
 Write a C program to develop a Hotel Reservation and Billing System using Call by Value. A customer books a hotel room with the following details:
