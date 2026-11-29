@@ -1,0 +1,193 @@
+
+1. Unpack Tuple with Arbitrary Elements (* Operator)
+
+Question: Write a Python program to unpack the first element, last element, and all middle elements of a tuple into separate variables.
+python
+data = (10, 20, 30, 40, 50)
+first, *middle, last = data
+print(f"First: {first}, Middle: {middle}, Last: {last}")
+Use code with caution.
+
+2. Add or Remove an Item from a Tuple
+
+Question: Since tuples are immutable, write a Python program to convert a tuple into a list, add a new item "Python", remove an existing item, and convert it back into a tuple.
+python
+t = ("C", "Java", "HTML")
+temp = list(t)
+temp.append("Python")
+temp.remove("HTML")
+t = tuple(temp)
+print("Updated Tuple:", t)
+Use code with caution.
+
+3. Find Repeated Items in a Tuple
+
+Question: Write a Python program to find and print all elements that appear more than once in a tuple.
+python
+t = (2, 4, 5, 2, 6, 4, 8, 2)
+repeated = tuple(set(x for x in t if t.count(x) > 1))
+print("Repeated Items:", repeated)
+Use code with caution.
+
+4. Reverse a Tuple Without Using reversed()
+
+Question: Write a Python program to reverse the elements of a tuple using slicing.
+python
+t = (10, 20, 30, 40, 50)
+rev_t = t[::-1]
+print("Reversed Tuple:", rev_t)
+Use code with caution.
+
+5. Sort a List of Tuples by the Second Element
+
+Question: Write a Python program to sort a list of (student_name, marks) tuples in descending order based on their marks.
+python
+records = [("Amit", 78), ("Riya", 92), ("Karan", 85)]
+sorted_records = sorted(records, key=lambda x: x[1], reverse=True)
+print("Sorted by Marks:", sorted_records)
+Use code with caution.
+
+6. Convert a List of Tuples into a Dictionary
+
+Question: Write a Python program to convert a list of (key, value) tuples into a Python dictionary.
+python
+pairs = [("id", 101), ("name", "Neha"), ("course", "BCA")]
+result_dict = dict(pairs)
+print("Dictionary:", result_dict)
+Use code with caution.
+
+7. Element-Wise Sum of Two Tuples
+
+Question: Write a Python program to compute the element-wise sum of two equal-length numeric tuples and return the result as a new tuple.
+python
+t1 = (1, 2, 3, 4)
+t2 = (5, 6, 7, 8)
+sum_tuple = tuple(a + b for a, b in zip(t1, t2))
+print("Element-wise Sum:", sum_tuple)  # Output: (6, 8, 10, 12)
+Use code with caution.
+
+8. Check if All Elements in a Tuple are Identical
+
+Question: Write a Python program to check whether all items inside a tuple have the exact same value.
+python
+t = (5, 5, 5, 5)
+all_same = len(set(t)) <= 1
+print("All Elements Same:", all_same)
+Use code with caution.
+
+9. Remove Empty Tuples from a List of Tuples
+
+Question: Write a Python program to filter out all empty tuples () from a given list of tuples.
+python
+data = [(), ('a', 'b'), (), ('c', 'd', 'e'), ()]
+cleaned = [t for t in data if t]
+print("Without Empty Tuples:", cleaned)
+Use code with caution.
+
+10. Unzip a List of Tuples into Individual Lists
+
+Question: Write a Python program to unzip a list of (x, y) coordinate tuples into two separate tuples of all x values and all y values.
+python
+coords = [(1, 2), (3, 4), (5, 6)]
+x_vals, y_vals = zip(*coords)
+print("X values:", x_vals, "| Y values:", y_vals)
+Use code with caution.
+
+11. Find Index of Second Occurrence in a Tuple
+
+Question: Write a Python program to find the index of the second occurrence of a given element in a tuple.
+python
+t = (10, 20, 30, 20, 40, 20)
+target = 20
+first_idx = t.index(target)
+second_idx = t.index(target, first_idx + 1)
+print("Second Occurrence Index:", second_idx)  # Output: 3
+Use code with caution.
+
+12. Count Elements in a List Until a Tuple is Encountered
+
+Question: Write a Python program to count how many elements appear in a list before encountering a tuple item.
+python
+items = [10, 20, "Hello", 30, (40, 50), 60]
+count = 0
+for item in items:
+    if isinstance(item, tuple):
+        break
+    count += 1
+print("Count before tuple:", count)  # Output: 4
+Use code with caution.
+
+13. Convert Tuple of Integers into a Single Integer
+
+Question: Write a Python program to combine a tuple of single-digit positive integers (1, 2, 3, 4) into a single integer 1234.
+python
+digits = (1, 2, 3, 4)
+num = int("".join(map(str, digits)))
+print("Combined Integer:", num)
+Use code with caution.
+
+14. Check if a Tuple is a Subset of Another Tuple
+
+Question: Write a Python program to check if all elements of tuple t1 are present inside tuple t2.
+python
+t1 = (2, 4)
+t2 = (1, 2, 3, 4, 5)
+is_sub = set(t1).issubset(set(t2))
+print("Is Subset:", is_sub)
+Use code with caution.
+
+15. Swap Two Tuples in Python
+
+Question: Write a Python program to swap the contents of two tuples without using a third temporary variable.
+python
+t1 = (11, 22)
+t2 = (99, 88)
+t1, t2 = t2, t1
+print("t1:", t1, "| t2:", t2)
+Use code with caution.
+
+16. Average Value of Numbers in a Tuple of Tuples
+
+Question: Write a Python program to calculate the average of numbers for each inner tuple inside a nested tuple.
+python
+nums = ((10, 20, 30), (40, 50, 60), (70, 80, 90))
+averages = [sum(sub) / len(sub) for sub in nums]
+print("Averages:", averages)  # Output: [20.0, 50.0, 80.0]
+Use code with caution.
+
+17. Flatten a Tuple of Tuples into a Single Tuple
+
+Question: Write a Python program to flatten a nested tuple of tuples into a single one-dimensional tuple.
+python
+nested = ((1, 2), (3, 4), (5, 6))
+flat = tuple(item for sub in nested for item in sub)
+print("Flattened Tuple:", flat)
+Use code with caution.
+
+18. Find Maximum and Minimum in a Tuple of Strings by Length
+
+Question: Write a Python program to find the longest and shortest string inside a tuple of words.
+python
+words = ("Python", "AI", "DataScience", "SQL")
+longest = max(words, key=len)
+shortest = min(words, key=len)
+print(f"Longest: {longest} | Shortest: {shortest}")
+Use code with caution.
+
+19. Check if Any Element in a Tuple Satisfies a Condition
+
+Question: Write a Python program using any() to check if a tuple contains at least one negative number.
+python
+nums = (12, 45, -3, 19, 8)
+has_negative = any(x < 0 for x in nums)
+print("Contains Negative:", has_negative)
+Use code with caution.
+
+20. Pair Elements from Two Tuples Using zip()
+
+Question: Given two tuples names and ages, create a tuple of (name, age) pairs only for people aged 18 or older.
+python
+names = ("Rohan", "Ananya", " Kabir", "Meera")
+ages = (17, 21, 16, 19)
+adults = tuple((n, a) for n, a in zip(names, ages) if a >= 18)
+print("Adults:", adults)
