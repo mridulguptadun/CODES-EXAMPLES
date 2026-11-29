@@ -1,0 +1,260 @@
+1. Reverse Words in a Sentence
+Question: Write a Python program to reverse the order of words in a given sentence while keeping the words themselves intact.
+
+sentence = "Python is very easy to learn"
+reversed_sentence = " ".join(sentence.split()[::-1])
+print(reversed_sentence)  # Output: learn to easy very is Python
+=======================================================================================================================
+
+2. Check Palindrome (Ignoring Case & Spaces)
+Question: Write a Python program to check if a given phrase is a palindrome by ignoring spaces and letter casing.
+
+text = "Nurses Run"
+cleaned = text.replace(" ", "").lower()
+is_palindrome = cleaned == cleaned[::-1]
+print("Is Palindrome:", is_palindrome)  # Output: True
+=======================================================================================================================
+
+3. Remove Duplicate Characters
+Question: Write a Python program to remove all duplicate characters from a string while preserving the original order of characters.
+
+text = "programming"
+result = ""
+for char in text:
+    if char not in result:
+        result += char
+print("Without duplicates:", result)  # Output: progamin
+=======================================================================================================================
+
+4. Swap Case Without Built-in swapcase()
+Question: Write a Python program to convert uppercase letters to lowercase and lowercase letters to uppercase without using the built-in swapcase() method.
+
+text = "PyThOn 3.12"
+swapped = "".join([c.lower() if c.isupper() else c.upper() for c in text])
+print("Swapped case:", swapped)  # Output: pYtHoN 3.12
+=======================================================================================================================
+
+5. Extract Middle Three Characters
+Question: Write a Python program to extract the middle three characters from an odd-length string (length >= 5).
+
+text = "Developer"
+mid = len(text) // 2
+print("Middle 3 chars:", text[mid-1:mid+2])  # Output: elo
+=======================================================================================================================
+
+6. Check if Two Strings are Anagrams
+Question: Write a Python program to check whether two given strings are anagrams of each other (contain the exact same characters in a different order).
+
+s1 = "listen"
+s2 = "silent"
+is_anagram = sorted(s1.lower()) == sorted(s2.lower())
+print("Are Anagrams:", is_anagram)  # Output: True
+=======================================================================================================================
+
+7. Find the First Non-Repeating Character
+Question: Write a Python program to find the first character in a string that does not repeat anywhere else in the string.
+
+text = "swiss"
+for char in text:
+    if text.count(char) == 1:
+        print("First non-repeating:", char)  # Output: w
+        break
+=======================================================================================================================
+
+8. Count Vowels, Consonants, Digits & Special Characters
+Question: Write a Python program to count the total number of vowels, consonants, digits, and special characters in a given string.
+
+text = "Hello@2026!"
+vowels = "aeiouAEIOU"
+v = c = d = sp = 0
+
+for ch in text:
+    if ch.isalpha():
+        if ch in vowels:
+            v += 1
+        else:
+            c += 1
+    elif ch.isdigit():
+        d += 1
+    else:
+        sp += 1
+
+print(f"Vowels: {v}, Consonants: {c}, Digits: {d}, Special: {sp}")
+=======================================================================================================================
+
+9. Find the Most Frequent Character
+Question: Write a Python program to find the character that appears the maximum number of times in a string.
+
+text = "success"
+most_freq = max(set(text), key=text.count)
+print(f"Most frequent: '{most_freq}' ({text.count(most_freq)} times)")
+=======================================================================================================================
+
+10. Check Pangram String
+Question: Write a Python program to check if a sentence is a pangram (contains every letter of the English alphabet at least once).
+
+import string
+sentence = "The quick brown fox jumps over the lazy dog"
+alphabet = set(string.ascii_lowercase)
+is_pangram = alphabet.issubset(set(sentence.lower()))
+print("Is Pangram:", is_pangram)  # Output: True
+=======================================================================================================================
+
+11. Title Case Without Built-in title()
+Question: Write a Python program to capitalize the first letter of every word in a sentence without using .title().
+
+sentence = "welcome to python programming"
+capitalized = " ".join([word.capitalize() for word in sentence.split()])
+print(capitalized)  # Output: Welcome To Python Programming
+=======================================================================================================================
+
+12. Mask Sensitive Data (Credit Card / Phone)
+Question: Write a Python program to mask all characters of a 16-digit card number except the last 4 digits with asterisks (*).
+
+card_number = "4532015112830366"
+masked = "*" * (len(card_number) - 4) + card_number[-4:]
+print("Masked Card:", masked)  # Output: ************0366
+=======================================================================================================================
+
+13. Convert CamelCase to snake_case
+Question: Write a Python program to convert a CamelCase variable name into snake_case.
+
+camel = "userFirstName"
+snake = ""
+for char in camel:
+    if char.isupper():
+        snake += "_" + char.lower()
+    else:
+        snake += char
+print("snake_case:", snake.lstrip("_"))  # Output: user_first_name
+=======================================================================================================================
+
+14. Basic String Compression (Run-Length Encoding)
+Question: Write a Python program to compress a string using counts of repeated consecutive characters (e.g., "aaabbc" becomes "a3b2c1").
+
+text = "aaabbc"
+compressed = ""
+count = 1
+
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
+        count += 1
+    else:
+        compressed += text[i - 1] + str(count)
+        count = 1
+compressed += text[-1] + str(count)
+print("Compressed:", compressed)  # Output: a3b2c1
+=======================================================================================================================
+
+15. Find the Longest Word in a Sentence
+Question: Write a Python program to find and print the longest word and its length from a given sentence.
+
+sentence = "Artificial Intelligence is transforming the world"
+words = sentence.split()
+longest = max(words, key=len)
+print(f"Longest word: '{longest}' (Length: {len(longest)})")
+=======================================================================================================================
+
+16. Check String Rotation
+Question: Write a Python program to check if one string is a rotation of another string (e.g., "waterbottle" and "erbottlewat").
+
+s1 = "waterbottle"
+s2 = "erbottlewat"
+is_rotation = len(s1) == len(s2) and s2 in (s1 + s1)
+print("Is Rotation:", is_rotation)  # Output: True
+=======================================================================================================================
+
+17. Find All Occurrences of a Substring (Case-Insensitive)
+Question: Write a Python program to find all starting indices of a substring inside a main string, ignoring case.
+
+text = "Python is fun. python is powerful. PYTHON is everywhere."
+sub = "python"
+indices = []
+start = 0
+
+while True:
+    idx = text.lower().find(sub.lower(), start)
+    if idx == -1:
+        break
+    indices.append(idx)
+    start = idx + 1
+
+print("Found at indices:", indices)  # Output: [0, 15, 35]
+=======================================================================================================================
+
+18. Remove Punctuation from a String
+Question: Write a Python program to strip all punctuation marks from a given sentence using str.translate().
+
+import string
+text = "Hello! How are you doing today? Let's code."
+clean_text = text.translate(str.maketrans("", "", string.punctuation))
+print("Clean text:", clean_text)
+=======================================================================================================================
+
+19. Reverse Each Word Individually
+Question: Write a Python program to reverse every individual word in a sentence while keeping the word order unchanged.
+
+sentence = "Code every single day"
+result = " ".join([word[::-1] for word in sentence.split()])
+print(result)  # Output: edoC yreve elgnis yad
+=======================================================================================================================
+
+20. Check Balanced Parentheses
+Question: Write a Python program to verify whether the parentheses ( and ) in a given expression are properly balanced.
+expr = "((a + b) * (c - d))"
+count = 0
+balanced = True
+
+for ch in expr:
+    if ch == "(":
+        count += 1
+    elif ch == ")":
+        count -= 1
+    if count < 0:
+        balanced = False
+        break
+
+print("Balanced:", balanced and count == 0)  # Output: True
+=======================================================================================================================
+
+21. Extract Domain Name from Email
+Question: Write a Python program to extract the username and domain name separately from a given email address.
+
+email = "rahul.sharma@techcorp.in"
+username, domain = email.split("@")
+print(f"Username: {username} | Domain: {domain}")
+=======================================================================================================================
+
+22. Find Common Characters Between Two Strings
+Question: Write a Python program to find all unique common characters shared between two strings, sorted alphabetically.
+
+s1 = "developer"
+s2 = "designer"
+common = sorted(list(set(s1) & set(s2)))
+print("Common characters:", common)  # Output: ['d', 'e', 'r']
+=======================================================================================================================
+
+23. Sum of All Numbers Embedded in a String
+Question: Write a Python program to extract all multi-digit numbers present inside a mixed alphanumeric string and calculate their sum.
+
+import re
+text = "Order 12 costs 450 rupees and shipping is 50"
+numbers = [int(num) for num in re.findall(r'\d+', text)]
+print("Total Sum:", sum(numbers))  # Output: 512
+=======================================================================================================================
+
+24. Word Frequency Dictionary
+Question: Write a Python program to count how many times each word appears in a paragraph (case-insensitive) and store the result in a dictionary.
+
+paragraph = "Data is the new oil and data drives decisions"
+words = paragraph.lower().split()
+freq = {word: words.count(word) for word in set(words)}
+print(freq)
+=======================================================================================================================
+
+25. Generate All Substrings of a String
+Question: Write a Python program to generate and print all possible non-empty substrings of a short string.
+
+text = "ABC"
+substrings = [text[i:j] for i in range(len(text)) for j in range(i + 1, len(text) + 1)]
+print("All Substrings:", substrings)  # Output: ['A', 'AB', 'ABC', 'B', 'BC', 'C']
