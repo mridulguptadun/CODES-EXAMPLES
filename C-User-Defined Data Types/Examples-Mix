@@ -1,0 +1,350 @@
+1. Define an enum for days of the week and print the integer value of FRIDAY.
+
+#include <stdio.h>
+enum Week { SUN, MON, TUE, WED, THU, FRI, SAT };
+
+int main() {
+    enum Week today = FRI;
+    printf("Friday index = %d\n", today);
+    return 0;
+}
+=========================================================================================
+
+2. Assign custom starting values to months (JAN = 1) and print AUG.
+
+#include <stdio.h>
+enum Month { JAN = 1, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC };
+
+int main() {
+    enum Month m = AUG;
+    printf("August is month number %d\n", m);
+    return 0;
+}
+=========================================================================================
+
+3. Use an enum with a switch-case statement to simulate a traffic light system.
+
+#include <stdio.h>
+enum TrafficLight { RED, YELLOW, GREEN };
+
+int main() {
+    enum TrafficLight signal = GREEN;
+    switch (signal) {
+        case RED:    printf("Stop!\n"); break;
+        case YELLOW: printf("Get Ready!\n"); break;
+        case GREEN:  printf("Go!\n"); break;
+    }
+    return 0;
+}
+=========================================================================================
+
+4. Create a boolean type using enum and check if a number is even.
+
+#include <stdio.h>
+enum Boolean { FALSE, TRUE };
+
+enum Boolean isEven(int n) {
+    return (n % 2 == 0) ? TRUE : FALSE;
+}
+
+int main() {
+    if (isEven(14) == TRUE) printf("Number is Even\n");
+    else printf("Number is Odd\n");
+    return 0;
+}
+=========================================================================================
+
+5. Use enum to represent compass directions and print movement instructions.
+
+#include <stdio.h>
+enum Direction { NORTH, SOUTH, EAST, WEST };
+
+void move(enum Direction dir) {
+    if (dir == NORTH) printf("Moving Up\n");
+    else if (dir == SOUTH) printf("Moving Down\n");
+    else if (dir == EAST) printf("Moving Right\n");
+    else printf("Moving Left\n");
+}
+
+int main() {
+    move(EAST);
+    return 0;
+}
+=========================================================================================
+
+6. Define an enum for difficulty levels with custom point multipliers.
+
+#include <stdio.h>
+enum Difficulty { EASY = 10, MEDIUM = 25, HARD = 50 };
+
+int main() {
+    int baseScore = 100;
+    enum Difficulty level = HARD;
+    printf("Final Score = %d\n", baseScore + level);
+    return 0;
+}
+=========================================================================================
+
+7. Loop through all values of an enum representing working days.
+
+#include <stdio.h>
+enum WorkDay { MONDAY = 1, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY };
+
+int main() {
+    for (int d = MONDAY; d <= FRIDAY; d++) {
+        printf("Workday %d\n", d);
+    }
+    return 0;
+}
+=========================================================================================
+
+8. Use enum to return operation status codes from a division function.
+
+#include <stdio.h>
+enum Status { SUCCESS = 0, DIV_BY_ZERO = -1 };
+
+enum Status safeDivide(int a, int b, float *result) {
+    if (b == 0) return DIV_BY_ZERO;
+    *result = (float)a / b;
+    return SUCCESS;
+}
+
+int main() {
+    float ans;
+    if (safeDivide(10, 0, &ans) == DIV_BY_ZERO) {
+        printf("Error: Cannot divide by zero!\n");
+    }
+    return 0;
+}
+=========================================================================================
+
+Part 2: Union (union) Questions (Questions 9–14)
+
+9. Declare a union with int, float, and char, and print its total memory size.
+
+#include <stdio.h>
+union Sample {
+    int a;
+    float b;
+    char c;
+};
+
+int main() {
+    union Sample s;
+    printf("Size of union = %lu bytes\n", sizeof(s));
+    return 0;
+}
+=========================================================================================
+
+10. Demonstrate how assigning a new member overwrites the previous member in a union.
+
+#include <stdio.h>
+union Item {
+    int code;
+    float price;
+};
+
+int main() {
+    union Item x;
+    x.code = 101;
+    printf("Code = %d\n", x.code);
+
+    x.price = 49.99; // Overwrites code
+    printf("Price = %.2f\n", x.price);
+    return 0;
+}
+=========================================================================================
+
+11. Compare the memory size of a struct and a union having identical members.
+
+#include <stdio.h>
+struct StructDemo {
+    int i;
+    double d;
+    char c;
+};
+
+union UnionDemo {
+    int i;
+    double d;
+    char c;
+};
+
+int main() {
+    printf("Struct size = %lu bytes\n", sizeof(struct StructDemo));
+    printf("Union size  = %lu bytes\n", sizeof(union UnionDemo));
+    return 0;
+}
+=========================================================================================
+
+12. Store either a student's roll number or grade using a union and print it.
+
+#include <stdio.h>
+union StudentID {
+    int rollNo;
+    char grade;
+};
+
+int main() {
+    union StudentID id;
+    id.rollNo = 42;
+    printf("Roll No: %d\n", id.rollNo);
+
+    id.grade = 'A';
+    printf("Grade: %c\n", id.grade);
+    return 0;
+}
+=========================================================================================
+
+13. Inspect the individual bytes of a 4-byte integer using a union.
+
+#include <stdio.h>
+union ByteInspector {
+    int number;
+    unsigned char bytes;
+};
+
+int main() {
+    union ByteInspector data;
+    data.number = 0x12345678;
+    for (int i = 0; i < 4; i++) {
+        printf("Byte %d: 0x%X\n", i, data.bytes[i]);
+    }
+    return 0;
+}
+=========================================================================================
+
+14. Create an array of union elements to store mixed data types.
+
+#include <stdio.h>
+union Value {
+    int i;
+    float f;
+};
+
+int main() {
+    union Value arr;
+    arr.i = 25;
+    arr.f = 3.14;
+
+    printf("arr = %d, arr = %.2f\n", arr.i, arr.f);
+    return 0;
+}
+=========================================================================================
+
+15. Use typedef with enum to create a clean LightState type.
+
+#include <stdio.h>
+typedef enum { OFF, ON } LightState;
+
+int main() {
+    LightState bedroom = ON;
+    printf("Bedroom light is %s\n", bedroom == ON ? "ON" : "OFF");
+    return 0;
+}
+=========================================================================================
+
+16. Use typedef with union to create a Number type holding int or double.
+
+#include <stdio.h>
+typedef union {
+    int intVal;
+    double doubleVal;
+} Number;
+
+int main() {
+    Number n;
+    n.doubleVal = 99.95;
+    printf("Value = %.2lf\n", n.doubleVal);
+    return 0;
+}
+=========================================================================================
+
+17. Build a Tagged Union (struct + enum + union) to safely store and print different data types.
+
+#include <stdio.h>
+typedef enum { TYPE_INT, TYPE_FLOAT } DataType;
+
+typedef struct {
+    DataType type;
+    union {
+        int i;
+        float f;
+    } value;
+} SafeData;
+
+void printData(SafeData d) {
+    if (d.type == TYPE_INT) printf("Integer: %d\n", d.value.i);
+    else printf("Float: %.2f\n", d.value.f);
+}
+
+int main() {
+    SafeData d1 = {TYPE_INT, .value.i = 50};
+    SafeData d2 = {TYPE_FLOAT, .value.f = 12.75};
+    printData(d1);
+    printData(d2);
+    return 0;
+}
+=========================================================================================
+
+18. Store payment details (either Cash amount or Card last 4 digits) using struct, enum, and union.
+
+#include <stdio.h>
+typedef enum { CASH, CARD } PayMode;
+
+typedef struct {
+    PayMode mode;
+    union {
+        float cashAmount;
+        int cardLast4;
+    } info;
+} Payment;
+
+int main() {
+    Payment p = {CARD, .info.cardLast4 = 4821};
+    if (p.mode == CARD) printf("Paid via Card ending in %d\n", p.info.cardLast4);
+    else printf("Paid Cash: %.2f\n", p.info.cashAmount);
+    return 0;
+}
+=========================================================================================
+
+19. Represent a temperature sensor reading in either Celsius (int) or Fahrenheit (float) using typedef.
+
+#include <stdio.h>
+typedef enum { CELSIUS, FAHRENHEIT } Unit;
+
+typedef struct {
+    Unit unit;
+    union {
+        int c;
+        float f;
+    } temp;
+} Sensor;
+
+int main() {
+    Sensor s = {FAHRENHEIT, .temp.f = 98.6};
+    if (s.unit == CELSIUS) printf("Temp: %d C\n", s.temp.c);
+    else printf("Temp: %.1f F\n", s.temp.f);
+    return 0;
+}
+=========================================================================================
+
+20. Pass a typedef enum to a function to calculate shipping cost based on delivery speed.
+
+#include <stdio.h>
+typedef enum { STANDARD, EXPRESS, OVERNIGHT } ShippingType;
+
+float getShippingCost(ShippingType type) {
+    switch (type) {
+        case STANDARD:  return 50.0;
+        case EXPRESS:   return 120.0;
+        case OVERNIGHT: return 250.0;
+        default:        return 0.0;
+    }
+}
+
+int main() {
+    ShippingType order = EXPRESS;
+    printf("Shipping Cost = Rs. %.2f\n", getShippingCost(order));
+    return 0;
+}
