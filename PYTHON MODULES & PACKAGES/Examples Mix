@@ -1,0 +1,279 @@
+1. Hypotenuse Calculator (math)
+Question: Ek right-angled triangle ke two sides (base aur height) user se lekar math module ki madad se hypotenuse calculate karein.
+
+import math
+base = 3
+height = 4
+hypotenuse = math.hypot(base, height)
+print("Hypotenuse:", hypotenuse)  # Output: 5.0
+=========================================================================================================
+
+2. Random OTP Generator (random)
+Question: random module ka use karke 6-digit ka ek random OTP generate karein.
+
+import random
+otp = random.randint(100000, 999999)
+print("Your 6-digit OTP is:", otp)
+=========================================================================================================
+
+3. Random Password Generator (random & string)
+Question: random aur string modules ka use karke 8 characters ka ek strong password banayein jisme letters, digits aur special symbols hon.
+
+import random
+import string
+chars = string.ascii_letters + string.digits + string.punctuation
+password = ''.join(random.choices(chars, k=8))
+print("Generated Password:", password)
+=========================================================================================================
+
+4. Current Date & Custom Formatting (datetime)
+Question: Aaj ki date aur time print karein, aur use DD-MM-YYYY HH:MM format mein display karein.
+
+from datetime import datetime
+now = datetime.now()
+formatted_date = now.strftime("%d-%m-%Y %H:%M")
+print("Current Date & Time:", formatted_date)
+=========================================================================================================
+
+5. Days Until New Year (datetime)
+Question: Aaj ki date se agle saal ke 1st January tak kitne din bache hain, calculate karein.
+
+from datetime import date
+today = date.today()
+next_year = date(today.year + 1, 1, 1)
+days_left = (next_year - today).days
+print("Days left for New Year:", days_left)
+=========================================================================================================
+
+6. List Only .py Files in Current Directory (os)
+Question: os module ka use karke current folder mein maujood sirf .py extension wali files ke naam print karein.
+
+import os
+files = os.listdir('.')
+py_files = [f for f in files if f.endswith('.py')]
+print("Python files:", py_files)
+=========================================================================================================
+
+7. Check & Create Directory (os)
+Question: Check karein ki "backup_data" naam ka folder exist karta hai ya nahi. Agar nahi, toh use create karein.
+
+import os
+folder_name = "backup_data"
+if not os.path.exists(folder_name):
+    os.mkdir(folder_name)
+    print(f"'{folder_name}' created successfully.")
+else:
+    print(f"'{folder_name}' already exists.")
+=========================================================================================================
+
+8. Python Version & Platform Info (sys)
+Question: sys module ka use karke apne system ka Python version aur operating system platform print karein.
+
+import sys
+print("Python Version:", sys.version)
+print("Platform:", sys.platform)
+=========================================================================================================
+
+9. Create & Use a Temperature Converter Module
+Question: temp_converter.py naam ka module banayein jisme Celsius ko Fahrenheit aur Fahrenheit ko Celsius mein badalne ke functions hon, aur doosri file mein import karein.
+
+# File: temp_converter.py
+def c_to_f(celsius):
+    return (celsius * 9/5) + 32
+
+def f_to_c(fahrenheit):
+    return (fahrenheit - 32) * 5/9
+
+# File: main.py
+import temp_converter as tc
+
+print("37°C in F:", tc.c_to_f(37))
+print("98.6°F in C:", tc.f_to_c(98.6))
+=========================================================================================================
+
+10. Specific Function Import with Alias
+Question: Upar banaye gaye temp_converter module se sirf c_to_f function ko to_fahrenheit alias ke saath import karein.
+
+# File: app.py
+from temp_converter import c_to_f as to_fahrenheit
+
+print("100°C in F:", to_fahrenheit(100))
+=========================================================================================================
+
+11. Using __name__ == "__main__"
+Question: Ek module calc.py likhein jisme multiply(a, b) function ho, aur ek test print statement ho jo sirf tab chale jab calc.py directly run ho (import karne par nahi).
+
+# File: calc.py
+def multiply(a, b):
+    return a * b
+
+if __name__ == "__main__":
+    print("Testing multiply directly:", multiply(4, 5))
+
+# File: test.py
+import calc  # Yeh line run karne par "Testing multiply directly" print nahi hoga
+print(calc.multiply(3, 6))  # Output: 18
+=========================================================================================================
+
+12. Inspecting Module Attributes (dir())
+Question: json module ke andar kaun-kaun se functions aur attributes available hain, unki list print karein.
+
+import json
+attributes = [item for item in dir(json) if not item.startswith("__")]
+print("JSON module methods:", attributes)
+=========================================================================================================
+
+13. Handling ModuleNotFoundError
+Question: Ek aisa code likhein jo kisi non-existent module ko import karne ki koshish kare aur error aane par program crash hone ke bajay user-friendly message de.
+
+try:
+    import nonexistent_library
+except ModuleNotFoundError:
+    print("Error: Yeh module install nahi hai. Kripya 'pip install' ka use karein.")
+=========================================================================================================
+
+14. Dynamic Module Importing (importlib)
+Question: User se module ka naam string input ke roop mein lein (jaise "math") aur importlib ki madad se use dynamically import karein.
+
+import importlib
+mod_name = "math"
+math_mod = importlib.import_module(mod_name)
+print("Square root of 81:", math_mod.sqrt(81))
+=========================================================================================================
+
+15. Reloading a Modified Module (importlib.reload)
+Question: Agar kisi module mein runtime par changes kiye gaye hain, toh Python mein use dobara kaise reload karte hain? Code likhein.
+
+import importlib
+import temp_converter
+
+# Maan lijiye temp_converter.py mein koi change hua hai
+importlib.reload(temp_converter)
+print("Module reloaded successfully!")
+=========================================================================================================
+
+16. Basic Package Creation (__init__.py)
+Question: geometry naam ka ek package banayein jisme circle.py (area calculate karne ke liye) aur rectangle.py (area calculate karne ke liye) modules hon.
+
+# Folder structure:
+# geometry/
+#   ├── __init__.py
+#   ├── circle.py
+#   └── rectangle.py
+
+# File: geometry/circle.py
+def area(r):
+    return 3.14 * r * r
+
+# File: geometry/rectangle.py
+def area(l, w):
+    return l * w
+
+# File: main.py
+from geometry import circle, rectangle
+
+print("Circle Area:", circle.area(5))
+print("Rectangle Area:", rectangle.area(4, 6))
+=========================================================================================================
+
+17. Exposing Functions in __init__.py
+Question: geometry/__init__.py ko aise configure karein ki user bina submodule ka naam likhe directly geometry.circle_area(5) call kar sake.
+
+# File: geometry/__init__.py
+from .circle import area as circle_area
+from .rectangle import area as rect_area
+
+# File: main.py
+import geometry
+
+print("Circle Area:", geometry.circle_area(5))
+print("Rectangle Area:", geometry.rect_area(4, 6))
+=========================================================================================================
+
+18. Controlling from package import * using __all__
+Question: Ek package my_pkg mein 3 modules hain (mod1.py, mod2.py, mod3.py). __all__ ka use karke restrict karein ki from my_pkg import * karne par sirf mod1 aur mod2 hi import hon.
+
+# File: my_pkg/__init__.py
+__all__ = ["mod1", "mod2"]
+
+# File: main.py
+from my_pkg import *
+# Ab sirf mod1 aur mod2 accessible honge, mod3 nahi.
+=========================================================================================================
+
+19. Nested Sub-Packages
+Question: Ek nested package school/students/attendance.py banayein aur uske function mark_present(name) ko root directory se import karke call karein.
+
+# File: school/students/attendance.py
+def mark_present(name):
+    return f"{name} is marked present."
+
+# File: main.py
+from school.students.attendance import mark_present
+
+print(mark_present("Aarav"))
+=========================================================================================================
+
+20. Relative Imports Inside a Package
+Question: ecommerce/orders.py ke andar se sibling module ecommerce/payment.py ke verify_payment() function ko relative import ka use karke call karein.
+
+# File: ecommerce/payment.py
+def verify_payment():
+    return True
+
+# File: ecommerce/orders.py
+from .payment import verify_payment
+
+def place_order():
+    if verify_payment():
+        print("Order placed successfully!")
+=========================================================================================================
+
+21. Dictionary to JSON String & Back (json)
+Question: Ek Python dictionary ko formatted JSON string mein convert karein aur phir wapas dictionary mein parse karein.
+
+import json
+student = {"name": "Rohan", "age": 21, "skills": ["Python", "SQL"]}
+json_str = json.dumps(student, indent=4)
+print("JSON String:\n", json_str)
+
+parsed_dict = json.loads(json_str)
+print("Student Name:", parsed_dict["name"])
+=========================================================================================================
+
+22. Word Frequency Counter (collections.Counter)
+Question: collections module ke Counter class ka use karke ek sentence mein har word kitni baar aaya hai, count karein.
+
+from collections import Counter
+text = "python is easy and python is powerful"
+words = text.split()
+word_counts = Counter(words)
+print("Word Frequencies:", dict(word_counts))
+=========================================================================================================
+
+23. Mean, Median & Standard Deviation (statistics)
+Question: Ek list of numbers ka mean, median, aur standard deviation statistics module se calculate karein.
+
+import statistics
+scores = [78, 85, 92, 88, 76, 95, 89]
+print("Mean:", round(statistics.mean(scores), 2))
+print("Median:", statistics.median(scores))
+print("Std Dev:", round(statistics.stdev(scores), 2))
+=========================================================================================================
+
+24. Find All Emails from Text (re - Regular Expressions)
+Question: re module ka use karke ek paragraph mein se saare valid email addresses extract karein.
+
+import re
+text = "Contact us at support@example.com or sales_team@company.org for help."
+emails = re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', text)
+print("Extracted Emails:", emails)
+=========================================================================================================
+
+25. Generate Combinations of a List (itertools)
+Question: itertools module ka use karke ['A', 'B', 'C', 'D'] list se 2-2 items ke saare unique combinations print karein.
+
+from itertools import combinations
+items = ['A', 'B', 'C', 'D']
+comb = list(combinations(items, 2))
+print("2-item Combinations:", comb)
