@@ -1,8 +1,6 @@
-
 1. Basic Ascending Bubble Sort
-
 Question: Write a Python program to sort a list of numbers in ascending order using the Bubble Sort algorithm.
-python
+
 arr =
 n = len(arr)
 for i in range(n):
@@ -10,12 +8,11 @@ for i in range(n):
         if arr[j] > arr[j + 1]:
             arr[j], arr[j + 1] = arr[j + 1], arr[j]
 print("Sorted List:", arr)
-Use code with caution.
+===================================================================================================================
 
 2. Descending Order Using Bubble Sort
-
 Question: Write a Python program to sort a list of integers in descending (largest to smallest) order using Bubble Sort.
-python
+
 arr =
 n = len(arr)
 for i in range(n):
@@ -23,12 +20,11 @@ for i in range(n):
         if arr[j] < arr[j + 1]:
             arr[j], arr[j + 1] = arr[j + 1], arr[j]
 print("Descending Order:", arr)
-Use code with caution.
+===================================================================================================================
 
 3. Count Total Swaps in Bubble Sort
-
 Question: Write a Python program using Bubble Sort to sort a list and count the total number of swaps performed during sorting.
-python
+
 arr =
 swaps = 0
 for i in range(len(arr)):
@@ -37,39 +33,33 @@ for i in range(len(arr)):
             arr[j], arr[j + 1] = arr[j + 1], arr[j]
             swaps += 1
 print("Sorted:", arr, "| Total Swaps:", swaps)
-Use code with caution.
+===================================================================================================================
 
 4. Print List After Each Pass of Bubble Sort
-
 Question: Write a Python program to display the state of the list after every outer pass of Bubble Sort.
-python
+
 arr =
 for i in range(len(arr) - 1):
     for j in range(0, len(arr) - i - 1):
         if arr[j] > arr[j + 1]:
             arr[j], arr[j + 1] = arr[j + 1], arr[j]
     print(f"After Pass {i + 1}:", arr)
-Use code with caution.
+===================================================================================================================
 
 5. Sort a List of Characters Alphabetically Using Bubble Sort
-
 Question: Write a Python program to sort a list of single characters in alphabetical order using Bubble Sort.
-python
+
 chars = ['d', 'a', 'c', 'b', 'e']
 for i in range(len(chars)):
     for j in range(0, len(chars) - i - 1):
         if chars[j] > chars[j + 1]:
             chars[j], chars[j + 1] = chars[j + 1], chars[j]
 print("Sorted Characters:", chars)
-Use code with caution.
-
-Part 2: Selection Sort (Easy Questions)
-
+===================================================================================================================
 
 6. Basic Ascending Selection Sort
-
 Question: Write a Python program to sort a list of numbers in ascending order using Selection Sort.
-python
+
 arr =
 for i in range(len(arr)):
     min_idx = i
@@ -78,12 +68,11 @@ for i in range(len(arr)):
             min_idx = j
     arr[i], arr[min_idx] = arr[min_idx], arr[i]
 print("Sorted List:", arr)
-Use code with caution.
+===================================================================================================================
 
 7. Descending Order Using Selection Sort
-
 Question: Write a Python program to sort a list in descending order by selecting the maximum element in each pass.
-python
+
 arr =
 for i in range(len(arr)):
     max_idx = i
@@ -92,12 +81,11 @@ for i in range(len(arr)):
             max_idx = j
     arr[i], arr[max_idx] = arr[max_idx], arr[i]
 print("Descending Selection Sort:", arr)
-Use code with caution.
+===================================================================================================================
 
 8. Sort Student Marks Using Selection Sort
-
 Question: Write a Python program using Selection Sort to arrange a list of student marks from lowest to highest and print the lowest and highest marks.
-python
+
 marks =
 for i in range(len(marks)):
     min_idx = i
@@ -107,12 +95,11 @@ for i in range(len(marks)):
     marks[i], marks[min_idx] = marks[min_idx], marks[i]
 print("Sorted Marks:", marks)
 print(f"Lowest: {marks}, Highest: {marks[-1]}")
-Use code with caution.
+===================================================================================================================
 
 9. Find the k-th Smallest Element Using Selection Sort
-
 Question: Write a Python program that runs Selection Sort for only k iterations to find the k-th smallest element in a list.
-python
+
 arr =
 k = 3
 for i in range(k):
@@ -122,12 +109,11 @@ for i in range(k):
             min_idx = j
     arr[i], arr[min_idx] = arr[min_idx], arr[i]
 print(f"{k}-th Smallest Element:", arr[k - 1])
-Use code with caution.
+===================================================================================================================
 
 10. Sort Words by Alphabetical Order Using Selection Sort
-
 Question: Write a Python program to sort a list of city names alphabetically using Selection Sort.
-python
+
 cities = ["Delhi", "Agra", "Mumbai", "Chennai", "Bhopal"]
 for i in range(len(cities)):
     min_idx = i
@@ -136,15 +122,11 @@ for i in range(len(cities)):
             min_idx = j
     cities[i], cities[min_idx] = cities[min_idx], cities[i]
 print("Sorted Cities:", cities)
-Use code with caution.
-
-Part 3: Insertion Sort (Easy Questions)
-
+===================================================================================================================
 
 11. Basic Ascending Insertion Sort
-
 Question: Write a Python program to sort a list of numbers in ascending order using Insertion Sort.
-python
+
 arr =
 for i in range(1, len(arr)):
     key = arr[i]
@@ -154,12 +136,11 @@ for i in range(1, len(arr)):
         j -= 1
     arr[j + 1] = key
 print("Insertion Sorted:", arr)
-Use code with caution.
+===================================================================================================================
 
 12. Descending Order Using Insertion Sort
-
 Question: Write a Python program to sort a list in descending order using Insertion Sort.
-python
+
 arr =
 for i in range(1, len(arr)):
     key = arr[i]
@@ -169,12 +150,11 @@ for i in range(1, len(arr)):
         j -= 1
     arr[j + 1] = key
 print("Descending Insertion Sort:", arr)
-Use code with caution.
+===================================================================================================================
 
 13. Insert a New Number into an Already Sorted List
-
 Question: Given an already sorted list and a new number, insert the number at its correct sorted position using Insertion Sort logic.
-python
+
 sorted_list =
 new_num = 25
 sorted_list.append(new_num)
@@ -187,12 +167,11 @@ while j >= 0 and key < sorted_list[j]:
     j -= 1
 sorted_list[j + 1] = key
 print("Updated Sorted List:", sorted_list)
-Use code with caution.
+===================================================================================================================
 
 14. Count Shifts in Insertion Sort
-
 Question: Write a Python program using Insertion Sort to count how many times elements are shifted to the right during sorting.
-python
+
 arr =
 shifts = 0
 for i in range(1, len(arr)):
@@ -204,12 +183,11 @@ for i in range(1, len(arr)):
         shifts += 1
     arr[j + 1] = key
 print("Sorted:", arr, "| Total Shifts:", shifts)
-Use code with caution.
+===================================================================================================================
 
 15. Sort Floating-Point Numbers Using Insertion Sort
-
 Question: Write a Python program to sort a list of product prices (decimal values) using Insertion Sort.
-python
+
 prices = [19.99, 5.50, 12.75, 2.99, 8.25]
 for i in range(1, len(prices)):
     key = prices[i]
@@ -219,15 +197,11 @@ for i in range(1, len(prices)):
         j -= 1
     prices[j + 1] = key
 print("Sorted Prices:", prices)
-Use code with caution.
-
-Part 4: Merge Sort & Quick Sort (Simple Recursive Versions)
-
+===================================================================================================================
 
 16. Simple Recursive Merge Sort
-
 Question: Write a simple Python function to sort a list in ascending order using Merge Sort.
-python
+
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -247,12 +221,11 @@ def merge_sort(arr):
     return res + left[i:] + right[j:]
 
 print("Merge Sort:", merge_sort())
-Use code with caution.
+===================================================================================================================
 
 17. Merge Two Already Sorted Lists
-
 Question: Write a Python program to merge two already sorted lists into a single sorted list without using .sort().
-python
+
 a =
 b =
 merged = []
@@ -267,12 +240,11 @@ while i < len(a) and j < len(b):
 merged.extend(a[i:])
 merged.extend(b[j:])
 print("Merged Sorted List:", merged)
-Use code with caution.
+===================================================================================================================
 
 18. Simple Quick Sort Using Pivot
-
 Question: Write a clean Python function to sort a list in ascending order using Quick Sort (taking the last element as the pivot).
-python
+
 def quick_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -282,23 +254,21 @@ def quick_sort(arr):
     return quick_sort(left) + [pivot] + quick_sort(right)
 
 print("Quick Sort:", quick_sort())
-Use code with caution.
+===================================================================================================================
 
 19. Partition a List Around a Pivot Value
-
 Question: Given a list and a pivot element, divide the list into two lists: elements smaller than or equal to the pivot, and elements greater than the pivot.
-python
+
 arr =
 pivot = 15
 smaller = [x for x in arr if x <= pivot]
 greater = [x for x in arr if x > pivot]
 print("<= Pivot:", smaller, "| > Pivot:", greater)
-Use code with caution.
+===================================================================================================================
 
 20. Descending Quick Sort
-
 Question: Modify the simple Quick Sort function to sort a list of numbers in descending order.
-python
+
 def quick_sort_desc(arr):
     if len(arr) <= 1:
         return arr
@@ -308,42 +278,35 @@ def quick_sort_desc(arr):
     return quick_sort_desc(greater) + [pivot] + quick_sort_desc(smaller)
 
 print("Descending Quick Sort:", quick_sort_desc())
-Use code with caution.
-
-Part 5: Built-in Python Sorting (sort() & sorted())
-
+===================================================================================================================
 
 21. Sort Strings by Their Length
-
 Question: Write a Python program using sorted() and key=len to sort a list of words from shortest to longest.
-python
+
 words = ["Python", "C", "JavaScript", "SQL", "Java"]
 by_length = sorted(words, key=len)
 print("Sorted by Length:", by_length)
-Use code with caution.
+===================================================================================================================
 
 22. Sort List of Tuples by Second Value
-
 Question: Write a Python program to sort a list of (name, age) tuples in ascending order of age using sorted().
-python
+
 people = [("Rohan", 25), ("Aarav", 19), ("Neha", 22)]
 sorted_people = sorted(people, key=lambda x: x)
 print("Sorted by Age:", sorted_people)
-Use code with caution.
+===================================================================================================================
 
 23. Case-Insensitive String Sorting
-
 Question: Write a Python program to sort a list of mixed-case words alphabetically ignoring uppercase/lowercase differences.
-python
+
 names = ["banana", "Apple", "cherry", "Apricot"]
 sorted_names = sorted(names, key=str.lower)
 print("Case-Insensitive Sort:", sorted_names)
-Use code with caution.
+===================================================================================================================
 
 24. Sort Only Even Numbers While Keeping Odd Numbers in Place
-
 Question: Write a Python program to sort only the even numbers in a list while leaving odd numbers at their original indices.
-python
+
 arr =
 evens = sorted([x for x in arr if x % 2 == 0])
 even_idx = 0
@@ -355,12 +318,11 @@ for x in arr:
     else:
         result.append(x)
 print("Evens Sorted:", result)
-Use code with caution.
+===================================================================================================================
 
 25. Check If Two Lists Become Identical After Sorting
-
 Question: Write a Python program to check if two lists contain the exact same elements (regardless of initial order) by sorting both.
-python
+
 list1 =
 list2 =
 print("Are Equal After Sorting:", sorted(list1) == sorted(list2))
