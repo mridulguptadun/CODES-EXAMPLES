@@ -618,83 +618,159 @@ Use Call by Value for all required function arguments. Original booking details 
 
 #include <stdio.h>
 
-// 1. Calculate total room rent
+// 1. Function to calculate total room rent
 float calculateRoomRent(float rentPerDay, int days) {
-    float totalRent = rentPerDay * days;
-    rentPerDay = 0; // Local copies modified; originals remain unchanged
-    days = 0;
-    return totalRent;
+    return rentPerDay * days;
 }
 
-// 2. Calculate total additional charges (Food + Laundry)
+// 2. Function to calculate total additional charges (Food + Laundry)
 float calculateAdditionalCharges(float food, float laundry) {
-    float additional = food + laundry;
-    food = laundry = 0;
-    return additional;
+    return food + laundry;
 }
 
-// 3. Calculate subtotal amount
-float calculateSubtotal(float roomRent, float additionalCharges) {
-    float subtotal = roomRent + additionalCharges;
-    roomRent = additionalCharges = 0;
-    return subtotal;
+// 3. Function to calculate subtotal amount
+float calculateSubtotal(float totalRent, float addCharges) {
+    return totalRent + addCharges;
 }
 
-// 4. Calculate 10% service tax on the subtotal
-float calculateServiceTax(float subtotal) {
-    float tax = subtotal * 0.10;
-    subtotal = 0;
-    return tax;
+// 4. Function to calculate service tax on subtotal
+float calculateServiceTax(float subtotal, float taxRate) {
+    return (subtotal * taxRate) / 100;
 }
 
-// 5. Calculate final hotel bill
-float calculateFinalBill(float subtotal, float serviceTax) {
-    float finalBill = subtotal + serviceTax;
-    subtotal = serviceTax = 0;
-    return finalBill;
+// 5. Function to calculate final hotel bill
+float calculateFinalBill(float subtotal, float tax) {
+    return subtotal + tax;
 }
 
-// 6. Calculate average daily room rent
-float calculateAverageDailyRent(float totalRoomRent, int days) {
-    float avgRent = totalRoomRent / days;
-    totalRoomRent = 0;
-    days = 0;
-    return avgRent;
+// 6. Function to calculate average daily room rent
+float calculateAverageRent(float totalRent, int days) {
+    return totalRent / days;
+}
+
+// 7. Function to display original booking details
+void displayOriginalDetails(float rentPerDay, int days, float food, float laundry, float taxRate) {
+    printf("7. Original Booking Details:\n");
+    printf("   - Room Rent Per Day: Rs. %.2f\n", rentPerDay);
+    printf("   - Number of Days: %d\n", days);
+    printf("   - Food Charges: Rs. %.2f\n", food);
+    printf("   - Laundry Charges: Rs. %.2f\n", laundry);
+    printf("   - Service Tax Rate: %.0f%%\n", taxRate);
 }
 
 int main() {
-    float roomRentPerDay = 2500.0;
+    // Customer booking details
+    float roomRentPerDay = 2500;
     int numDays = 5;
-    float foodCharges = 3000.0;
-    float laundryCharges = 1000.0;
+    float foodCharges = 3000;
+    float laundryCharges = 1000;
+    float serviceTaxRate = 10;
 
-    // Performing calculations using Call by Value
+    printf("=== Hotel Reservation and Billing System ===\n\n");
+
+    // 1. Total room rent
     float totalRoomRent = calculateRoomRent(roomRentPerDay, numDays);
-    float totalAdditional = calculateAdditionalCharges(foodCharges, laundryCharges);
-    float subtotal = calculateSubtotal(totalRoomRent, totalAdditional);
-    float serviceTax = calculateServiceTax(subtotal);
-    float finalBill = calculateFinalBill(subtotal, serviceTax);
-    float averageDailyRent = calculateAverageDailyRent(totalRoomRent, numDays);
+    printf("1. Total Room Rent: Rs. %.2f\n", totalRoomRent);
 
-    // Display Hotel Billing Summary
-    printf("--- Hotel Reservation & Billing Summary ---\n");
-    printf("Total Room Rent (5 days): ₹%.2f\n", totalRoomRent);
-    printf("Additional Charges:       ₹%.2f\n", totalAdditional);
-    printf("Subtotal Amount:          ₹%.2f\n", subtotal);
-    printf("Service Tax (10%%):        ₹%.2f\n", serviceTax);
-    printf("Final Hotel Bill:         ₹%.2f\n", finalBill);
-    printf("Average Daily Room Rent:  ₹%.2f\n", averageDailyRent);
-    printf("-------------------------------------------\n");
+    // 2. Total additional charges
+    float additionalCharges = calculateAdditionalCharges(foodCharges, laundryCharges);
+    printf("2. Total Additional Charges (Food + Laundry): Rs. %.2f\n", additionalCharges);
+
+    // 3. Subtotal amount
+    float subtotal = calculateSubtotal(totalRoomRent, additionalCharges);
+    printf("3. Subtotal Amount: Rs. %.2f\n", subtotal);
+
+    // 4. 10% Service tax on subtotal
+    float serviceTax = calculateServiceTax(subtotal, serviceTaxRate);
+    printf("4. Service Tax (10%%): Rs. %.2f\n", serviceTax);
+
+    // 5. Final hotel bill
+    float finalBill = calculateFinalBill(subtotal, serviceTax);
+    printf("5. Final Hotel Bill: Rs. %.2f\n", finalBill);
+
+    // 6. Average daily room rent
+    float avgDailyRent = calculateAverageRent(totalRoomRent, numDays);
+    printf("6. Average Daily Room Rent: Rs. %.2f\n\n", avgDailyRent);
 
     // 7. Display original booking details after all calculations
-    printf("Original Booking Details:\n");
-    printf("Room Rent Per Day:        ₹%.2f\n", roomRentPerDay);
-    printf("Number of Days:           %d\n", numDays);
-    printf("Food Charges:             ₹%.2f\n", foodCharges);
-    printf("Laundry Charges:          ₹%.2f\n", laundryCharges);
+    displayOriginalDetails(roomRentPerDay, numDays, foodCharges, laundryCharges, serviceTaxRate);
 
     return 0;
 }
+================================================================================================
+PYTHON
+--------
+# 1. Function to calculate total room rent
+def calculate_room_rent(details):
+    return details["room_rent_per_day"] * details["num_days"]
+
+# 2. Function to calculate total additional charges (Food + Laundry)
+def calculate_additional_charges(details):
+    return details["food_charges"] + details["laundry_charges"]
+
+# 3. Function to calculate subtotal amount
+def calculate_subtotal(total_rent, add_charges):
+    return total_rent + add_charges
+
+# 4. Function to calculate service tax on subtotal
+def calculate_service_tax(subtotal, tax_rate):
+    return (subtotal * tax_rate) / 100
+
+# 5. Function to calculate final hotel bill
+def calculate_final_bill(subtotal, tax):
+    return subtotal + tax
+
+# 6. Function to calculate average daily room rent
+def calculate_average_rent(total_rent, days):
+    return total_rent / days
+
+# 7. Function to display original booking details
+def display_original_details(details):
+    print("7. Original Booking Details:")
+    print(f"   - Room Rent Per Day: ₹{details['room_rent_per_day']:.2f}")
+    print(f"   - Number of Days: {details['num_days']}")
+    print(f"   - Food Charges: ₹{details['food_charges']:.2f}")
+    print(f"   - Laundry Charges: ₹{details['laundry_charges']:.2f}")
+    print(f"   - Service Tax Rate: {details['service_tax_rate']}%")
+
+# --- Main Program ---
+booking_details = {
+    "room_rent_per_day": 2500,
+    "num_days": 5,
+    "food_charges": 3000,
+    "laundry_charges": 1000,
+    "service_tax_rate": 10
+}
+
+print("=== Hotel Reservation and Billing System ===\n")
+
+# 1. Total room rent
+total_room_rent = calculate_room_rent(booking_details)
+print(f"1. Total Room Rent: ₹{total_room_rent:.2f}")
+
+# 2. Total additional charges
+additional_charges = calculate_additional_charges(booking_details)
+print(f"2. Total Additional Charges (Food + Laundry): ₹{additional_charges:.2f}")
+
+# 3. Subtotal amount
+subtotal = calculate_subtotal(total_room_rent, additional_charges)
+print(f"3. Subtotal Amount: ₹{subtotal:.2f}")
+
+# 4. 10% Service tax on subtotal
+service_tax = calculate_service_tax(subtotal, booking_details["service_tax_rate"])
+print(f"4. Service Tax (10%): ₹{service_tax:.2f}")
+
+# 5. Final hotel bill
+final_bill = calculate_final_bill(subtotal, service_tax)
+print(f"5. Final Hotel Bill: ₹{final_bill:.2f}")
+
+# 6. Average daily room rent
+avg_daily_rent = calculate_average_rent(total_room_rent, booking_details["num_days"])
+print(f"6. Average Daily Room Rent: ₹{avg_daily_rent:.2f}\n")
+
+# 7. Display original booking details after all calculations
+display_original_details(booking_details)
+
 ================================================================================================
 Question 5: E-Commerce Order Management System
 Write a C program to develop an E-Commerce Order Management System using Call by Value. A customer places an order containing the following products:
@@ -714,101 +790,189 @@ Use Call by Value for passing the required values to functions. Original product
 
 #include <stdio.h>
 
-// 1. Calculate total price of a product based on its quantity
+// 1. Function to calculate total price of a product based on quantity
 float calculateProductTotal(float price, int qty) {
-    float total = price * qty;
-    price = 0; // Local copies modified; originals remain unchanged
-    qty = 0;
-    return total;
+    return price * qty;
 }
 
-// 2. Calculate total order amount
-float calculateOrderAmount(float t1, float t2, float t3) {
-    float orderTotal = t1 + t2 + t3;
-    t1 = t2 = t3 = 0;
-    return orderTotal;
+// 2. Function to calculate total order amount
+float calculateTotalOrderAmount(float totalA, float totalB, float totalC) {
+    return totalA + totalB + totalC;
 }
 
-// 3. Calculate 15% discount on total order amount
+// 3. Function to calculate 15% discount on total order amount
 float calculateDiscount(float totalAmount) {
-    float discount = totalAmount * 0.15;
-    totalAmount = 0;
-    return discount;
+    return (totalAmount * 15) / 100;
 }
 
-// 4. Calculate delivery charges of ₹200
-float getDeliveryCharges(float discountedAmount) {
-    float delivery = 200.0;
-    discountedAmount = 0;
-    return delivery;
+// 4. Function to return delivery charges
+float getDeliveryCharges() {
+    return 200.0;
 }
 
-// 5. Calculate GST at 18% on discounted order amount
+// 5. Function to calculate 18% GST on discounted order amount
 float calculateGST(float discountedAmount) {
-    float gst = discountedAmount * 0.18;
-    discountedAmount = 0;
-    return gst;
+    return (discountedAmount * 18) / 100;
 }
 
-// 6. Calculate final payable amount (Discounted Amount + GST + Delivery Charges)
+// 6. Function to calculate final payable amount
 float calculateFinalPayable(float discountedAmount, float gst, float delivery) {
-    float finalAmount = discountedAmount + gst + delivery;
-    discountedAmount = gst = delivery = 0;
-    return finalAmount;
+    return discountedAmount + gst + delivery;
 }
 
-// 7. Calculate total number of items ordered
-int calculateTotalItems(int q1, int q2, int q3) {
-    int totalItems = q1 + q2 + q3;
-    q1 = q2 = q3 = 0;
-    return totalItems;
+// 7. Function to calculate total number of items ordered
+int calculateTotalItems(int qtyA, int qtyB, int qtyC) {
+    return qtyA + qtyB + qtyC;
+}
+
+// 8. Function to display original product prices and quantities
+void displayOriginalDetails(float priceA, int qtyA, float priceB, int qtyB, float priceC, int qtyC) {
+    printf("8. Original Product Prices and Quantities:\n");
+    printf("   - Product A: Rs. %.2f (Quantity: %d)\n", priceA, qtyA);
+    printf("   - Product B: Rs. %.2f (Quantity: %d)\n", priceB, qtyB);
+    printf("   - Product C: Rs. %.2f (Quantity: %d)\n", priceC, qtyC);
 }
 
 int main() {
-    float priceA = 10000.0;
+    // Original product details
+    float priceA = 10000;
     int qtyA = 2;
 
-    float priceB = 5000.0;
+    float priceB = 5000;
     int qtyB = 3;
 
-    float priceC = 2000.0;
+    float priceC = 2000;
     int qtyC = 4;
 
-    // Performing calculations using Call by Value
+    printf("=== E-Commerce Order Management System ===\n\n");
+
+    // 1. Total price of each product
     float totalA = calculateProductTotal(priceA, qtyA);
     float totalB = calculateProductTotal(priceB, qtyB);
     float totalC = calculateProductTotal(priceC, qtyC);
 
-    float totalOrderAmount = calculateOrderAmount(totalA, totalB, totalC);
+    printf("1. Total Price of Each Product:\n");
+    printf("   - Product A Total: Rs. %.2f\n", totalA);
+    printf("   - Product B Total: Rs. %.2f\n", totalB);
+    printf("   - Product C Total: Rs. %.2f\n\n", totalC);
+
+    // 2. Total order amount
+    float totalOrderAmount = calculateTotalOrderAmount(totalA, totalB, totalC);
+    printf("2. Total Order Amount: Rs. %.2f\n", totalOrderAmount);
+
+    // 3. 15% discount on total order amount
     float discount = calculateDiscount(totalOrderAmount);
     float discountedAmount = totalOrderAmount - discount;
-    float deliveryCharges = getDeliveryCharges(discountedAmount);
-    float gst = calculateGST(discountedAmount);
-    float finalPayable = calculateFinalPayable(discountedAmount, gst, deliveryCharges);
-    int totalItems = calculateTotalItems(qtyA, qtyB, qtyC);
+    printf("3. Discount (15%%): Rs. %.2f (Discounted Amount: Rs. %.2f)\n", discount, discountedAmount);
 
-    // Display Order Summary
-    printf("--- E-Commerce Order Summary ---\n");
-    printf("Product A Total (2 x ₹10,000): ₹%.2f\n", totalA);
-    printf("Product B Total (3 x ₹5,000):  ₹%.2f\n", totalB);
-    printf("Product C Total (4 x ₹2,000):  ₹%.2f\n", totalC);
-    printf("Total Items Ordered:           %d\n", totalItems);
-    printf("Total Order Amount:            ₹%.2f\n", totalOrderAmount);
-    printf("Discount (15%%):                ₹%.2f\n", discount);
-    printf("Discounted Order Amount:       ₹%.2f\n", discountedAmount);
-    printf("GST (18%%):                     ₹%.2f\n", gst);
-    printf("Delivery Charges:              ₹%.2f\n", deliveryCharges);
-    printf("Final Payable Amount:          ₹%.2f\n", finalPayable);
-    printf("--------------------------------\n");
+    // 4. Delivery charges
+    float deliveryCharges = getDeliveryCharges();
+    printf("4. Delivery Charges: Rs. %.2f\n", deliveryCharges);
+
+    // 5. 18% GST on discounted order amount
+    float gst = calculateGST(discountedAmount);
+    printf("5. GST (18%% on Discounted Amount): Rs. %.2f\n", gst);
+
+    // 6. Final payable amount
+    float finalAmount = calculateFinalPayable(discountedAmount, gst, deliveryCharges);
+    printf("6. Final Payable Amount: Rs. %.2f\n", finalAmount);
+
+    // 7. Total number of items ordered
+    int totalItems = calculateTotalItems(qtyA, qtyB, qtyC);
+    printf("7. Total Number of Items Ordered: %d\n\n", totalItems);
 
     // 8. Display original product prices and quantities
-    printf("Original Product Prices & Quantities:\n");
-    printf("Product A: ₹%.2f | Quantity: %d\n", priceA, qtyA);
-    printf("Product B: ₹%.2f | Quantity: %d\n", priceB, qtyB);
-    printf("Product C: ₹%.2f | Quantity: %d\n", priceC, qtyC);
+    displayOriginalDetails(priceA, qtyA, priceB, qtyB, priceC, qtyC);
 
     return 0;
 }
+============================================================================
+PYTHON
+-------
+# 1. Function to calculate total price of each product based on its quantity
+def calculate_product_totals(order_dict):
+    print("1. Total Price of Each Product:")
+    for product, info in order_dict.items():
+        prod_total = info["price"] * info["qty"]
+        print(f"   - {product} Total: ₹{prod_total:.2f}")
+    print()
+
+# 2. Function to calculate total order amount
+def calculate_total_order_amount(order_dict):
+    total = 0
+    for info in order_dict.values():
+        total += info["price"] * info["qty"]
+    return total
+
+# 3. Function to calculate 15% discount on total order amount
+def calculate_discount(total_amount):
+    return (total_amount * 15) / 100
+
+# 4. Function to return delivery charges
+def get_delivery_charges():
+    return 200.0
+
+# 5. Function to calculate 18% GST on discounted order amount
+def calculate_gst(discounted_amount):
+    return (discounted_amount * 18) / 100
+
+# 6. Function to calculate final payable amount
+def calculate_final_payable(discounted_amount, gst, delivery):
+    return discounted_amount + gst + delivery
+
+# 7. Function to calculate total number of items ordered
+def calculate_total_items(order_dict):
+    total_qty = 0
+    for info in order_dict.values():
+        total_qty += info["qty"]
+    return total_qty
+
+# 8. Function to display original product prices and quantities
+def display_original_details(order_dict):
+    print("8. Original Product Prices and Quantities:")
+    for product, info in order_dict.items():
+        print(f"   - {product}: ₹{info['price']:.2f} (Quantity: {info['qty']})")
+
+# --- Main Program ---
+order = {
+    "Product A": {"price": 10000, "qty": 2},
+    "Product B": {"price": 5000, "qty": 3},
+    "Product C": {"price": 2000, "qty": 4}
+}
+
+print("=== E-Commerce Order Management System ===\n")
+
+# 1. Total price of each product
+calculate_product_totals(order)
+
+# 2. Total order amount
+total_order_amount = calculate_total_order_amount(order)
+print(f"2. Total Order Amount: ₹{total_order_amount:.2f}")
+
+# 3. 15% discount on total order amount
+discount = calculate_discount(total_order_amount)
+discounted_amount = total_order_amount - discount
+print(f"3. Discount (15%): ₹{discount:.2f} (Discounted Amount: ₹{discounted_amount:.2f})")
+
+# 4. Delivery charges
+delivery_charges = get_delivery_charges()
+print(f"4. Delivery Charges: ₹{delivery_charges:.2f}")
+
+# 5. 18% GST on discounted order amount
+gst = calculate_gst(discounted_amount)
+print(f"5. GST (18% on Discounted Amount): ₹{gst:.2f}")
+
+# 6. Final payable amount
+final_amount = calculate_final_payable(discounted_amount, gst, delivery_charges)
+print(f"6. Final Payable Amount: ₹{final_amount:.2f}")
+
+# 7. Total number of items ordered
+total_items = calculate_total_items(order)
+print(f"7. Total Number of Items Ordered: {total_items}\n")
+
+# 8. Display original product prices and quantities
+display_original_details(order)
+
 
 
 
