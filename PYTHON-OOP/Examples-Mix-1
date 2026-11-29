@@ -1,0 +1,427 @@
+
+1. Student Grade Calculator
+
+Question: Create a Student class with attributes name and a list of marks. Write a method calculate_grade() that computes the average and returns 'A' (>=80), 'B' (>=60), or 'C' (<60).
+python
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def calculate_grade(self):
+        avg = sum(self.marks) / len(self.marks)
+        if avg >= 80:
+            return 'A'
+        elif avg >= 60:
+            return 'B'
+        return 'C'
+
+s1 = Student("Riya", [85, 78, 92])
+print(f"{s1.name}'s Grade:", s1.calculate_grade())
+Use code with caution.
+
+2. Rectangle Area & Perimeter Comparison
+
+Question: Create a Rectangle class with length and width. Add methods area(), perimeter(), and is_square() which returns True if length equals width.
+python
+class Rectangle:
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+    def is_square(self):
+        return self.length == self.width
+
+r = Rectangle(10, 10)
+print("Area:", r.area(), "| Is Square:", r.is_square())
+Use code with caution.
+
+3. Instance Counter Using Class Variable
+
+Question: Create an Employee class that uses a class variable emp_count to automatically track and display how many employee objects have been created so far.
+python
+class Employee:
+    emp_count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Employee.emp_count += 1
+
+e1 = Employee("Amit")
+e2 = Employee("Sneha")
+e3 = Employee("Vikram")
+print("Total Employees Created:", Employee.emp_count)
+Use code with caution.
+
+4. Laptop Discount Calculator
+
+Question: Create a Laptop class with brand, model, and price. Write a method apply_discount(percent) that reduces the price by the given percentage and updates the object's price.
+python
+class Laptop:
+    def __init__(self, brand, model, price):
+        self.brand = brand
+        self.model = model
+        self.price = price
+
+    def apply_discount(self, percent):
+        self.price -= self.price * (percent / 100)
+
+lap = Laptop("Dell", "XPS 13", 90000)
+lap.apply_discount(10)
+print("Price after 10% discount:", lap.price)
+Use code with caution.
+
+5. String Representation with __str__()
+
+Question: Create a Book class with title, author, and price. Override the __str__() magic method so printing the object displays a clean formatted string instead of a memory address.
+python
+class Book:
+    def __init__(self, title, author, price):
+        self.title = title
+        self.author = author
+        self.price = price
+
+    def __str__(self):
+        return f"'{self.title}' by {self.author} - Rs.{self.price}"
+
+b1 = Book("Clean Code", "Robert Martin", 650)
+print(b1)
+Use code with caution.
+
+Part 2: Encapsulation & Validation Logic
+
+
+6. Bank Account with Minimum Balance Check
+
+Question: Create a BankAccount class with a private __balance attribute. Implement deposit(amt) and withdraw(amt) ensuring the balance never drops below Rs. 500.
+python
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def deposit(self, amt):
+        self.__balance += amt
+
+    def withdraw(self, amt):
+        if self.__balance - amt >= 500:
+            self.__balance -= amt
+            print("Withdrawn:", amt)
+        else:
+            print("Error: Minimum balance of Rs. 500 required.")
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount(2000)
+acc.withdraw(1700)
+print("Current Balance:", acc.get_balance())
+Use code with caution.
+
+7. Password Validator Using Private Attribute
+
+Question: Create a User class with username and a private __password. Add a method change_password(old_pwd, new_pwd) that updates the password only if old_pwd matches and new_pwd is at least 6 characters long.
+python
+class User:
+    def __init__(self, username, password):
+        self.username = username
+        self.__password = password
+
+    def change_password(self, old_pwd, new_pwd):
+        if old_pwd == self.__password and len(new_pwd) >= 6:
+            self.__password = new_pwd
+            print("Password updated successfully.")
+        else:
+            print("Invalid old password or weak new password.")
+
+u = User("admin", "pass123")
+u.change_password("pass123", "newpass99")
+Use code with caution.
+
+8. Temperature Validator with @property
+
+Question: Create a Thermometer class with a private __celsius attribute. Use @property and @celsius.setter to prevent setting temperatures below absolute zero (-273.15°C).
+python
+class Thermometer:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def celsius(self):
+        return self.__celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value < -273.15:
+            print("Error: Temperature cannot be below -273.15°C")
+        else:
+            self.__celsius = value
+
+t = Thermometer(25)
+t.celsius = -300
+print("Temperature:", t.celsius)
+Use code with caution.
+
+Part 3: Inheritance & super()
+
+
+9. Single Inheritance: Vehicle & Car
+
+Question: Create a parent class Vehicle with brand and speed. Inherit a Car class that adds fuel_type and overrides a details() method using super().
+python
+class Vehicle:
+    def __init__(self, brand, speed):
+        self.brand = brand
+        self.speed = speed
+
+    def details(self):
+        return f"Brand: {self.brand}, Max Speed: {self.speed} km/h"
+
+class Car(Vehicle):
+    def __init__(self, brand, speed, fuel_type):
+        super().__init__(brand, speed)
+        self.fuel_type = fuel_type
+
+    def details(self):
+        return f"{super().details()}, Fuel: {self.fuel_type}"
+
+c = Car("Hyundai", 180, "Petrol")
+print(c.details())
+Use code with caution.
+
+10. Multilevel Inheritance: Person -> Employee -> Developer
+
+Question: Implement multilevel inheritance where Employee inherits from Person (adds emp_id), and Developer inherits from Employee (adds language). Display all details in Developer.
+python
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Employee(Person):
+    def __init__(self, name, emp_id):
+        super().__init__(name)
+        self.emp_id = emp_id
+
+class Developer(Employee):
+    def __init__(self, name, emp_id, language):
+        super().__init__(name, emp_id)
+        self.language = language
+
+    def show(self):
+        print(f"Name: {self.name} | ID: {self.emp_id} | Skill: {self.language}")
+
+dev = Developer("Karan", "EMP104", "Python")
+dev.show()
+Use code with caution.
+
+11. Hierarchical Inheritance: Shape -> Circle & Triangle
+
+Question: Create a base class Shape with a color attribute. Derive two classes Circle and Triangle that inherit color and compute their respective areas.
+python
+class Shape:
+    def __init__(self, color):
+        self.color = color
+
+class Circle(Shape):
+    def __init__(self, color, radius):
+        super().__init__(color)
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+class Triangle(Shape):
+    def __init__(self, color, base, height):
+        super().__init__(color)
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+c = Circle("Red", 5)
+t = Triangle("Blue", 6, 4)
+print(f"{c.color} Circle Area:", c.area())
+print(f"{t.color} Triangle Area:", t.area())
+Use code with caution.
+
+12. Multiple Inheritance: Camera + Phone -> SmartPhone
+
+Question: Create two parent classes Camera (method take_photo()) and Phone (method make_call()). Create a child class SmartPhone inheriting from both and calling both methods.
+python
+class Camera:
+    def take_photo(self):
+        print("Photo captured in 4K!")
+
+class Phone:
+    def make_call(self, number):
+        print(f"Calling {number}...")
+
+class SmartPhone(Camera, Phone):
+    pass
+
+sp = SmartPhone()
+sp.take_photo()
+sp.make_call("9876543210")
+Use code with caution.
+
+Part 4: Polymorphism & Magic Methods
+
+
+13. Method Overriding in Payment Gateways
+
+Question: Create a base class Payment with a pay(amount) method. Override it in UPI and CreditCard classes to print gateway-specific payment messages.
+python
+class Payment:
+    def pay(self, amount):
+        print(f"Processing generic payment of Rs.{amount}")
+
+class UPI(Payment):
+    def pay(self, amount):
+        print(f"Paid Rs.{amount} via UPI ID.")
+
+class CreditCard(Payment):
+    def pay(self, amount):
+        print(f"Paid Rs.{amount} using Credit Card.")
+
+for method in [UPI(), CreditCard()]:
+    method.pay(1200)
+Use code with caution.
+
+14. Operator Overloading (+ for Time Addition)
+
+Question: Create a Time class with hours and minutes. Overload the + operator (__add__) so adding two Time objects properly converts extra minutes into hours.
+python
+class Time:
+    def __init__(self, hours, minutes):
+        self.hours = hours
+        self.minutes = minutes
+
+    def __add__(self, other):
+        total_mins = self.minutes + other.minutes
+        extra_hours = total_mins // 60
+        rem_mins = total_mins % 60
+        return Time(self.hours + other.hours + extra_hours, rem_mins)
+
+    def __str__(self):
+        return f"{self.hours} hrs {self.minutes} mins"
+
+t1 = Time(2, 45)
+t2 = Time(1, 30)
+print("Total Time:", t1 + t2)
+Use code with caution.
+
+15. Comparison Operator Overloading (> for Box Volume)
+
+Question: Create a Box class with length, width, and height. Overload the > operator (__gt__) to compare two boxes based on their volumes.
+python
+class Box:
+    def __init__(self, l, w, h):
+        self.volume = l * w * h
+
+    def __gt__(self, other):
+        return self.volume > other.volume
+
+b1 = Box(3, 4, 5)
+b2 = Box(2, 5, 4)
+print("Is Box 1 larger than Box 2?", b1 > b2)
+Use code with caution.
+
+16. Custom Length Using __len__()
+
+Question: Create a Playlist class that stores a list of songs. Implement __len__() so calling len(playlist) returns the total number of songs.
+python
+class Playlist:
+    def __init__(self, name, songs):
+        self.name = name
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+p = Playlist("Workout Mix", ["Song A", "Song B", "Song C"])
+print("Number of songs:", len(p))
+Use code with caution.
+
+Part 5: Class/Static Methods, Abstraction & Object Collections
+
+
+17. Alternative Constructor Using @classmethod
+
+Question: Create a Date class accepting day, month, year. Add a @classmethod named from_string(date_str) that creates a Date object from a "DD-MM-YYYY" string.
+python
+class Date:
+    def __init__(self, day, month, year):
+        self.day = day
+        self.month = month
+        self.year = year
+
+    @classmethod
+    def from_string(cls, date_str):
+        d, m, y = map(int, date_str.split("-"))
+        return cls(d, m, y)
+
+dt = Date.from_string("29-11-2026")
+print(f"Day: {dt.day}, Month: {dt.month}, Year: {dt.year}")
+Use code with caution.
+
+18. Utility Validation Using @staticmethod
+
+Question: Create an EmailValidator class with a @staticmethod is_valid(email) that checks whether an email contains @ and ends with .com or .in.
+python
+class EmailValidator:
+    @staticmethod
+    def is_valid(email):
+        return "@" in email and (email.endswith(".com") or email.endswith(".in"))
+
+print("Valid?", EmailValidator.is_valid("teacher@school.in"))
+Use code with caution.
+
+19. Basic Abstraction (ABC Module)
+
+Question: Create an abstract class Appliance with an abstract method turn_on(). Implement subclasses Fan and WashingMachine providing their own turn_on() definitions.
+python
+from abc import ABC, abstractmethod
+
+class Appliance(ABC):
+    @abstractmethod
+    def turn_on(self):
+        pass
+
+class Fan(Appliance):
+    def turn_on(self):
+        print("Fan is spinning...")
+
+class WashingMachine(Appliance):
+    def turn_on(self):
+        print("Washing Machine started washing...")
+
+f = Fan()
+wm = WashingMachine()
+f.turn_on()
+wm.turn_on()
+Use code with caution.
+
+20. Filtering a List of Objects
+
+Question: Create a Product class with name and price. Store 4 products in a list and print the names of only those products whose price is greater than 1000.
+python
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+items = [
+    Product("Mouse", 500),
+    Product("Keyboard", 1500),
+    Product("Monitor", 12000),
+    Product("USB Cable", 250)
+]
+
+expensive = [p.name for p in items if p.price > 1000]
+print("Products above Rs. 1000:", expensive)
