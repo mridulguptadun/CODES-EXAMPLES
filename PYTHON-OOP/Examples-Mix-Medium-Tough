@@ -1,0 +1,536 @@
+
+1. ATM Machine Simulator
+
+Question: Create an ATM class with pin and balance. Implement check_balance(entered_pin), deposit(entered_pin, amount), and withdraw(entered_pin, amount) with PIN verification and insufficient balance checks.
+python
+class ATM:
+    def __init__(self, pin, balance):
+        self.pin = pin
+        self.balance = balance
+
+    def withdraw(self, entered_pin, amount):
+        if entered_pin != self.pin:
+            print("Incorrect PIN!")
+        elif amount > self.balance:
+            print("Insufficient Balance!")
+        else:
+            self.balance -= amount
+            print(f"Withdrawn Rs.{amount}. Remaining Balance: Rs.{self.balance}")
+
+atm = ATM(1234, 10000)
+atm.withdraw(1234, 3500)
+Use code with caution.
+
+2. Electricity Bill Calculator
+
+Question: Create an ElectricityBill class with customer_name and units_consumed. Calculate the bill based on slabs: first 100 units @ Rs.5/unit, next 100 units @ Rs.7/unit, and above 200 units @ Rs.10/unit.
+python
+class ElectricityBill:
+    def __init__(self, name, units):
+        self.name = name
+        self.units = units
+
+    def calculate_bill(self):
+        if self.units <= 100:
+            bill = self.units * 5
+        elif self.units <= 200:
+            bill = (100 * 5) + (self.units - 100) * 7
+        else:
+            bill = (100 * 5) + (100 * 7) + (self.units - 200) * 10
+        print(f"Customer: {self.name} | Total Bill: Rs.{bill}")
+
+eb = ElectricityBill("Ramesh", 250)
+eb.calculate_bill()
+Use code with caution.
+
+3. EMI Loan Calculator
+
+Question: Create a Loan class with principal, annual_rate, and years. Add a method monthly_emi() to compute and display the monthly EMI using the standard formula.
+python
+class Loan:
+    def __init__(self, principal, rate, years):
+        self.p = principal
+        self.r = rate / (12 * 100)
+        self.n = years * 12
+
+    def monthly_emi(self):
+        emi = (self.p * self.r * (1 + self.r)**self.n) / ((1 + self.r)**self.n - 1)
+        print(f"Monthly EMI: Rs.{round(emi, 2)}")
+
+home_loan = Loan(500000, 8.5, 5)
+home_loan.monthly_emi()
+Use code with caution.
+
+4. Employee Payroll & Salary Slip
+
+Question: Create an Employee class with name and basic_salary. Calculate HRA (20% of basic), DA (10% of basic), and PF deduction (12% of basic) to print the net salary.
+python
+class Employee:
+    def __init__(self, name, basic):
+        self.name = name
+        self.basic = basic
+
+    def net_salary(self):
+        hra = 0.20 * self.basic
+        da = 0.10 * self.basic
+        pf = 0.12 * self.basic
+        net = self.basic + hra + da - pf
+        print(f"{self.name}'s Net Salary: Rs.{net}")
+
+emp = Employee("Anjali", 40000)
+emp.net_salary()
+Use code with caution.
+
+5. Expense Tracker
+
+Question: Create an ExpenseTracker class that stores daily expenses as (category, amount) tuples and provides methods to add expenses and get total spending by category.
+python
+class ExpenseTracker:
+    def __init__(self):
+        self.expenses = []
+
+    def add_expense(self, category, amount):
+        self.expenses.append((category, amount))
+
+    def category_total(self, category):
+        total = sum(amt for cat, amt in self.expenses if cat == category)
+        print(f"Total spent on {category}: Rs.{total}")
+
+et = ExpenseTracker()
+et.add_expense("Food", 250)
+et.add_expense("Travel", 120)
+et.add_expense("Food", 400)
+et.category_total("Food")
+Use code with caution.
+
+Part 2: School, College & Education Systems
+
+
+6. Student Report Card Generator
+
+Question: Create a ReportCard class taking name, roll_no, and a dictionary of subject: marks. Display total marks, percentage, and pass/fail status (pass requires >= 33 in every subject).
+python
+class ReportCard:
+    def __init__(self, name, roll_no, marks_dict):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks_dict
+
+    def generate(self):
+        total = sum(self.marks.values())
+        percent = total / len(self.marks)
+        status = "PASS" if all(m >= 33 for m in self.marks.values()) else "FAIL"
+        print(f"{self.name} ({self.roll_no}) | Total: {total} | {percent:.1f}% | Result: {status}")
+
+rc = ReportCard("Aman", 101, {"Math": 85, "Science": 78, "English": 65})
+rc.generate()
+Use code with caution.
+
+7. Student Attendance Manager
+
+Question: Create an Attendance class with student_name, total_classes, and attended_classes. Add methods to mark attendance and check if the student meets the 75% eligibility criteria.
+python
+class Attendance:
+    def __init__(self, name, total, attended):
+        self.name = name
+        self.total = total
+        self.attended = attended
+
+    def mark_present(self):
+        self.total += 1
+        self.attended += 1
+
+    def check_eligibility(self):
+        pct = (self.attended / self.total) * 100
+        print(f"{self.name}: {pct:.1f}% -> {'Eligible' if pct >= 75 else 'Short Attendance'}")
+
+att = Attendance("Priya", 40, 29)
+att.mark_present()
+att.check_eligibility()
+Use code with caution.
+
+8. Online Quiz Evaluator
+
+Question: Create a Quiz class storing a dictionary of {question: correct_answer}. Implement a take_quiz(user_answers) method that compares answers and displays the final score.
+python
+class Quiz:
+    def __init__(self, questions):
+        self.questions = questions
+
+    def evaluate(self, user_answers):
+        score = 0
+        for q, ans in self.questions.items():
+            if user_answers.get(q) == ans:
+                score += 1
+        print(f"Final Score: {score}/{len(self.questions)}")
+
+q_bank = {"2 + 2 = ?": "4", "Capital of India?": "Delhi"}
+quiz = Quiz(q_bank)
+quiz.evaluate({"2 + 2 = ?": "4", "Capital of India?": "Mumbai"})
+Use code with caution.
+
+9. Library Book Issue & Fine System
+
+Question: Create a LibraryBook class with title and days_kept. Calculate a late fine of Rs. 5 per day if kept for more than 14 days.
+python
+class LibraryBook:
+    def __init__(self, title, days_kept):
+        self.title = title
+        self.days_kept = days_kept
+
+    def calculate_fine(self):
+        if self.days_kept > 14:
+            fine = (self.days_kept - 14) * 5
+            print(f"Book: '{self.title}' | Late Fine: Rs.{fine}")
+        else:
+            print(f"Book: '{self.title}' | No Fine.")
+
+b = LibraryBook("Python Programming", 19)
+b.calculate_fine()
+Use code with caution.
+
+10. Hostel Room Allotment System
+
+Question: Create a Hostel class with total_rooms. Maintain a dictionary of {room_no: student_name} and write methods to allot an available room and vacate a room.
+python
+class Hostel:
+    def __init__(self, total_rooms):
+        self.rooms = {i: None for i in range(1, total_rooms + 1)}
+
+    def allot_room(self, student):
+        for r_no, occupant in self.rooms.items():
+            if occupant is None:
+                self.rooms[r_no] = student
+                print(f"Room {r_no} allotted to {student}")
+                return
+        print("No rooms available!")
+
+h = Hostel(2)
+h.allot_room("Rohit")
+h.allot_room("Karan")
+h.allot_room("Vikas")
+Use code with caution.
+
+Part 3: E-Commerce, Retail & Food Delivery
+
+
+11. Shopping Cart System
+
+Question: Create a ShoppingCart class that lets users add items (name, price, qty), remove an item, and calculate the final bill with 18% GST.
+python
+class ShoppingCart:
+    def __init__(self):
+        self.cart = {}
+
+    def add_item(self, name, price, qty):
+        self.cart[name] = (price, qty)
+
+    def checkout(self):
+        subtotal = sum(price * qty for price, qty in self.cart.values())
+        total = subtotal + (subtotal * 0.18)
+        print(f"Subtotal: Rs.{subtotal} | Total with 18% GST: Rs.{total:.2f}")
+
+sc = ShoppingCart()
+sc.add_item("Shoes", 2000, 1)
+sc.add_item("Socks", 150, 2)
+sc.checkout()
+Use code with caution.
+
+12. Grocery Store Inventory Manager
+
+Question: Create a StoreInventory class storing {item_name: stock_qty}. Implement sell_item(name, qty) to reduce stock if available, and restock(name, qty) to add stock.
+python
+class StoreInventory:
+    def __init__(self):
+        self.stock = {"Rice": 50, "Sugar": 30}
+
+    def sell_item(self, name, qty):
+        if self.stock.get(name, 0) >= qty:
+            self.stock[name] -= qty
+            print(f"Sold {qty} kg {name}. Left: {self.stock[name]} kg")
+        else:
+            print(f"Insufficient stock for {name}!")
+
+store = StoreInventory()
+store.sell_item("Rice", 15)
+store.sell_item("Sugar", 40)
+Use code with caution.
+
+13. Restaurant Order & Tip Splitter
+
+Question: Create a RestaurantOrder class that stores ordered dish prices, adds a 10% tip, and splits the final bill equally among num_friends.
+python
+class RestaurantOrder:
+    def __init__(self):
+        self.prices = []
+
+    def add_dish(self, price):
+        self.prices.append(price)
+
+    def split_bill(self, num_friends):
+        total = sum(self.prices) * 1.10
+        per_person = total / num_friends
+        print(f"Total with tip: Rs.{total:.2f} | Per person: Rs.{per_person:.2f}")
+
+order = RestaurantOrder()
+order.add_dish(450)
+order.add_dish(350)
+order.split_bill(4)
+Use code with caution.
+
+14. Coupon Discount System
+
+Question: Create a Checkout class with cart_amount. Apply promo codes: "SAVE10" gives 10% off, "FLAT200" gives Rs. 200 off (only if amount >= 1000).
+python
+class Checkout:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def apply_coupon(self, code):
+        if code == "SAVE10":
+            self.amount *= 0.90
+        elif code == "FLAT200" and self.amount >= 1000:
+            self.amount -= 200
+        print(f"Payable Amount: Rs.{self.amount}")
+
+c = Checkout(1500)
+c.apply_coupon("FLAT200")
+Use code with caution.
+
+15. Product Rating & Review System
+
+Question: Create a Product class with name and a list of ratings. Add methods add_rating(stars) (1 to 5) and average_rating().
+python
+class Product:
+    def __init__(self, name):
+        self.name = name
+        self.ratings = []
+
+    def add_rating(self, stars):
+        if 1 <= stars <= 5:
+            self.ratings.append(stars)
+
+    def average_rating(self):
+        avg = sum(self.ratings) / len(self.ratings) if self.ratings else 0
+        print(f"{self.name} Rating: {avg:.1f}/5 ({len(self.ratings)} reviews)")
+
+p = Product("Wireless Earbuds")
+p.add_rating(5)
+p.add_rating(4)
+p.average_rating()
+Use code with caution.
+
+Part 4: Travel, Booking & Utility Apps
+
+
+16. Movie Ticket Booking System
+
+Question: Create a CinemaHall class with movie_name and available_seats. Implement book_tickets(count) to confirm booking or show a housefull/unavailable message.
+python
+class CinemaHall:
+    def __init__(self, movie, seats):
+        self.movie = movie
+        self.seats = seats
+
+    def book_tickets(self, count):
+        if count <= self.seats:
+            self.seats -= count
+            print(f"Booked {count} tickets for {self.movie}. Seats left: {self.seats}")
+        else:
+            print(f"Only {self.seats} seats available!")
+
+hall = CinemaHall("Interstellar", 5)
+hall.book_tickets(3)
+hall.book_tickets(4)
+Use code with caution.
+
+17. Cab / Taxi Fare Estimator
+
+Question: Create a CabRide class with distance_km and is_night (boolean). Calculate fare: Rs. 50 base fare + Rs. 12/km, plus a 25% night surge if is_night is True.
+python
+class CabRide:
+    def __init__(self, distance_km, is_night=False):
+        self.distance = distance_km
+        self.is_night = is_night
+
+    def calculate_fare(self):
+        fare = 50 + (self.distance * 12)
+        if self.is_night:
+            fare *= 1.25
+        print(f"Total Cab Fare: Rs.{fare:.2f}")
+
+ride = CabRide(10, is_night=True)
+ride.calculate_fare()
+Use code with caution.
+
+18. Hotel Room Reservation System
+
+Question: Create a HotelBooking class with guest_name, room_type ("Standard" = Rs.2000/night, "Deluxe" = Rs.3500/night), and nights. Compute total stay cost.
+python
+class HotelBooking:
+    def __init__(self, guest, room_type, nights):
+        self.guest = guest
+        self.room_type = room_type
+        self.nights = nights
+
+    def total_cost(self):
+        rates = {"Standard": 2000, "Deluxe": 3500}
+        cost = rates.get(self.room_type, 2000) * self.nights
+        print(f"Guest: {self.guest} | {self.room_type} ({self.nights} nights) = Rs.{cost}")
+
+hb = HotelBooking("Sneha", "Deluxe", 3)
+hb.total_cost()
+Use code with caution.
+
+19. Train Ticket PNR Status Checker
+
+Question: Create a TrainTicket class with pnr, passenger, and status ("RAC" or "Confirmed"). Add a method upgrade_status() to confirm RAC tickets.
+python
+class TrainTicket:
+    def __init__(self, pnr, passenger, status="RAC"):
+        self.pnr = pnr
+        self.passenger = passenger
+        self.status = status
+
+    def upgrade_status(self):
+        if self.status == "RAC":
+            self.status = "Confirmed"
+        print(f"PNR {self.pnr} ({self.passenger}): {self.status}")
+
+t = TrainTicket("45129876", "Nitin")
+t.upgrade_status()
+Use code with caution.
+
+20. Car Rental Agency
+
+Question: Create a CarRental class with car_model, rent_per_day, and is_rented flag. Implement rent_car(days) and return_car() methods.
+python
+class CarRental:
+    def __init__(self, model, rate):
+        self.model = model
+        self.rate = rate
+        self.is_rented = False
+
+    def rent_car(self, days):
+        if not self.is_rented:
+            self.is_rented = True
+            print(f"{self.model} rented for {days} days. Total: Rs.{self.rate * days}")
+        else:
+            print(f"{self.model} is already rented out.")
+
+car = CarRental("Swift Dzire", 1500)
+car.rent_car(3)
+car.rent_car(2)
+Use code with caution.
+
+Part 5: Everyday Mini-Apps & Management Tools
+
+
+21. Phone Contact Book
+
+Question: Create a ContactBook class using a dictionary to add contacts (name: phone), search a contact by name, and delete a contact.
+python
+class ContactBook:
+    def __init__(self):
+        self.contacts = {}
+
+    def add_contact(self, name, phone):
+        self.contacts[name] = phone
+
+    def search(self, name):
+        print(f"{name}: {self.contacts.get(name, 'Not Found')}")
+
+cb = ContactBook()
+cb.add_contact("Dad", "9876543210")
+cb.search("Dad")
+cb.search("Mom")
+Use code with caution.
+
+22. To-Do List Task Manager
+
+Question: Create a TodoList class that stores tasks with status (Pending / Completed), and includes methods to add a task, mark a task complete, and view pending tasks.
+python
+class TodoList:
+    def __init__(self):
+        self.tasks = {}
+
+    def add_task(self, task):
+        self.tasks[task] = "Pending"
+
+    def complete_task(self, task):
+        if task in self.tasks:
+            self.tasks[task] = "Completed"
+
+    def show_pending(self):
+        pending = [t for t, s in self.tasks.items() if s == "Pending"]
+        print("Pending Tasks:", pending)
+
+todo = TodoList()
+todo.add_task("Prepare OOP Notes")
+todo.add_task("Check Homework")
+todo.complete_task("Prepare OOP Notes")
+todo.show_pending()
+Use code with caution.
+
+23. Gym Membership & BMI Tracker
+
+Question: Create a GymMember class with name, weight_kg, and height_m. Calculate BMI (weight / height^2) and classify as Underweight, Normal, or Overweight.
+python
+class GymMember:
+    def __init__(self, name, weight, height):
+        self.name = name
+        self.weight = weight
+        self.height = height
+
+    def check_bmi(self):
+        bmi = self.weight / (self.height ** 2)
+        category = "Normal" if 18.5 <= bmi <= 24.9 else ("Underweight" if bmi < 18.5 else "Overweight")
+        print(f"{self.name} -> BMI: {bmi:.1f} ({category})")
+
+gm = GymMember("Arjun", 72, 1.75)
+gm.check_bmi()
+Use code with caution.
+
+24. Voting Machine Simulator
+
+Question: Create a VotingMachine class initialized with candidate names. Allow casting votes and declare the winner with the highest votes.
+python
+class VotingMachine:
+    def __init__(self, candidates):
+        self.votes = {c: 0 for c in candidates}
+
+    def cast_vote(self, candidate):
+        if candidate in self.votes:
+            self.votes[candidate] += 1
+
+    def winner(self):
+        win = max(self.votes, key=self.votes.get)
+        print(f"Winner is {win} with {self.votes[win]} votes!")
+
+vm = VotingMachine(["Alice", "Bob"])
+vm.cast_vote("Alice")
+vm.cast_vote("Bob")
+vm.cast_vote("Alice")
+vm.winner()
+Use code with caution.
+
+25. Password Manager (Masked View)
+
+Question: Create a PasswordManager class storing {website: password}. Add methods to save a password and retrieve it in masked format (showing only the first and last characters).
+python
+class PasswordManager:
+    def __init__(self):
+        self.vault = {}
+
+    def save(self, site, pwd):
+        self.vault[site] = pwd
+
+    def get_masked(self, site):
+        pwd = self.vault.get(site)
+        if pwd:
+            masked = pwd + "*" * (len(pwd) - 2) + pwd[-1]
+            print(f"{site} Password: {masked}")
+
+pm = PasswordManager()
+pm.save("github.com", "mySecret99")
+pm.get_masked("github.com")
