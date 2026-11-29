@@ -1,0 +1,363 @@
+
+1. Optimized Bubble Sort with Early Exit
+
+Question: Write a Python program implementing an optimized Bubble Sort that stops early if no swaps occur during a pass, and print how many passes were actually executed.
+python
+def optimized_bubble_sort(arr):
+    n = len(arr)
+    passes = 0
+    for i in range(n):
+        swapped = False
+        passes += 1
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr, passes
+
+sorted_arr, p = optimized_bubble_sort([1, 2, 4, 3, 5])
+print("Sorted:", sorted_arr, "| Passes Taken:", p)
+Use code with caution.
+
+2. Sort a List of Dictionaries by a Key Using Bubble Sort
+
+Question: Given a list of student dictionaries {"name": ..., "marks": ...}, sort the list in descending order of marks using Bubble Sort.
+python
+students = [
+    {"name": "Aman", "marks": 78},
+    {"name": "Riya", "marks": 95},
+    {"name": "Karan", "marks": 84}
+]
+
+n = len(students)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if students[j]["marks"] < students[j + 1]["marks"]:
+            students[j], students[j + 1] = students[j + 1], students[j]
+
+print("Ranked Students:", students)
+Use code with caution.
+
+3. Bidirectional (Cocktail Shaker) Sort
+
+Question: Write a Python program to sort a list using Cocktail Shaker Sort, which bubbles the largest element to the right and the smallest element to the left in alternating passes.
+python
+def cocktail_sort(arr):
+    start = 0
+    end = len(arr) - 1
+    swapped = True
+    while swapped:
+        swapped = False
+        for i in range(start, end):
+            if arr[i] > arr[i + 1]:
+                arr[i], arr[i + 1] = arr[i + 1], arr[i]
+                swapped = True
+        if not swapped:
+            break
+        swapped = False
+        end -= 1
+        for i in range(end - 1, start - 1, -1):
+            if arr[i] > arr[i + 1]:
+                arr[i], arr[i + 1] = arr[i + 1], arr[i]
+                swapped = True
+        start += 1
+    return arr
+
+print("Cocktail Sort:", cocktail_sort([64, 34, 25, 12, 22, 11, 90]))
+Use code with caution.
+
+4. Sort Zeros to the End While Sorting Non-Zeros
+
+Question: Write a Python program that sorts all non-zero numbers in ascending order and places all 0s at the end of the list.
+python
+arr = [0, 12, 0, 5, 8, 0, 2]
+non_zeros = sorted([x for x in arr if x != 0])
+result = non_zeros + [0] * arr.count(0)
+print("Result:", result)
+Use code with caution.
+
+5. Selection Sort with Swap Counter
+
+Question: Write a Python program using Selection Sort to sort a list in ascending order and count how many times an element is actually swapped with a different index.
+python
+arr = [29, 10, 14, 37, 13]
+swaps = 0
+for i in range(len(arr)):
+    min_idx = i
+    for j in range(i + 1, len(arr)):
+        if arr[j] < arr[min_idx]:
+            min_idx = j
+    if min_idx != i:
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+        swaps += 1
+print("Sorted:", arr, "| Actual Swaps:", swaps)
+Use code with caution.
+
+6. Sort Negative Numbers Before Positive Numbers (Sorted)
+
+Question: Write a Python program to rearrange a list so that all negative numbers appear first in ascending order, followed by non-negative numbers in ascending order.
+python
+arr = [4, -9, 0, -2, 7, -15, 3]
+negatives = sorted([x for x in arr if x < 0])
+non_negatives = sorted([x for x in arr if x >= 0])
+print("Rearranged:", negatives + non_negatives)
+Use code with caution.
+
+7. Find Second Largest & Second Smallest After Sorting
+
+Question: Write a Python program to remove duplicates, sort the unique elements, and print the second smallest and second largest values.
+python
+arr = [40, 10, 20, 40, 30, 10, 50]
+unique_sorted = sorted(set(arr))
+print("Second Smallest:", unique_sorted[1], "| Second Largest:", unique_sorted[-2])
+Use code with caution.
+
+8. Sort Strings by Vowel Count
+
+Question: Write a Python program to sort a list of words in ascending order based on the number of vowels (a, e, i, o, u) each word contains.
+python
+def vowel_count(word):
+    return sum(1 for ch in word.lower() if ch in "aeiou")
+
+words = ["rhythm", "education", "sky", "apple", "tree"]
+sorted_words = sorted(words, key=vowel_count)
+print("Sorted by Vowel Count:", sorted_words)
+Use code with caution.
+
+Part 2: Insertion, Merge & Quick Sort Logic (Questions 9–16)
+
+
+9. Insertion Sort Tracing Steps
+
+Question: Write a Python program that performs Insertion Sort and prints the element being inserted (key) along with the list after each step.
+python
+arr = [12, 11, 13, 5, 6]
+for i in range(1, len(arr)):
+    key = arr[i]
+    j = i - 1
+    while j >= 0 and key < arr[j]:
+        arr[j + 1] = arr[j]
+        j -= 1
+    arr[j + 1] = key
+    print(f"Inserted {key}: {arr}")
+Use code with caution.
+
+10. Sort Almost-Sorted List Efficiently with Insertion Sort
+
+Question: Given a nearly sorted list where only a few elements are out of place, sort it using Insertion Sort and print the total comparisons made.
+python
+arr = [1, 2, 4, 3, 5, 7, 6]
+comparisons = 0
+for i in range(1, len(arr)):
+    key = arr[i]
+    j = i - 1
+    while j >= 0:
+        comparisons += 1
+        if key < arr[j]:
+            arr[j + 1] = arr[j]
+            j -= 1
+        else:
+            break
+    arr[j + 1] = key
+print("Sorted:", arr, "| Comparisons:", comparisons)
+Use code with caution.
+
+11. Merge Sort Counting Inversions
+
+Question: Write a Python program using Merge Sort logic to count the number of inversion pairs (i, j) in a list where i < j and arr[i] > arr[j].
+python
+def count_inversions(arr):
+    if len(arr) <= 1:
+        return arr, 0
+    mid = len(arr) // 2
+    left, inv_left = count_inversions(arr[:mid])
+    right, inv_right = count_inversions(arr[mid:])
+    
+    merged = []
+    i = j = inv_split = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            inv_split += len(left) - i
+            j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged, inv_left + inv_right + inv_split
+
+sorted_list, total_inv = count_inversions([2, 4, 1, 3, 5])
+print("Sorted:", sorted_list, "| Inversions:", total_inv)
+Use code with caution.
+
+12. Merge Three Sorted Lists into One
+
+Question: Write a Python program to merge three already sorted lists into a single sorted list without using sorted() or .sort().
+python
+def merge_two(a, b):
+    res, i, j = [], 0, 0
+    while i < len(a) and j < len(b):
+        if a[i] < b[j]:
+            res.append(a[i])
+            i += 1
+        else:
+            res.append(b[j])
+            j += 1
+    return res + a[i:] + b[j:]
+
+l1 = [1, 5, 9]
+l2 = [2, 6, 10]
+l3 = [3, 4, 8]
+print("Merged Three Lists:", merge_two(merge_two(l1, l2), l3))
+Use code with caution.
+
+13. Find Median of a List Using Sorting
+
+Question: Write a Python program to sort a numeric list and calculate its median (middle element for odd length, average of two middle elements for even length).
+python
+arr = [12, 3, 5, 7, 4, 19]
+s = sorted(arr)
+n = len(s)
+mid = n // 2
+median = s[mid] if n % 2 != 0 else (s[mid - 1] + s[mid]) / 2
+print("Sorted:", s, "| Median:", median)
+Use code with caution.
+
+14. Quick Sort with First Element as Pivot
+
+Question: Write a Python function implementing Quick Sort where the first element (arr[0]) is chosen as the pivot.
+python
+def quick_sort_first_pivot(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[0]
+    left = [x for x in arr[1:] if x <= pivot]
+    right = [x for x in arr[1:] if x > pivot]
+    return quick_sort_first_pivot(left) + [pivot] + quick_sort_first_pivot(right)
+
+print("Quick Sort (First Pivot):", quick_sort_first_pivot([38, 27, 43, 3, 9, 82, 10]))
+Use code with caution.
+
+15. Find k Largest Elements Using Sorting
+
+Question: Write a Python program to find the k largest elements from a list in descending order.
+python
+arr = [45, 12, 88, 34, 91, 23, 67]
+k = 3
+top_k = sorted(arr, reverse=True)[:k]
+print(f"Top {k} Largest:", top_k)
+Use code with caution.
+
+16. Minimum Difference Between Any Two Elements
+
+Question: Given an unsorted list of integers, sort it first to find the minimum absolute difference between any two elements in the list.
+python
+arr = [49, 17, 71, 13, 28, 83]
+s = sorted(arr)
+min_diff = min(s[i + 1] - s[i] for i in range(len(s) - 1))
+print("Sorted:", s, "| Minimum Difference:", min_diff)
+Use code with caution.
+
+Part 3: Custom Keys, Multi-Criteria & Practical Problems (Questions 17–25)
+
+
+17. Multi-Level Sorting (Marks Descending, Name Ascending)
+
+Question: Given a list of (name, marks) tuples, sort students by marks in descending order, and if two students have the same marks, sort them alphabetically by name.
+python
+students = [("Riya", 85), ("Aarav", 92), ("Kabir", 85), ("Neha", 92)]
+ranked = sorted(students, key=lambda x: (-x[1], x[0]))
+print("Multi-Level Sorted:", ranked)
+Use code with caution.
+
+18. Sort IPv4 Addresses Numerically
+
+Question: Given a list of IPv4 address strings, sort them in ascending numerical order rather than lexicographical (string) order.
+python
+ips = ["192.168.1.10", "192.168.1.2", "10.0.0.1", "192.168.0.1"]
+sorted_ips = sorted(ips, key=lambda ip: tuple(map(int, ip.split("."))))
+print("Sorted IPs:", sorted_ips)
+Use code with caution.
+
+19. Sort Dates in DD-MM-YYYY Format
+
+Question: Write a Python program to sort a list of date strings formatted as "DD-MM-YYYY" from earliest to latest.
+python
+dates = ["25-12-2025", "01-01-2025", "15-08-2024", "10-05-2025"]
+sorted_dates = sorted(dates, key=lambda d: tuple(map(int, d.split("-")[::-1])))
+print("Sorted Dates:", sorted_dates)
+Use code with caution.
+
+20. Sort Numbers by Absolute Value
+
+Question: Write a Python program to sort a list of positive and negative integers based on their absolute value (abs(x)).
+python
+nums = [-10, 3, -1, 8, -5, 2]
+by_abs = sorted(nums, key=abs)
+print("Sorted by Absolute Value:", by_abs)
+Use code with caution.
+
+21. Check If Array Can Be Made Sorted by Reversing One Subarray
+
+Question: Write a Python program to check if a list can be sorted in ascending order by reversing a single contiguous subarray.
+python
+arr = [1, 2, 5, 4, 3, 6, 7]
+target = sorted(arr)
+start = next((i for i in range(len(arr)) if arr[i] != target[i]), None)
+end = next((i for i in range(len(arr) - 1, -1, -1) if arr[i] != target[i]), None)
+
+can_sort = start is None or (arr[:start] + arr[start:end + 1][::-1] + arr[end + 1:]) == target
+print("Can Sort by One Reversal:", can_sort)
+Use code with caution.
+
+22. Sort Elements by Frequency (Highest First)
+
+Question: Given a list of numbers, sort the elements so that more frequent numbers appear first (and smaller numbers appear first on ties).
+python
+nums = [4, 2, 4, 1, 2, 4, 3, 2]
+by_freq = sorted(nums, key=lambda x: (-nums.count(x), x))
+print("Sorted by Frequency:", by_freq)
+Use code with caution.
+
+23. Sort 2D Points by Distance from Origin (0, 0)
+
+Question: Given a list of (x, y) points, sort them in ascending order of their Euclidean distance from the origin (0, 0).
+python
+points = [(3, 4), (1, 1), (0, 2), (5, 0)]
+by_dist = sorted(points, key=lambda p: p[0]**2 + p[1]**2)
+print("Sorted by Distance:", by_dist)
+Use code with caution.
+
+24. Sort Products by Discounted Price
+
+Question: Given a list of (product_name, price, discount_percent) tuples, sort the products from lowest to highest final price after discount.
+python
+products = [
+    ("Shoes", 2000, 20),   # 1600
+    ("Watch", 1500, 10),   # 1350
+    ("Bag", 1200, 5),      # 1140
+    ("Cap", 500, 0)        # 500
+]
+by_final_price = sorted(products, key=lambda item: item[1] * (1 - item[2] / 100))
+print("Sorted by Final Price:", by_final_price)
+Use code with caution.
+
+25. Merge Overlapping Intervals After Sorting
+
+Question: Given a list of [start, end] intervals, sort them by start time and merge any overlapping intervals.
+python
+intervals = [[1, 3], [8, 10], [2, 6], [15, 18]]
+intervals.sort(key=lambda x: x[0])
+
+merged = [intervals[0]]
+for current in intervals[1:]:
+    last = merged[-1]
+    if current[0] <= last[1]:
+        last[1] = max(last[1], current[1])
+    else:
+        merged.append(current)
+
+print("Merged Intervals:", merged)
