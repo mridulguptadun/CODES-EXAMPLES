@@ -1,146 +1,130 @@
-
 1. Union, Intersection & Difference of Two Sets
-
 Question: Write a Python program to find the union, intersection, and difference (A - B) of two given sets of numbers.
-python
+
 A = {1, 2, 3, 4, 5}
 B = {4, 5, 6, 7, 8}
 print("Union:", A | B)
 print("Intersection:", A & B)
 print("Difference (A - B):", A - B)
-Use code with caution.
+===================================================================================================================
 
 2. Symmetric Difference Between Two Sets
-
 Question: Write a Python program to find elements that are present in either Set A or Set B, but not in both (Symmetric Difference).
-python
+
 A = {"Python", "Java", "C++"}
 B = {"Java", "SQL", "HTML"}
 sym_diff = A ^ B  # or A.symmetric_difference(B)
 print("Symmetric Difference:", sym_diff)
-Use code with caution.
+===================================================================================================================
 
 3. Check Subset, Superset & Disjoint Sets
-
 Question: Write a Python program to check if s1 is a subset of s2, s2 is a superset of s1, and whether s1 and s3 are disjoint (have no common elements).
-python
+
 s1 = {10, 20}
 s2 = {10, 20, 30, 40}
 s3 = {50, 60}
 print("Is s1 subset of s2?", s1.issubset(s2))
 print("Is s2 superset of s1?", s2.issuperset(s1))
 print("Are s1 and s3 disjoint?", s1.isdisjoint(s3))
-Use code with caution.
+===================================================================================================================
 
 4. Count Unique Words in a Paragraph
-
 Question: Write a Python program using a set to find the total number of unique words in a given sentence (case-insensitive).
-python
+
 text = "Data science is fun and data science is the future"
 unique_words = set(text.lower().split())
 print("Unique Word Count:", len(unique_words))
 print("Words:", unique_words)
-Use code with caution.
+===================================================================================================================
 
 5. Find Common Elements Across Three Lists Using Sets
-
 Question: Given three lists of student roll numbers, find the roll numbers of students who attended all three workshops.
-python
+
 day1 = [101, 102, 103, 104, 105]
 day2 = [102, 104, 106, 108]
 day3 = [101, 102, 104, 109]
 common_all = set(day1) & set(day2) & set(day3)
 print("Attended All 3 Days:", common_all)
-Use code with caution.
+===================================================================================================================
 
 6. Find Missing and Additional Values Between Two Lists
-
 Question: Given two lists old_inventory and new_inventory, use sets to find which items were removed and which new items were added.
-python
+
 old_inv = ["Pen", "Pencil", "Notebook", "Eraser"]
 new_inv = ["Pen", "Notebook", "Marker", "Scale"]
 removed = set(old_inv) - set(new_inv)
 added = set(new_inv) - set(old_inv)
 print("Removed:", removed, "| Added:", added)
-Use code with caution.
+===================================================================================================================
 
 7. Check if a String Has All Unique Characters
-
 Question: Write a Python program using a set to check whether a given string contains all unique characters (no duplicates).
-python
+
 word = "planet"
 is_unique = len(word) == len(set(word))
 print(f"Does '{word}' have all unique chars?", is_unique)
-Use code with caution.
+===================================================================================================================
 
 8. Remove Multiple Items from a Set Safely
-
 Question: Write a Python program to remove a list of unwanted elements from a set without raising a KeyError if an element does not exist.
-python
+
 nums = {10, 20, 30, 40, 50}
 to_remove = [20, 40, 99]
 nums.difference_update(to_remove)
 print("Updated Set:", nums)
-Use code with caution.
+===================================================================================================================
 
 9. Find Vowels Present in a Given String
-
 Question: Write a Python program using set intersection to display all unique vowels present in a user-given string.
-python
+
 sentence = "Education is the key to success"
 vowels = {'a', 'e', 'i', 'o', 'u'}
 found_vowels = set(sentence.lower()) & vowels
 print("Unique Vowels Found:", sorted(found_vowels))
-Use code with caution.
+===================================================================================================================
 
 10. Check if Two Strings are Anagrams Using Sets & Counts
-
 Question: Write a Python program using sets to check if two strings have the exact same set of unique characters and identical length.
-python
+
 s1 = "triangle"
 s2 = "integral"
 is_anagram = len(s1) == len(s2) and set(s1) == set(s2) and all(s1.count(c) == s2.count(c) for c in set(s1))
 print("Are Anagrams:", is_anagram)
-Use code with caution.
+===================================================================================================================
 
 11. Find Maximum and Minimum Elements in a Set
-
 Question: Write a Python program to find the maximum and minimum values in a numeric set without converting it to a list.
-python
+
 scores = {45, 89, 12, 76, 94, 33}
 print("Maximum:", max(scores), "| Minimum:", min(scores))
-Use code with caution.
+===================================================================================================================
 
 12. Set Comprehension for Even Squares
-
 Question: Write a Python program using set comprehension to create a set of squares of all even numbers between 1 and 15.
-python
+
 even_squares = {x**2 for x in range(1, 16) if x % 2 == 0}
 print("Even Squares Set:", even_squares)
-Use code with caution.
+===================================================================================================================
 
 13. Check if a String is a Binary String
-
 Question: Write a Python program using sets to check whether a given string consists exclusively of '0' and '1' characters.
-python
+
 code = "101100101"
 is_binary = set(code).issubset({'0', '1'})
 print("Is Valid Binary String:", is_binary)
-Use code with caution.
+===================================================================================================================
 
 14. Immutable Set Using frozenset()
-
 Question: Create a frozenset from a list of permissions and demonstrate that it can be used as a key inside a dictionary.
-python
+
 admin_perms = frozenset(["read", "write", "delete"])
 roles = {admin_perms: "SuperAdmin"}
 print("Role Lookup:", roles[frozenset(["delete", "read", "write"])])
-Use code with caution.
+===================================================================================================================
 
 15. Find Duplicate Elements in a List Using a Set
-
 Question: Write a Python program using a seen set to find all duplicate elements in a list in a single pass.
-python
+
 nums = [4, 2, 7, 4, 8, 2, 9, 4]
 seen = set()
 duplicates = set()
@@ -150,41 +134,37 @@ for n in nums:
     else:
         seen.add(n)
 print("Duplicates:", duplicates)
-Use code with caution.
+===================================================================================================================
 
 16. Filter Out Common Elements from Two Sets In-Place
-
 Question: Write a Python program to update set1 in-place so that it retains only elements not found in set2.
-python
+
 set1 = {1, 2, 3, 4, 5}
 set2 = {3, 4, 6, 7}
 set1 -= set2  # or set1.difference_update(set2)
 print("Updated set1:", set1)  # Output: {1, 2, 5}
-Use code with caution.
+===================================================================================================================
 
 17. Find Words That Can Be Typed Using Only Top Keyboard Row
-
 Question: Given a list of words, filter those whose characters belong entirely to the top QWERTY row ("qwertyuiop").
-python
+
 words = ["type", "hello", "power", "python", "quit"]
 top_row = set("qwertyuiop")
 valid_words = [w for w in words if set(w.lower()).issubset(top_row)]
 print("Top Row Words:", valid_words)
-Use code with caution.
+===================================================================================================================
 
 18. Union of Multiple Sets Dynamically
-
 Question: Given a list of sets, combine all of them into a single unified set using set.union().
-python
+
 batches = [{1, 2, 3}, {3, 4, 5}, {5, 6, 7}]
 all_students = set.union(*batches)
 print("All Unique Students:", all_students)
-Use code with caution.
+===================================================================================================================
 
 19. Find Pair with Given Sum Using a Set (O(n) Approach)
-
 Question: Write an efficient Python program using a set to check if any two numbers in a list add up to a target sum.
-python
+
 nums = [10, 15, 3, 7]
 target = 17
 visited = set()
@@ -195,12 +175,11 @@ for n in nums:
         break
     visited.add(n)
 print("Pair Exists:", found)
-Use code with caution.
+===================================================================================================================
 
 20. Count Elements Present in Exactly One of Two Lists
-
 Question: Given two lists of subscribers (Email vs SMS), find how many users are subscribed to only one channel and not both.
-python
+
 email_subs = ["u1", "u2", "u3", "u4"]
 sms_subs = ["u3", "u4", "u5", "u6"]
 exclusive_users = set(email_subs) ^ set(sms_subs)
