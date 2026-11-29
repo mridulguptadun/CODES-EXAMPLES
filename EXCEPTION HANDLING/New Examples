@@ -424,6 +424,58 @@ attempts += 0
 print(e)else:    
 print("Access blocked!")
 =======================================================================
+# --- Custom Exception Classes ---
+class InvalidPINFormatError(Exception):
+    """Raised when PIN is not 4 numeric digits"""
+    pass
+
+class IncorrectPINError(Exception):
+    """Raised when entered PIN does not match the saved PIN"""
+    pass
+
+# 1. Function to validate and check PIN
+def check_pin(user_pin, correct_pin):
+    # Check format: must be 4 digits and only numbers
+    if len(user_pin) != 4 or not user_pin.isdigit():
+        raise InvalidPINFormatError("Invalid format! PIN must be exactly 4 numeric digits.")
+    
+    # Check if PIN matches
+    if user_pin != correct_pin:
+        raise IncorrectPINError("Incorrect PIN entered!")
+
+# 2. Function to handle 3 verification attempts using try-except
+def verify_pin(correct_pin):
+    attempts = 3
+
+    while attempts > 0:
+        try:
+            user_pin = input("\nEnter your 4-digit PIN: ")
+            
+            # Call function that may raise custom errors
+            check_pin(user_pin, correct_pin)
+            
+            # If no error is raised, PIN is valid and correct
+            print("Access Granted! PIN verified successfully.")
+            return True
+
+        except InvalidPINFormatError as e:
+            print(f"Format Error: {e} (Attempt not counted)")
+
+        except IncorrectPINError as e:
+            attempts -= 1
+            if attempts > 0:
+                print(f"Auth Error: {e} You have {attempts} attempt(s) left.")
+            else:
+                print(f"Auth Error: {e} Account locked due to 3 failed attempts.")
+                return False
+
+# --- Main Program ---
+saved_pin = "4589"
+
+print("=== Secure PIN Verification System ===")
+verify_pin(saved_pin)
+
+=======================================================================
 
 24. Sports Tournament Score Validation
 Accept scores of five players, skip invalid scores, and calculate the highest valid score. Reject scores outside 0–100.
@@ -446,6 +498,51 @@ print("Average Score:", sum(valid_scores) / len(valid_scores))
 except LookupError as e:    
 print("Error:", e)
 ====================================================================
+# --- Custom Exception Class ---
+class InvalidScoreError(Exception):
+    pass
+
+# 1. Function to check and filter valid scores (0 to 100)
+def get_valid_scores(scores_list):
+    valid_scores = []
+
+    for score in scores_list:
+        try:
+            # Check if score is outside 0 to 100
+            if score < 0 or score > 100:
+                raise InvalidScoreError(f"{score} is outside 0-100 range")
+            
+            valid_scores.append(score)
+            print(f"Accepted: {score}")
+
+        except InvalidScoreError as e:
+            print(f"Skipped: {e}")
+
+    return valid_scores
+
+# 2. Function to find highest valid score
+def find_highest(valid_list):
+    if len(valid_list) == 0:
+        return None
+    return max(valid_list)
+
+# --- Main Program ---
+# Pehle se declare ki gayi 6 scores ki list
+player_scores = [85, 120, 78, -5, 95, 105]
+
+print("=== Sports Tournament Score Validation ===\n")
+print("All Scores:", player_scores, "\n")
+
+# Valid scores filter karo
+valid_list = get_valid_scores(player_scores)
+
+print("\nValid Scores:", valid_list)
+
+# Highest score nikalo
+highest = find_highest(valid_list)
+print("Highest Valid Score:", highest)
+
+=================================================================================
 
 25. Online Payment Gateway
 Create a payment validation program that checks payment amount, payment method, and available balance. Handle different types of errors separately.
