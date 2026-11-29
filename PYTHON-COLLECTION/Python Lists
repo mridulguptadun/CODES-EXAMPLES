@@ -1,0 +1,199 @@
+
+1. Find Second Largest Number
+
+Question: Write a Python program to find the second largest unique number in a list without using sort().
+python
+nums =
+unique_nums = list(set(nums))
+unique_nums.remove(max(unique_nums))
+print("Second Largest:", max(unique_nums))
+Use code with caution.
+
+2. Remove Duplicates While Keeping Order
+
+Question: Write a Python program to remove duplicate elements from a list while preserving their original order.
+python
+items = [1, 2, 2, 3, 4, 3, 5, 1]
+res = []
+for x in items:
+    if x not in res:
+        res.append(x)
+print("Unique List:", res)
+Use code with caution.
+
+3. Rotate List to the Right by k Steps
+
+Question: Write a Python program to rotate a list to the right by k positions using slicing.
+python
+nums =
+k = 2
+k = k % len(nums)
+rotated = nums[-k:] + nums[:-k]
+print("Rotated List:", rotated)  # Output:
+Use code with caution.
+
+4. Find Common Elements in Two Lists
+
+Question: Write a Python program to find all common elements between two lists without duplicates.
+python
+list1 =
+list2 =
+common = [x for x in set(list1) if x in list2]
+print("Common Elements:", common)
+Use code with caution.
+
+5. Flatten a 2D Nested List
+
+Question: Write a Python program to convert a 2D list (matrix) into a single 1D flat list using list comprehension.
+python
+matrix = [,]
+flat = [num for row in matrix for num in row]
+print("Flattened List:", flat)  # Output:
+Use code with caution.
+
+6. Split List into Even and Odd Lists
+
+Question: Write a Python program to separate even and odd numbers from a given list into two different lists.
+python
+nums =
+evens = [x for x in nums if x % 2 == 0]
+odds = [x for x in nums if x % 2 != 0]
+print("Evens:", evens, "| Odds:", odds)
+Use code with caution.
+
+7. Find All Pairs That Sum to a Target
+
+Question: Write a Python program to find all unique pairs of numbers in a list whose sum equals a given target value.
+python
+nums =
+target = 9
+pairs = []
+for i in range(len(nums)):
+    for j in range(i + 1, len(nums)):
+        if nums[i] + nums[j] == target:
+            pairs.append((nums[i], nums[j]))
+print("Target Pairs:", pairs)
+Use code with caution.
+
+8. Move All Zeros to the End
+
+Question: Write a Python program to move all 0s in a list to the end while maintaining the relative order of non-zero elements.
+python
+nums =
+non_zeros = [x for x in nums if x != 0]
+zeros = [0] * nums.count(0)
+print("Result:", non_zeros + zeros)
+Use code with caution.
+
+9. Check if a List is Sorted
+
+Question: Write a Python program to check whether a given list is sorted in ascending order.
+python
+nums =
+is_sorted = nums == sorted(nums)
+print("Is Sorted:", is_sorted)
+Use code with caution.
+
+10. Find Missing Number from 1 to N
+
+Question: Given a list containing n-1 distinct numbers from 1 to n, find the missing number.
+python
+nums =  # 4 is missing
+n = 6
+expected_sum = n * (n + 1) // 2
+print("Missing Number:", expected_sum - sum(nums))
+Use code with caution.
+
+11. Cumulative Sum of a List
+
+Question: Write a Python program to generate a new list where each element is the cumulative sum of elements up to that index.
+python
+nums =
+cum_sum = [sum(nums[:i+1]) for i in range(len(nums))]
+print("Cumulative Sum:", cum_sum)  # Output:
+Use code with caution.
+
+12. Remove All Occurrences of a Specific Element
+
+Question: Write a Python program to remove all occurrences of a given value from a list using list comprehension.
+python
+nums =
+val = 20
+filtered = [x for x in nums if x != val]
+print("Updated List:", filtered)
+Use code with caution.
+
+13. Find Words Longer Than n Characters
+
+Question: Write a Python program to filter and print all words from a list whose length is greater than n.
+python
+words = ["apple", "bat", "banana", "cat", "cherry"]
+n = 4
+long_words = [w for w in words if len(w) > n]
+print("Long Words:", long_words)
+Use code with caution.
+
+14. Swap First and Last Elements
+
+Question: Write a Python program to swap the first and last elements of a list in place.
+python
+items =
+items, items[-1] = items[-1], items
+print("Swapped:", items)
+Use code with caution.
+
+15. Merge Two Lists Alternating Elements
+
+Question: Write a Python program to combine two equal-length lists by alternating their elements.
+python
+a = [1, 2, 3]
+b = ['a', 'b', 'c']
+merged = [item for pair in zip(a, b) for item in pair]
+print("Alternating Merge:", merged)  # Output: [1, 'a', 2, 'b', 3, 'c']
+Use code with caution.
+
+16. Find Frequency of Each Element in a List
+
+Question: Write a Python program to count and print the frequency of each unique element in a list.
+python
+nums = ['a', 'b', 'a', 'c', 'b', 'a']
+for item in sorted(set(nums)):
+    print(f"{item}: {nums.count(item)}")
+Use code with caution.
+
+17. Split a List into Chunks of Size n
+
+Question: Write a Python program to divide a list into smaller sublists (chunks) of size n.
+python
+data =
+n = 3
+chunks = [data[i:i+n] for i in range(0, len(data), n)]
+print("Chunks:", chunks)  # Output: [,,]
+Use code with caution.
+
+18. Find Elements Appearing Only Once
+
+Question: Write a Python program to extract all elements from a list that occur strictly once.
+python
+nums =
+once = [x for x in nums if nums.count(x) == 1]
+print("Appearing Once:", once)  # Output:
+Use code with caution.
+
+19. Transpose a 2D Matrix Using Lists
+
+Question: Write a Python program to find the transpose (rows converted to columns) of a 2D list matrix.
+python
+matrix = [,]
+transpose = [[row[i] for row in matrix] for i in range(len(matrix))]
+print("Transpose:", transpose)  # Output: [,,]
+Use code with caution.
+
+20. Check if Two Lists are Circularly Identical
+
+Question: Write a Python program to check if two lists contain the exact same elements in the same circular order.
+python
+l1 =
+l2 =
+is_circular = len(l1) == len(l2) and str(l2)[1:-1] in str(l1 + l1)
+print("Circularly Identical:", is_circular)
