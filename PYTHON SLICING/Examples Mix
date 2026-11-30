@@ -1,0 +1,172 @@
+1. Extract First and Last Three Characters
+Question: Write a Python program to extract and concatenate the first 3 characters and the last 3 characters of a string.
+
+text = "Programming"
+result = text[:3] + text[-3:]
+print("First 3 + Last 3:", result)  # Output: Proing
+==================================================================================================
+
+2. Remove First and Last Characters
+Question: Write a Python program to remove both the first and the last character from a given string using slicing.
+
+word = "Python"
+trimmed = word[1:-1]
+print("Trimmed Word:", trimmed)  # Output: ytho
+==================================================================================================
+
+3. Extract Characters at Even Indices
+Question: Write a Python program to extract all characters located at even index positions (0, 2, 4, ...) from a string.
+
+text = "DataScience"
+even_chars = text[::2]
+print("Even Index Chars:", even_chars)  # Output: DtSine
+==================================================================================================
+
+4. Extract Characters at Odd Indices in Reverse
+Question: Write a Python program to extract characters at odd indices (1, 3, 5, ...) and then reverse the resulting substring.
+
+text = "abcdefgh"
+odd_reversed = text[1::2][::-1]
+print("Reversed Odd Chars:", odd_reversed)  # Output: hfdb
+==================================================================================================
+
+5. Check Palindrome Using Slicing
+Question: Write a Python program to check whether a given word is a palindrome using reverse slicing.
+
+word = "madam"
+is_palindrome = word == word[::-1]
+print("Is Palindrome:", is_palindrome)  # Output: True
+==================================================================================================
+
+6. Extract Domain Extension from a Filename
+Question: Write a Python program using negative slicing to extract the file extension (last 3 characters) from "report_final.pdf".
+
+filename = "report_final.pdf"
+extension = filename[-3:]
+print("Extension:", extension)  # Output: pdf
+==================================================================================================
+
+7. Reverse Only the First Half of a String
+Question: Write a Python program to reverse only the first half of an even-length string while keeping the second half unchanged.
+
+text = "PYTHON"
+mid = len(text) // 2
+result = text[:mid][::-1] + text[mid:]
+print("First Half Reversed:", result)  # Output: TYPHON
+==================================================================================================
+
+8. Extract Middle Substring Excluding Outer Two Characters on Both Sides
+Question: Write a Python program to extract the central portion of a string by excluding the first 2 and last 2 characters.
+
+code = "<<ACTIVE>>"
+status = code[2:-2]
+print("Status:", status)  # Output: ACTIVE
+==================================================================================================
+
+9. Split a List into Two Equal Halves
+Question: Write a Python program to split an even-length list into two separate lists representing the first half and the second half.
+
+nums = [10, 20, 30, 40, 50, 60]
+mid = len(nums) // 2
+first_half = nums[:mid]
+second_half = nums[mid:]
+print("First Half:", first_half, "| Second Half:", second_half)
+==================================================================================================
+
+10. Rotate a List Left by k Positions
+Question: Write a Python program to rotate a list to the left by k elements using slicing.
+
+arr = [1, 2, 3, 4, 5]
+k = 2
+rotated = arr[k:] + arr[:k]
+print("Left Rotated:", rotated)  # Output: [3, 4, 5, 1, 2]
+==================================================================================================
+
+11. Replace Middle Elements of a List Using Slice Assignment
+Question: Given a list of 5 numbers, replace the middle three elements with [99, 100] using slice assignment.
+
+nums = [10, 20, 30, 40, 50]
+nums[1:4] = [99, 100]
+print("Modified List:", nums)  # Output: [10, 99, 100, 50]
+==================================================================================================
+
+12. Insert Elements into a List Without Replacing Any Item
+Question: Write a Python program using empty slice assignment lst[2:2] to insert ['X', 'Y'] at index 2 without deleting existing elements.
+
+letters = ['A', 'B', 'C', 'D']
+letters[2:2] = ['X', 'Y']
+print("After Insertion:", letters)  # Output: ['A', 'B', 'X', 'Y', 'C', 'D']
+==================================================================================================
+
+13. Delete Every Second Element from a List In-Place
+Question: Write a Python program using del and step slicing to delete all elements at even indices from a list.
+
+nums = [10, 20, 30, 40, 50, 60]
+del nums[::2]
+print("Remaining Elements:", nums)  # Output: [20, 40, 60]
+==================================================================================================
+
+14. Reverse a Sub-Section of a List In-Place
+Question: Write a Python program to reverse only the elements from index 1 to 4 (inclusive) inside a list using slice assignment.
+
+nums = [1, 2, 3, 4, 5, 6]
+nums[1:5] = nums[1:5][::-1]
+print("Sub-list Reversed:", nums)  # Output: [1, 5, 4, 3, 2, 6]
+==================================================================================================
+
+15. Extract Every Third Element from a Tuple in Reverse Order
+Question: Write a Python program to extract every 3rd element from a tuple starting from the last element moving backward.
+
+t = (10, 20, 30, 40, 50, 60, 70, 80, 90)
+res = t[::-3]
+print("Every 3rd Reversed:", res)  # Output: (90, 60, 30)
+==================================================================================================
+
+16. Clone a List and Verify Independence
+Question: Write a Python program to clone a list using [:] slicing, modify the clone, and verify that the original list remains unchanged.
+
+original = [1, 2, 3]
+clone = original[:]
+clone.append(4)
+print("Original:", original, "| Clone:", clone)
+==================================================================================================
+
+17. Reusable slice() Object Across Multiple Records
+Question: Create a named slice(0, 4) object to extract the year prefix from multiple date strings formatted as "YYYY-MM-DD".
+
+year_slice = slice(0, 4)
+d1 = "2026-11-30"
+d2 = "2024-08-15"
+print("Years:", d1[year_slice], d2[year_slice])  # Output: 2026 2024
+==================================================================================================
+
+18. Swap First Two and Last Two Elements of a List
+Question: Write a Python program using slicing to swap the first 2 elements of a list with its last 2 elements.
+
+arr = [10, 20, 30, 40, 50, 60]
+swapped = arr[-2:] + arr[2:-2] + arr[:2]
+print("Swapped Ends:", swapped)  # Output: [50, 60, 30, 40, 10, 20]
+==================================================================================================
+
+19. Check If a List is Symmetric (Mirror Image)
+Question: Write a Python program using slicing to check if the first half of a list is the exact reverse of its second half.
+
+arr = [1, 2, 3, 3, 2, 1]
+mid = len(arr) // 2
+is_mirror = arr[:mid] == arr[mid:][::-1]
+print("Is Mirror List:", is_mirror)  # Output: True
+==================================================================================================
+
+20. Parse Fixed-Width Record String Using slice() Objects
+Question: Given a fixed-width string "EMP102Rahul     IT   ", use named slice() objects to extract emp_id (0–6), name (6–16), and dept (16–21).
+
+record = "EMP102Rahul     IT   "
+id_sl = slice(0, 6)
+name_sl = slice(6, 16)
+dept_sl = slice(16, 21)
+
+print(f"ID: {record[id_sl]} | Name: {record[name_sl].strip()} | Dept: {record[dept_sl].strip()}")
+Use code with caution.
+Ab aapke Slicing ke notes aur 20 questions complete hain! Kya hum ab Searching Algorithms (Linear Search & Binary Search) ke master notes—Box Diagram + English Definition + Hinglish Explanation + Code—se shuru karein?
+AI responses may include mistakes. For financial advice, consult a professional. Learn more
+Try without personalization
