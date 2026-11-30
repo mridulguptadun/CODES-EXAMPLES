@@ -1,0 +1,393 @@
+1. Create a text file named hello.txt and write a welcome message into it.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "w");
+    if (fp == NULL) {
+        printf("Failed to create file.\n");
+        return 1;
+    }
+    fprintf(fp, "Welcome to File Handling in C!\n");
+    fclose(fp);
+    printf("File written successfully.\n");
+    return 0;
+}
+===================================================================================
+
+2. Read and display the contents of hello.txt character by character using fgetc().
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "r");
+    if (fp == NULL) {
+        printf("File not found.\n");
+        return 1;
+    }
+    int ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        putchar(ch);
+    }
+    fclose(fp);
+    return 0;
+}
+===================================================================================
+
+3. Read and display a text file line by line using fgets().
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "r");
+    if (fp == NULL) {
+        printf("File not found.\n");
+        return 1;
+    }
+    char line;
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+    fclose(fp);
+    return 0;
+}
+===================================================================================
+
+4. Append a new line to an existing file without deleting its previous content.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "a");
+    if (fp == NULL) {
+        printf("Unable to open file.\n");
+        return 1;
+    }
+    fputs("This line was appended later.\n", fp);
+    fclose(fp);
+    printf("Line appended successfully.\n");
+    return 0;
+}
+===================================================================================
+
+5. Write N numbers (1 to 10) into a file named numbers.txt.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("numbers.txt", "w");
+    if (fp == NULL) return 1;
+
+    for (int i = 1; i <= 10; i++) {
+        fprintf(fp, "%d\n", i);
+    }
+    fclose(fp);
+    printf("Numbers saved.\n");
+    return 0;
+}
+===================================================================================
+
+6. Read integers from numbers.txt and calculate their sum.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("numbers.txt", "r");
+    if (fp == NULL) return 1;
+
+    int num, sum = 0;
+    while (fscanf(fp, "%d", &num) == 1) {
+        sum += num;
+    }
+    fclose(fp);
+    printf("Sum of numbers in file = %d\n", sum);
+    return 0;
+}
+===================================================================================
+
+7. Copy the contents of source.txt into destination.txt.
+
+#include <stdio.h>
+int main() {
+    FILE *src = fopen("source.txt", "r");
+    FILE *dest = fopen("destination.txt", "w");
+    if (src == NULL || dest == NULL) {
+        printf("Error opening files.\n");
+        return 1;
+    }
+    int ch;
+    while ((ch = fgetc(src)) != EOF) {
+        fputc(ch, dest);
+    }
+    fclose(src);
+    fclose(dest);
+    printf("File copied successfully.\n");
+    return 0;
+}
+===================================================================================
+
+8. Check if a file exists before reading it.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("sample.txt", "r");
+    if (fp == NULL) {
+        printf("File does NOT exist.\n");
+    } else {
+        printf("File exists!\n");
+        fclose(fp);
+    }
+    return 0;
+}
+===================================================================================
+
+9. Count the total number of characters in a text file.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "r");
+    if (fp == NULL) return 1;
+
+    int count = 0;
+    while (fgetc(fp) != EOF) {
+        count++;
+    }
+    fclose(fp);
+    printf("Total characters = %d\n", count);
+    return 0;
+}
+===================================================================================
+
+10. Count the total number of lines in a text file.
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "r");
+    if (fp == NULL) return 1;
+
+    int lines = 0, ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        if (ch == '\n') lines++;
+    }
+    fclose(fp);
+    printf("Total newline-terminated lines = %d\n", lines);
+    return 0;
+}
+===================================================================================
+
+11. Count the total number of words in a text file.
+
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    FILE *fp = fopen("hello.txt", "r");
+    if (fp == NULL) return 1;
+
+    int ch, words = 0, inWord = 0;
+    while ((ch = fgetc(fp)) != EOF) {
+        if (!isspace(ch)) {
+            if (!inWord) {
+                words++;
+                inWord = 1;
+            }
+        } else {
+            inWord = 0;
+        }
+    }
+    fclose(fp);
+    printf("Total words = %d\n", words);
+    return 0;
+}
+===================================================================================
+
+12. Merge two text files (file1.txt and file2.txt) into merged.txt.
+
+#include <stdio.h>
+void copyStream(FILE *src, FILE *dest) {
+    int ch;
+    while ((ch = fgetc(src)) != EOF) fputc(ch, dest);
+}
+
+int main() {
+    FILE *f1 = fopen("file1.txt", "r");
+    FILE *f2 = fopen("file2.txt", "r");
+    FILE *out = fopen("merged.txt", "w");
+    if (!f1 || !f2 || !out) return 1;
+
+    copyStream(f1, out);
+    fputc('\n', out);
+    copyStream(f2, out);
+
+    fclose(f1);
+    fclose(f2);
+    fclose(out);
+    printf("Files merged successfully.\n");
+    return 0;
+}
+===================================================================================
+
+13. Convert all lowercase letters of a file to uppercase and write to a new file.
+
+#include <stdio.h>
+#include <ctype.h>
+int main() {
+    FILE *in = fopen("input.txt", "r");
+    FILE *out = fopen("upper.txt", "w");
+    if (!in || !out) return 1;
+
+    int ch;
+    while ((ch = fgetc(in)) != EOF) {
+        fputc(toupper(ch), out);
+    }
+    fclose(in);
+    fclose(out);
+    printf("Converted to uppercase.\n");
+    return 0;
+}
+===================================================================================
+
+14. Search for a specific word in a file and count its occurrences.
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp = fopen("notes.txt", "r");
+    if (fp == NULL) return 1;
+
+    char word, target[] = "C";
+    int count = 0;
+    while (fscanf(fp, "%99s", word) == 1) {
+        if (strcmp(word, target) == 0) count++;
+    }
+    fclose(fp);
+    printf("Occurrences of '%s' = %d\n", target, count);
+    return 0;
+}
+===================================================================================
+
+15. Write an array of Student structures to a text file using fprintf().
+
+#include <stdio.h>
+struct Student {
+    int roll;
+    char name;
+    float marks;
+};
+
+int main() {
+    struct Student list = {{1, "Aarav", 85.5}, {2, "Neha", 91.0}};
+    FILE *fp = fopen("records.txt", "w");
+    if (fp == NULL) return 1;
+
+    for (int i = 0; i < 2; i++) {
+        fprintf(fp, "%d %s %.1f\n", list[i].roll, list[i].name, list[i].marks);
+    }
+    fclose(fp);
+    printf("Records saved.\n");
+    return 0;
+}
+===================================================================================
+
+16. Read Student records back from records.txt using fscanf().
+
+#include <stdio.h>
+struct Student {
+    int roll;
+    char name;
+    float marks;
+};
+
+int main() {
+    struct Student s;
+    FILE *fp = fopen("records.txt", "r");
+    if (fp == NULL) return 1;
+
+    while (fscanf(fp, "%d %49s %f", &s.roll, s.name, &s.marks) == 3) {
+        printf("Roll: %d | Name: %s | Marks: %.1f\n", s.roll, s.name, s.marks);
+    }
+    fclose(fp);
+    return 0;
+}
+===================================================================================
+
+17. Save and load an array of structures in binary format using fwrite() and fread().
+
+#include <stdio.h>
+typedef struct {
+    int id;
+    float price;
+} Product;
+
+int main() {
+    Product items = {{101, 250.0}, {102, 499.5}};
+    Product loaded;
+
+    FILE *fw = fopen("products.bin", "wb");
+    if (fw) {
+        fwrite(items, sizeof(Product), 2, fw);
+        fclose(fw);
+    }
+
+    FILE *fr = fopen("products.bin", "rb");
+    if (fr) {
+        fread(loaded, sizeof(Product), 2, fr);
+        for (int i = 0; i < 2; i++) {
+            printf("ID: %d, Price: %.2f\n", loaded[i].id, loaded[i].price);
+        }
+        fclose(fr);
+    }
+    return 0;
+}
+===================================================================================
+
+18. Find the size of a file in bytes using fseek() and ftell().
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "rb");
+    if (fp == NULL) return 1;
+
+    fseek(fp, 0, SEEK_END);
+    long size = ftell(fp);
+    fclose(fp);
+
+    printf("File size = %ld bytes\n", size);
+    return 0;
+}
+===================================================================================
+
+19. Print the contents of a file in reverse order using fseek().
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("hello.txt", "rb");
+    if (fp == NULL) return 1;
+
+    fseek(fp, 0, SEEK_END);
+    long len = ftell(fp);
+
+    for (long i = len - 1; i >= 0; i--) {
+        fseek(fp, i, SEEK_SET);
+        putchar(fgetc(fp));
+    }
+    printf("\n");
+    fclose(fp);
+    return 0;
+}
+===================================================================================
+
+20. Rename and delete a file using rename() and remove().
+
+#include <stdio.h>
+int main() {
+    FILE *fp = fopen("temp.txt", "w");
+    if (fp) {
+        fputs("Temporary data", fp);
+        fclose(fp);
+    }
+
+    if (rename("temp.txt", "renamed.txt") == 0) {
+        printf("File renamed successfully.\n");
+    }
+
+    if (remove("renamed.txt") == 0) {
+        printf("File deleted successfully.\n");
+    }
+    return 0;
+}
