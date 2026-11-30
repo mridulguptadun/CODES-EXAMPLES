@@ -1,0 +1,402 @@
+1. Declare an integer variable and a pointer, and print the variable's value and memory address using both.
+
+#include <stdio.h>
+int main() {
+    int num = 42;
+    int *ptr = &num;
+
+    printf("Value using variable: %d\n", num);
+    printf("Value using pointer:  %d\n", *ptr);
+    printf("Address using &num:   %p\n", (void*)&num);
+    printf("Address using ptr:    %p\n", (void*)ptr);
+    return 0;
+}
+==========================================================================================
+
+2. Modify the value of a variable indirectly using a pointer.
+
+#include <stdio.h>
+int main() {
+    int x = 10;
+    int *p = &x;
+
+    printf("Before: %d\n", x);
+    *p = 99;
+    printf("After:  %d\n", x);
+    return 0;
+}
+==========================================================================================
+
+3. Add two numbers using pointers.
+
+#include <stdio.h>
+int main() {
+    int a = 15, b = 25;
+    int *p1 = &a, *p2 = &b;
+
+    int sum = *p1 + *p2;
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+==========================================================================================
+
+4. Find the maximum of two numbers using pointers.
+
+#include <stdio.h>
+int main() {
+    int a = 34, b = 78;
+    int *p1 = &a, *p2 = &b;
+
+    if (*p1 > *p2) {
+        printf("Maximum = %d\n", *p1);
+    } else {
+        printf("Maximum = %d\n", *p2);
+    }
+    return 0;
+}
+==========================================================================================
+
+5. Demonstrate pointer arithmetic (++, --, +, -) on an integer array and print each element's address.
+
+#include <stdio.h>
+int main() {
+    int arr[] = {10, 20, 30, 40};
+    int *ptr = arr;
+
+    printf("Start: %d at %p\n", *ptr, (void*)ptr);
+    ptr++;
+    printf("After ptr++: %d at %p\n", *ptr, (void*)ptr);
+    ptr += 2;
+    printf("After ptr += 2: %d at %p\n", *ptr, (void*)ptr);
+    ptr--;
+    printf("After ptr--: %d at %p\n", *ptr, (void*)ptr);
+    return 0;
+}
+==========================================================================================
+
+6. Demonstrate a pointer-to-pointer (int **) and access the original variable's value through all levels.
+
+#include <stdio.h>
+int main() {
+    int val = 500;
+    int *ptr = &val;
+    int **pptr = &ptr;
+
+    printf("Direct value: %d\n", val);
+    printf("Single pointer (*ptr): %d\n", *ptr);
+    printf("Double pointer (**pptr): %d\n", **pptr);
+    return 0;
+}
+==========================================================================================
+
+7. Safely initialize a NULL pointer, check for NULL before dereferencing, and then assign it a valid address.
+
+#include <stdio.h>
+int main() {
+    int *ptr = NULL;
+
+    if (ptr == NULL) {
+        printf("Pointer is currently NULL.\n");
+    }
+
+    int data = 75;
+    ptr = &data;
+
+    if (ptr != NULL) {
+        printf("Pointer now holds value: %d\n", *ptr);
+    }
+    return 0;
+}
+==========================================================================================
+
+8. Swap two integers using a function and pointers (Call by Reference).
+
+#include <stdio.h>
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+    swap(&x, &y);
+    printf("After swap: x = %d, y = %d\n", x, y);
+    return 0;
+}
+==========================================================================================
+
+9. Read and print elements of an array using pointer notation *(arr + i) instead of array indexing arr[i].
+
+#include <stdio.h>
+int main() {
+    int arr[5];
+    printf("Enter 5 integers: ");
+    for (int i = 0; i < 5; i++) {
+        scanf("%d", (arr + i));
+    }
+
+    printf("Elements: ");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+    return 0;
+}
+==========================================================================================
+
+10. Calculate the sum of all elements in an array using a pointer.
+
+#include <stdio.h>
+int main() {
+    int arr[] = {5, 10, 15, 20, 25};
+    int *ptr = arr, sum = 0;
+
+    for (int i = 0; i < 5; i++) {
+        sum += *(ptr + i);
+    }
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+==========================================================================================
+
+11. Reverse an array in-place using two pointers (start and end).
+
+#include <stdio.h>
+int main() {
+    int arr[] = {1, 2, 3, 4, 5};
+    int *start = arr;
+    int *end = arr + 4;
+
+    while (start < end) {
+        int temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+
+    printf("Reversed array: ");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+    return 0;
+}
+==========================================================================================
+
+12. Search for an element in an array using a pointer and return its position.
+
+#include <stdio.h>
+int search(int *arr, int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (*(arr + i) == target) return i;
+    }
+    return -1;
+}
+
+int main() {
+    int nums[] = {12, 34, 56, 78, 90};
+    int pos = search(nums, 5, 56);
+    printf(pos != -1 ? "Found at index %d\n" : "Not found\n", pos);
+    return 0;
+}
+==========================================================================================
+
+13. Find the length of a string using a character pointer (char *).
+
+#include <stdio.h>
+int stringLength(char *str) {
+    char *p = str;
+    while (*p != '\0') {
+        p++;
+    }
+    return p - str;
+}
+
+int main() {
+    char word[] = "Pointers";
+    printf("Length = %d\n", stringLength(word));
+    return 0;
+}
+==========================================================================================
+
+14. Copy one string into another using character pointers without <string.h>.
+
+#include <stdio.h>
+void stringCopy(char *dest, const char *src) {
+    while (*src != '\0') {
+        *dest = *src;
+        dest++;
+        src++;
+    }
+    *dest = '\0';
+}
+
+int main() {
+    char source[] = "Dynamic C";
+    char target[50];
+    stringCopy(target, source);
+    printf("Copied string: %s\n", target);
+    return 0;
+}
+==========================================================================================
+
+15. Dynamically allocate memory for N integers using malloc(), store values, print their sum, and release memory using free().
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n = 4, sum = 0;
+    int *arr = (int *)malloc(n * sizeof(int));
+    if (arr == NULL) return 1;
+
+    for (int i = 0; i < n; i++) {
+        arr[i] = (i + 1) * 10;
+        sum += arr[i];
+    }
+
+    printf("Sum = %d\n", sum);
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+==========================================================================================
+
+16. Dynamically allocate memory for N integers using calloc() and verify that all elements are initialized to 0.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n = 5;
+    int *arr = (int *)calloc(n, sizeof(int));
+    if (arr == NULL) return 1;
+
+    printf("Default values with calloc: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+==========================================================================================
+
+17. Find the largest element in a dynamically allocated array using malloc().
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n = 5;
+    int *arr = (int *)malloc(n * sizeof(int));
+    if (arr == NULL) return 1;
+
+    int sample[] = {23, 89, 12, 94, 45};
+    for (int i = 0; i < n; i++) arr[i] = sample[i];
+
+    int max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) max = arr[i];
+    }
+
+    printf("Largest element = %d\n", max);
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+==========================================================================================
+
+18. Dynamically allocate an array using malloc(), resize it to a larger size using realloc(), add new elements, and print the updated array.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *arr = (int *)malloc(2 * sizeof(int));
+    if (arr == NULL) return 1;
+
+    arr[0] = 10;
+    arr[1] = 20;
+
+    int *temp = (int *)realloc(arr, 4 * sizeof(int));
+    if (temp == NULL) {
+        free(arr);
+        return 1;
+    }
+    arr = temp;
+    arr[2] = 30;
+    arr[3] = 40;
+
+    printf("Resized array: ");
+    for (int i = 0; i < 4; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    free(arr);
+    arr = NULL;
+    return 0;
+}
+==========================================================================================
+
+19. Dynamically allocate memory for a string using malloc(), read a line of text, and free the memory afterward.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int size = 100;
+    char *text = (char *)malloc(size * sizeof(char));
+    if (text == NULL) return 1;
+
+    printf("Enter a sentence: ");
+    if (fgets(text, size, stdin) != NULL) {
+        printf("You entered: %s", text);
+    }
+
+    free(text);
+    text = NULL;
+    return 0;
+}
+==========================================================================================
+
+20. Dynamically allocate an array of N Student structures using malloc(), store their details, display them, and free the allocated memory.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Student {
+    int roll;
+    char name[30];
+    float marks;
+};
+
+int main() {
+    int n = 2;
+    struct Student *list = (struct Student *)malloc(n * sizeof(struct Student));
+    if (list == NULL) return 1;
+
+    list[0].roll = 101;
+    strcpy(list[0].name, "Aarav");
+    list[0].marks = 88.5;
+
+    list[1].roll = 102;
+    strcpy(list[1].name, "Priya");
+    list[1].marks = 93.0;
+
+    for (int i = 0; i < n; i++) {
+        printf("Roll: %d | Name: %s | Marks: %.1f\n",
+               list[i].roll, list[i].name, list[i].marks);
+    }
+
+    free(list);
+    list = NULL;
+    return 0;
+}
