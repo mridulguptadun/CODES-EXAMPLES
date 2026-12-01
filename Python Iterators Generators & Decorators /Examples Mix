@@ -1,8 +1,6 @@
-
 1. Manual Iteration Over a List Using iter() and next()
-
 Question: Write a Python program to convert a list of fruits into an iterator and print its elements one by one using next(), handling StopIteration gracefully.
-python
+
 fruits = ["Apple", "Banana", "Cherry"]
 it = iter(fruits)
 
@@ -12,12 +10,11 @@ while True:
     except StopIteration:
         print("End of iterator reached.")
         break
-Use code with caution.
+=====================================================================================
 
 2. Custom Iterator Class for Even Numbers
-
 Question: Create a custom iterator class EvenNumbers that yields even numbers from 2 up to a given limit max_val.
-python
+
 class EvenNumbers:
     def __init__(self, max_val):
         self.max_val = max_val
@@ -34,12 +31,11 @@ class EvenNumbers:
         return val
 
 print("Even Numbers:", list(EvenNumbers(10)))
-Use code with caution.
+=====================================================================================
 
 3. Custom Reverse String Iterator
-
 Question: Implement a custom iterator class ReverseString that takes a string and iterates through its characters in reverse order.
-python
+
 class ReverseString:
     def __init__(self, text):
         self.text = text
@@ -55,12 +51,11 @@ class ReverseString:
         return self.text[self.index]
 
 print("Reversed:", "".join(ReverseString("PYTHON")))
-Use code with caution.
+=====================================================================================
 
 4. Custom Range Iterator with Step
-
 Question: Create a custom iterator class MyRange that mimics Python's built-in range(start, stop, step).
-python
+
 class MyRange:
     def __init__(self, start, stop, step=1):
         self.current = start
@@ -78,12 +73,11 @@ class MyRange:
         return val
 
 print("MyRange:", list(MyRange(1, 10, 2)))
-Use code with caution.
+=====================================================================================
 
 5. Check Whether an Object is Iterable
-
 Question: Write a Python function is_iterable(obj) that checks if a given object supports iteration using iter() inside a try-except block.
-python
+
 def is_iterable(obj):
     try:
         iter(obj)
@@ -93,15 +87,11 @@ def is_iterable(obj):
 
 print("List iterable?", is_iterable([1, 2, 3]))
 print("Int iterable?", is_iterable(100))
-Use code with caution.
-
-Part 2: Generators & yield (Questions 6–13)
-
+=====================================================================================
 
 6. Fibonacci Sequence Generator
-
 Question: Write a generator function fibonacci(n) that yields the first n numbers of the Fibonacci series one by one.
-python
+
 def fibonacci(n):
     a, b = 0, 1
     for _ in range(n):
@@ -109,24 +99,22 @@ def fibonacci(n):
         a, b = b, a + b
 
 print("Fibonacci:", list(fibonacci(7)))
-Use code with caution.
+=====================================================================================
 
 7. Prime Numbers Generator up to N
-
 Question: Write a generator function prime_generator(limit) that yields all prime numbers up to a given limit.
-python
+
 def prime_generator(limit):
     for num in range(2, limit + 1):
         if all(num % i != 0 for i in range(2, int(num**0.5) + 1)):
             yield num
 
 print("Primes up to 20:", list(prime_generator(20)))
-Use code with caution.
+=====================================================================================
 
 8. Infinite Counter Generator
-
 Question: Create an infinite generator infinite_counter(start=1) that yields incrementing numbers indefinitely, and print only the first 5 values using next().
-python
+
 def infinite_counter(start=1):
     while True:
         yield start
@@ -134,32 +122,29 @@ def infinite_counter(start=1):
 
 counter = infinite_counter(100)
 print([next(counter) for _ in range(5)])
-Use code with caution.
+=====================================================================================
 
 9. Chunk List Generator
-
 Question: Write a generator function chunk_list(data, size) that yields successive chunks of length size from a list.
-python
+
 def chunk_list(data, size):
     for i in range(0, len(data), size):
         yield data[i:i + size]
 
 print("Chunks:", list(chunk_list([1, 2, 3, 4, 5, 6, 7], 3)))
-Use code with caution.
+=====================================================================================
 
 10. Generator Expression for Filtering Vowels
-
 Question: Use a generator expression (with parentheses ()) to extract and join all vowels from a sentence without creating an intermediate list.
-python
+
 sentence = "Generators save memory in Python"
 vowels = "".join(ch for ch in sentence if ch.lower() in "aeiou")
 print("Extracted Vowels:", vowels)
-Use code with caution.
+=====================================================================================
 
 11. Running Total Generator
-
 Question: Write a generator function running_total(numbers) that yields the cumulative sum as each number is processed.
-python
+
 def running_total(numbers):
     total = 0
     for num in numbers:
@@ -167,23 +152,21 @@ def running_total(numbers):
         yield total
 
 print("Running Totals:", list(running_total([10, 20, 30, 40])))
-Use code with caution.
+=====================================================================================
 
 12. Chaining Generators (yield from)
-
 Question: Write a generator function combine_sequences(seq1, seq2) using yield from to yield all items from the first sequence followed by the second.
-python
+
 def combine_sequences(seq1, seq2):
     yield from seq1
     yield from seq2
 
 print("Combined:", list(combine_sequences([1, 2], ["A", "B"])))
-Use code with caution.
+=====================================================================================
 
 13. Memory Size Comparison (sys.getsizeof)
-
 Question: Demonstrate the memory advantage of a generator expression over a list comprehension for 10,000 numbers using sys.getsizeof().
-python
+
 import sys
 
 list_comp = [x for x in range(10000)]
@@ -191,15 +174,11 @@ gen_exp = (x for x in range(10000))
 
 print("List memory (bytes):", sys.getsizeof(list_comp))
 print("Generator memory (bytes):", sys.getsizeof(gen_exp))
-Use code with caution.
-
-Part 3: Decorators (@decorator) (Questions 14–20)
-
+=====================================================================================
 
 14. Execution Timer Decorator
-
 Question: Write a decorator @timer that measures and prints the time taken (in seconds) by any decorated function to execute.
-python
+
 import time
 
 def timer(func):
@@ -216,12 +195,11 @@ def compute():
     return sum(range(100000))
 
 compute()
-Use code with caution.
+=====================================================================================
 
 15. Uppercase Output Decorator
-
 Question: Write a decorator @uppercase_result that converts the string return value of any function into uppercase.
-python
+
 def uppercase_result(func):
     def wrapper(*args, **kwargs):
         return func(*args, **kwargs).upper()
@@ -232,12 +210,11 @@ def greet(name):
     return f"welcome, {name}"
 
 print(greet("rahul"))
-Use code with caution.
+=====================================================================================
 
 16. Authentication Check Decorator
-
 Question: Create a decorator @require_login that checks a global is_logged_in boolean before running a function; if False, it prints "Access Denied".
-python
+
 is_logged_in = False
 
 def require_login(func):
@@ -253,12 +230,11 @@ def view_dashboard():
     print("Dashboard Data Loaded!")
 
 view_dashboard()
-Use code with caution.
+=====================================================================================
 
 17. Positive Argument Validator Decorator
-
 Question: Write a decorator @positive_only that verifies all numeric arguments passed to a function are greater than zero, raising a ValueError otherwise.
-python
+
 def positive_only(func):
     def wrapper(*args):
         if any(x <= 0 for x in args):
@@ -271,12 +247,11 @@ def rectangle_area(l, w):
     return l * w
 
 print("Area:", rectangle_area(5, 4))
-Use code with caution.
+=====================================================================================
 
 18. Decorator with Arguments (@repeat(n))
-
 Question: Write a parameterized decorator @repeat(n) that executes the decorated function n times whenever it is called.
-python
+
 def repeat(n):
     def decorator(func):
         def wrapper(*args, **kwargs):
@@ -290,12 +265,11 @@ def alert():
     print("System Check OK!")
 
 alert()
-Use code with caution.
+=====================================================================================
 
 19. Function Call Counter Decorator
-
 Question: Write a decorator @count_calls that tracks and prints how many times a decorated function has been invoked.
-python
+
 def count_calls(func):
     def wrapper(*args, **kwargs):
         wrapper.calls += 1
@@ -310,12 +284,11 @@ def ping():
 
 ping()
 ping()
-Use code with caution.
+=====================================================================================
 
 20. Stacking Multiple Decorators
-
 Question: Create two decorators @bold (wraps text in <b>...</b>) and @italic (wraps text in <i>...</i>) and stack both on a single function.
-python
+
 def bold(func):
     def wrapper():
         return f"<b>{func()}</b>"
