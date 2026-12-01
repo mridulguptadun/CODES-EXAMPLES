@@ -1,0 +1,167 @@
+1. Cube of a Number
+Question: Write a lambda function to calculate the cube of a given number.
+
+cube = lambda x: x ** 3
+print("Cube of 4:", cube(4))  # Output: 64
+====================================================================================
+
+2. Check Divisibility by Both 3 and 5
+Question: Write a lambda function that takes an integer and returns True if it is divisible by both 3 and 5, otherwise False.
+
+is_divisible = lambda n: n % 3 == 0 and n % 5 == 0
+print("15 divisible?", is_divisible(15))  # Output: True
+print("10 divisible?", is_divisible(10))  # Output: False
+====================================================================================
+
+3. Maximum of Two Numbers Using Conditional Lambda
+Question: Write a lambda function using an inline if-else expression to return the larger of two numbers.
+
+maximum = lambda a, b: a if a > b else b
+print("Max:", maximum(25, 42))  # Output: 42
+====================================================================================
+
+4. Grade Classifier Using Nested Lambda
+Question: Write a nested conditional lambda function that returns "Distinction" for marks >= 75, "Pass" for marks >= 40, and "Fail" otherwise.
+
+grade = lambda m: "Distinction" if m >= 75 else ("Pass" if m >= 40 else "Fail")
+print("82 Marks:", grade(82))  # Output: Distinction
+print("35 Marks:", grade(35))  # Output: Fail
+====================================================================================
+
+5. Extract Last Character of a String
+Question: Write a lambda function that takes a non-empty string and returns its last character in uppercase.
+
+last_upper = lambda s: s[-1].upper()
+print("Result:", last_upper("python"))  # Output: N
+====================================================================================
+
+6. Calculate Simple Interest with Default Rate
+Question: Write a lambda function taking principal, time, and a default rate=5 to compute simple interest.
+
+simple_interest = lambda p, t, r=5: (p * r * t) / 100
+print("SI:", simple_interest(10000, 2))  # Output: 1000.0
+====================================================================================
+
+7. Convert Celsius List to Fahrenheit
+Question: Given a list of temperatures in Celsius, use map() and a lambda function to convert all temperatures to Fahrenheit.
+
+celsius = [0, 20, 37, 100]
+fahrenheit = list(map(lambda c: (c * 9/5) + 32, celsius))
+print("Fahrenheit:", fahrenheit)  # Output: [32.0, 68.0, 98.6, 212.0]
+====================================================================================
+
+8. Add Corresponding Elements of Two Lists
+Question: Given two equal-length numeric lists, use map() and a lambda function to compute their element-wise sum.
+
+a = [10, 20, 30]
+b = [1, 2, 3]
+sums = list(map(lambda x, y: x + y, a, b))
+print("Element-wise Sum:", sums)  # Output: [11, 22, 33]
+====================================================================================
+
+9. Capitalize and Strip Whitespace from Names
+Question: Given a list of messy string names with extra spaces, use map() and a lambda function to clean and title-case every name.
+
+names = ["  aarav ", "RIYA  ", "  kabir"]
+cleaned = list(map(lambda s: s.strip().title(), names))
+print("Cleaned Names:", cleaned)  # Output: ['Aarav', 'Riya', 'Kabir']
+====================================================================================
+
+10. Calculate Length of Each Word in a Sentence
+Question: Given a sentence, split it into words and use map() with a lambda function to get a list of word lengths.
+
+sentence = "Python lambda functions are concise"
+lengths = list(map(lambda w: len(w), sentence.split()))
+print("Word Lengths:", lengths)  # Output: [6, 6, 9, 3, 7]
+====================================================================================
+
+11. Apply 18% GST to Product Prices
+Question: Given a list of base product prices, use map() and a lambda function to compute the final price including 18% GST rounded to 2 decimal places.
+
+prices = [100, 250, 499]
+final_prices = list(map(lambda p: round(p * 1.18, 2), prices))
+print("With GST:", final_prices)  # Output: [118.0, 295.0, 588.82]
+====================================================================================
+
+12. Filter Positive Numbers from a Mixed List
+Question: Write a Python program using filter() and a lambda function to extract only strictly positive numbers (> 0) from a list.
+
+nums = [-12, 0, 5, -3, 19, 8, -1]
+positives = list(filter(lambda x: x > 0, nums))
+print("Positives:", positives)  # Output: [5, 19, 8]
+====================================================================================
+
+13. Filter Palindrome Words from a List
+Question: Given a list of words, use filter() and a lambda function to keep only the words that are palindromes (case-insensitive).
+
+words = ["Level", "Python", "Radar", "Code", "Madam"]
+palindromes = list(filter(lambda w: w.lower() == w.lower()[::-1], words))
+print("Palindromes:", palindromes)  # Output: ['Level', 'Radar', 'Madam']
+====================================================================================
+
+14. Filter Students Who Scored Above 80
+Question: Given a list of (student_name, marks) tuples, use filter() and a lambda function to extract students who scored more than 80.
+
+students = [("Aman", 76), ("Sneha", 91), ("Vikram", 84), ("Pooja", 68)]
+toppers = list(filter(lambda s: s[1] > 80, students))
+print("Toppers:", toppers)  # Output: [('Sneha', 91), ('Vikram', 84)]
+====================================================================================
+
+15. Filter Valid Email Strings
+Question: Given a list of strings, use filter() and a lambda function to keep only valid emails containing both '@' and '.'.
+
+emails = ["user@gmail.com", "invalid-email", "admin@college.in", "test@site"]
+valid = list(filter(lambda e: "@" in e and "." in e, emails))
+print("Valid Emails:", valid)  # Output: ['user@gmail.com', 'admin@college.in']
+====================================================================================
+
+16. Filter Non-Empty Strings from a List
+Question: Write a Python program using filter() and a lambda function to remove empty or whitespace-only strings from a list.
+
+items = ["Python", "", "   ", "SQL", None, "AI"]
+clean_items = list(filter(lambda x: isinstance(x, str) and x.strip() != "", items))
+print("Non-Empty Strings:", clean_items)  # Output: ['Python', 'SQL', 'AI']
+====================================================================================
+
+17. Find Maximum Element Using reduce()
+Question: Write a Python program using functools.reduce() and a lambda function to find the largest number in a list without using max().
+
+from functools import reduce
+
+nums = [34, 89, 12, 95, 67]
+largest = reduce(lambda a, b: a if a > b else b, nums)
+print("Largest Number:", largest)  # Output: 95
+====================================================================================
+
+18. Concatenate a List of Strings Using reduce()
+Question: Write a Python program using reduce() and a lambda function to join a list of words into a single hyphen-separated string.
+
+from functools import reduce
+
+words = ["2026", "12", "01"]
+date_str = reduce(lambda a, b: a + "-" + b, words)
+print("Formatted Date:", date_str)  # Output: 2026-12-01
+====================================================================================
+
+19. Sum of Squares of Even Numbers (filter + map + reduce)
+Question: Combine filter(), map(), and reduce() with lambda functions to calculate the sum of squares of all even numbers in a list.
+
+from functools import reduce
+
+nums = [1, 2, 3, 4, 5, 6]
+evens = filter(lambda x: x % 2 == 0, nums)
+squares = map(lambda x: x ** 2, evens)
+total = reduce(lambda a, b: a + b, squares)
+print("Sum of Even Squares:", total)  # Output: 56 (4 + 16 + 36)
+====================================================================================
+
+20. Sort List of Dictionaries by Nested Key Using sorted()
+Question: Given a list of product dictionaries, use sorted() and a lambda key to sort them in ascending order of price.
+
+products = [
+    {"name": "Keyboard", "price": 1500},
+    {"name": "Mouse", "price": 600},
+    {"name": "Monitor", "price": 12000}
+]
+sorted_products = sorted(products, key=lambda item: item["price"])
+print("Sorted Products:", sorted_products)
