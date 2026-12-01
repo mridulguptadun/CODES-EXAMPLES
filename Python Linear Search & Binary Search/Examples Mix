@@ -1,0 +1,375 @@
+1. Basic Linear Search Returning Index
+Question: Write a Python function to perform a linear search on a list and return the index of the target element, or -1 if not found.
+
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+print("Index:", linear_search([12, 45, 7, 23, 56], 23))  # Output: 3
+==========================================================================================================
+
+2. Find All Occurrences of a Target Element
+Question: Write a Python program using linear search to return a list of all indices where a target element appears in a list.
+
+def find_all_indices(arr, target):
+    return [i for i in range(len(arr)) if arr[i] == target]
+
+print("All Indices:", find_all_indices([4, 2, 7, 2, 9, 2], 2))  # Output: [1, 3, 5]
+==========================================================================================================
+
+3. Last Occurrence Using Reverse Linear Search
+Question: Write a Python function to find the last index at which a target value appears by scanning the list from right to left.
+
+def last_occurrence(arr, target):
+    for i in range(len(arr) - 1, -1, -1):
+        if arr[i] == target:
+            return i
+    return -1
+
+print("Last Index:", last_occurrence([10, 20, 30, 20, 40], 20))  # Output: 3
+==========================================================================================================
+
+4. Count Total Comparisons Made in Linear Search
+Question: Write a Python program that searches for a target using linear search and prints both the found index and the exact number of comparisons performed.
+
+def linear_search_stats(arr, target):
+    comparisons = 0
+    for i, val in enumerate(arr):
+        comparisons += 1
+        if val == target:
+            return i, comparisons
+    return -1, comparisons
+
+idx, comps = linear_search_stats([15, 8, 42, 19, 33], 19)
+print(f"Found at Index: {idx} | Comparisons: {comps}")
+==========================================================================================================
+
+5. Case-Insensitive Linear Search in a List of Strings
+Question: Write a Python function to search for a student's name in a list ignoring uppercase and lowercase differences.
+
+def search_student(names, query):
+    for i, name in enumerate(names):
+        if name.lower() == query.lower():
+            return i
+    return -1
+
+students = ["Aarav", "Riya", "Kabir", "Sneha"]
+print("Student Index:", search_student(students, "kabir"))  # Output: 2
+==========================================================================================================
+
+6. Linear Search in a 2D Matrix
+Question: Write a Python function to search for a target number inside a 2D list (matrix) and return its (row, col) coordinates, or None if absent.
+
+def search_matrix(matrix, target):
+    for r in range(len(matrix)):
+        for c in range(len(matrix[r])):
+            if matrix[r][c] == target:
+                return (r, c)
+    return None
+
+mat = [[10, 20, 30], [40, 50, 60], [70, 80, 90]]
+print("Coordinates:", search_matrix(mat, 60))  # Output: (1, 2)
+==========================================================================================================
+
+7. Find Minimum and Maximum Using Single-Pass Linear Scan
+Question: Write a Python program to find both the smallest and largest numbers in an unsorted list using a single linear scan without min() or max().
+
+def find_min_max(arr):
+    smallest = largest = arr[0]
+    for num in arr[1:]:
+        if num < smallest:
+            smallest = num
+        elif num > largest:
+            largest = num
+    return smallest, largest
+
+print("Min, Max:", find_min_max([34, 12, 89, 5, 67]))  # Output: (5, 89)
+==========================================================================================================
+
+8. Search for a Dictionary Record by Key Value
+Question: Given a list of employee dictionaries {"id": ..., "name": ...}, write a function using linear search to return the employee's name for a given emp_id.
+
+def find_employee(records, emp_id):
+    for emp in records:
+        if emp["id"] == emp_id:
+            return emp["name"]
+    return "Not Found"
+
+employees = [{"id": 101, "name": "Amit"}, {"id": 102, "name": "Neha"}]
+print("Employee:", find_employee(employees, 102))  # Output: Neha
+==========================================================================================================
+
+9. Find First Element Greater Than a Threshold K
+Question: Write a Python function using linear search to find the first element in a list that is strictly greater than a given value k.
+
+def first_greater(arr, k):
+    for i, val in enumerate(arr):
+        if val > k:
+            return i, val
+    return -1, None
+
+print("Index & Value:", first_greater([12, 18, 25, 40, 10], 20))  # Output: (2, 25)
+==========================================================================================================
+
+10. Sentinel Linear Search
+Question: Implement Sentinel Linear Search by placing the target element at the end of the list to eliminate the index boundary check inside the while loop.
+
+def sentinel_search(arr, target):
+    n = len(arr)
+    last = arr[-1]
+    arr[-1] = target
+    i = 0
+    while arr[i] != target:
+        i += 1
+    arr[-1] = last
+    if i < n - 1 or arr[-1] == target:
+        return i
+    return -1
+
+print("Sentinel Index:", sentinel_search([10, 50, 30, 70, 80], 70))  # Output: 3
+==========================================================================================================
+
+11. Find Element Appearing Only Once in a Sorted List (Linear Scan)
+Question: Given a sorted list where every element appears twice except one, find the single non-duplicate element.
+
+def single_element(arr):
+    for i in range(0, len(arr) - 1, 2):
+        if arr[i] != arr[i + 1]:
+            return arr[i]
+    return arr[-1]
+
+print("Unique Element:", single_element([1, 1, 2, 3, 3, 4, 4]))  # Output: 2
+==========================================================================================================
+
+12. Count Elements Within a Given Range [low, high]
+Question: Write a Python program using linear traversal to count how many elements in an unsorted list fall between low and high (inclusive).
+
+def count_in_range(arr, low, high):
+    return sum(1 for x in arr if low <= x <= high)
+
+print("Count in [20, 50]:", count_in_range([10, 25, 40, 55, 30, 5], 20, 50))  # Output: 3
+==========================================================================================================
+
+13. Standard Iterative Binary Search
+Question: Write an iterative Python function to find the index of a target element in an ascending sorted list using Binary Search.
+
+def binary_search(arr, target):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print("Index:", binary_search([5, 12, 19, 27, 35, 48], 27))  # Output: 3
+==========================================================================================================
+
+14. Recursive Binary Search
+Question: Implement Binary Search using recursion to locate a target value in a sorted list.
+
+def binary_search_rec(arr, target, low, high):
+    if low > high:
+        return -1
+    mid = (low + high) // 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        return binary_search_rec(arr, target, mid + 1, high)
+    return binary_search_rec(arr, target, low, mid - 1)
+
+nums = [10, 20, 30, 40, 50]
+print("Recursive Index:", binary_search_rec(nums, 40, 0, len(nums) - 1))  # Output: 3
+==========================================================================================================
+
+15. Binary Search on a Descending Sorted List
+Question: Modify Binary Search to find a target element in a list sorted in descending (largest to smallest) order.
+
+def binary_search_desc(arr, target):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] > target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print("Descending Index:", binary_search_desc([90, 75, 60, 45, 30, 15], 60))  # Output: 2
+==========================================================================================================
+
+16. Find First Occurrence in a Sorted List with Duplicates
+Question: Given a sorted list containing duplicate elements, use Binary Search to find the first (leftmost) index of a target value.
+
+def first_occurrence(arr, target):
+    low, high, result = 0, len(arr) - 1, -1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            result = mid
+            high = mid - 1  # Keep searching left
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return result
+
+print("First Occurrence:", first_occurrence([2, 4, 4, 4, 6, 8], 4))  # Output: 1
+==========================================================================================================
+
+17. Find Last Occurrence in a Sorted List with Duplicates
+Question: Given a sorted list containing duplicate elements, use Binary Search to find the last (rightmost) index of a target value.
+
+def last_occurrence_bs(arr, target):
+    low, high, result = 0, len(arr) - 1, -1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            result = mid
+            low = mid + 1   # Keep searching right
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return result
+
+print("Last Occurrence:", last_occurrence_bs([2, 4, 4, 4, 6, 8], 4))  # Output: 3
+==========================================================================================================
+
+18. Count Total Occurrences of a Number in a Sorted List
+Question: Using first and last occurrence Binary Search, count how many times a target number appears in a sorted list in \(O(\log n)\) time.
+
+def count_occurrences(arr, target):
+    first = first_occurrence(arr, target)
+    if first == -1:
+        return 0
+    last = last_occurrence_bs(arr, target)
+    return last - first + 1
+
+print("Count of 4:", count_occurrences([1, 2, 4, 4, 4, 4, 7, 9], 4))  # Output: 4
+==========================================================================================================
+
+19. Search Insert Position (Lower Bound)
+Question: Given a sorted list of distinct integers and a target value, return the index if the target is found; otherwise return the index where it would be inserted in order.
+
+def search_insert(arr, target):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return low
+
+print("Insert Position:", search_insert([1, 3, 5, 6], 4))  # Output: 2
+==========================================================================================================
+
+20. Floor and Ceiling of a Number in a Sorted List
+Question: Write a Python function using Binary Search to find the floor (greatest element <= target) and ceiling (smallest element >= target) in a sorted list.
+
+def floor_and_ceil(arr, target):
+    low, high = 0, len(arr) - 1
+    floor_val, ceil_val = None, None
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return arr[mid], arr[mid]
+        elif arr[mid] < target:
+            floor_val = arr[mid]
+            low = mid + 1
+        else:
+            ceil_val = arr[mid]
+            high = mid - 1
+    return floor_val, ceil_val
+
+print("Floor, Ceil:", floor_and_ceil([10, 20, 30, 40, 50], 25))  # Output: (20, 30)
+==========================================================================================================
+
+21. Integer Square Root Using Binary Search
+Question: Compute the integer square root of a positive number n (rounded down) using Binary Search without using math.sqrt() or ** 0.5.
+
+def int_sqrt(n):
+    low, high, ans = 1, n, 0
+    while low <= high:
+        mid = (low + high) // 2
+        if mid * mid == n:
+            return mid
+        elif mid * mid < n:
+            ans = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    return ans
+
+print("Integer Sqrt of 50:", int_sqrt(50))  # Output: 7
+==========================================================================================================
+
+22. Find Peak Element in a Mountain Array
+Question: A mountain array increases strictly up to a peak element and then decreases strictly. Find the index of the peak element using Binary Search.
+
+def find_peak(arr):
+    low, high = 0, len(arr) - 1
+    while low < high:
+        mid = (low + high) // 2
+        if arr[mid] < arr[mid + 1]:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+
+print("Peak Index:", find_peak([1, 3, 7, 12, 9, 4, 2]))  # Output: 3 (Value 12)
+==========================================================================================================
+
+23. Find Minimum Element in a Rotated Sorted Array
+Question: Given a sorted array with unique elements that has been rotated at some unknown pivot, find the minimum element using Binary Search.
+
+def find_min_rotated(arr):
+    low, high = 0, len(arr) - 1
+    while low < high:
+        mid = (low + high) // 2
+        if arr[mid] > arr[high]:
+            low = mid + 1
+        else:
+            high = mid
+    return arr[low]
+
+print("Min in Rotated:", find_min_rotated([40, 50, 10, 20, 30]))  # Output: 10
+==========================================================================================================
+
+24. Search in a Row-Wise & Column-Wise Sorted 2D Matrix
+Question: Write a Python function to efficiently search for a target value in a 2D matrix where each row and column is sorted in ascending order.
+
+def search_sorted_matrix(matrix, target):
+    row, col = 0, len(matrix[0]) - 1
+    while row < len(matrix) and col >= 0:
+        if matrix[row][col] == target:
+            return (row, col)
+        elif matrix[row][col] > target:
+            col -= 1
+        else:
+            row += 1
+    return None
+
+mat = [[10, 20, 30], [15, 25, 35], [27, 29, 37]]
+print("Found at:", search_sorted_matrix(mat, 29))  # Output: (2, 1)
+==========================================================================================================
+
+25. Using Python's Built-in bisect Module for Binary Search
+Question: Demonstrate how to use Python's standard bisect module (bisect_left and bisect_right) to locate insertion points in a sorted list.
+
+import bisect
+
+sorted_arr = [10, 20, 20, 20, 30, 40]
+left_idx = bisect.bisect_left(sorted_arr, 20)
+right_idx = bisect.bisect_right(sorted_arr, 20)
+print(f"Left Index: {left_idx} | Right Index: {right_idx}")  # Output: 1, 4
