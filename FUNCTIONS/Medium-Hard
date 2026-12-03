@@ -690,98 +690,81 @@ Also create a function to classify the temperature as Cold, Normal, or Hot.
 
 #include <stdio.h>
 
-// Celsius ko Fahrenheit mein convert karne ka function
+// 1. Celsius to Fahrenheit
 float celsiusToFahrenheit(float c) {
-    return (c * 9.0 / 5.0) + 32.0;
+    return (c * 9.0 / 5.0) + 32;
 }
 
-// Fahrenheit ko Celsius mein convert karne ka function
+// 2. Fahrenheit to Celsius
 float fahrenheitToCelsius(float f) {
-    return (f - 32.0) * 5.0 / 9.0;
+    return (f - 32) * 5.0 / 9.0;
 }
 
-// Celsius ko Kelvin mein convert karne ka function
+// 3. Celsius to Kelvin
 float celsiusToKelvin(float c) {
     return c + 273.15;
 }
 
-// Kelvin ko Celsius mein convert karne ka function
+// 4. Kelvin to Celsius
 float kelvinToCelsius(float k) {
     return k - 273.15;
 }
 
-// Temperature ko Cold, Normal, ya Hot classify karne ka function (Celsius ke base par)
-void classifyTemperature(float celsius) {
-    printf("Temperature Status : ");
-    if (celsius < 15.0) {
-        printf("COLD\n");
-    } else if (celsius <= 30.0) {
-        printf("NORMAL\n");
-    } else {
-        printf("HOT\n");
+// 5. Classify Temperature (based on Celsius)
+void classifyTemperature(float c) {
+    if (c < 15.0) {
+        printf("Condition: Cold\n");
+    } 
+    else if (c >= 15.0 && c <= 30.0) {
+        printf("Condition: Normal\n");
+    } 
+    else {
+        printf("Condition: Hot\n");
     }
 }
 
 int main() {
+    float temp, converted;
     int choice;
-    float temp, converted, tempInCelsius;
 
-    while (1) {
-        printf("\n====================================\n");
-        printf("   TEMPERATURE CONVERSION SYSTEM    \n");
-        printf("====================================\n");
-        printf("1. Celsius to Fahrenheit\n");
-        printf("2. Fahrenheit to Celsius\n");
-        printf("3. Celsius to Kelvin\n");
-        printf("4. Kelvin to Celsius\n");
-        printf("5. Exit\n");
-        printf("Apni choice enter karein (1-5): ");
-        scanf("%d", &choice);
+    printf("--- Temperature Conversion System ---\n");
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("3. Celsius to Kelvin\n");
+    printf("4. Kelvin to Celsius\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
 
-        if (choice == 5) {
-            printf("Program exit ho raha hai. Thank you!\n");
-            break;
-        }
+    printf("Enter temperature value: ");
+    scanf("%f", &temp);
 
-        if (choice < 1 || choice > 5) {
-            printf("Invalid choice! Kripya 1 se 5 ke beech number chunein.\n");
-            continue;
-        }
-
-        printf("Temperature enter karein: ");
-        scanf("%f", &temp);
-
-        printf("------------------------------------\n");
-        switch (choice) {
-            case 1:
-                converted = celsiusToFahrenheit(temp);
-                tempInCelsius = temp;
-                printf("%.2f Celsius = %.2f Fahrenheit\n", temp, converted);
-                break;
-            case 2:
-                converted = fahrenheitToCelsius(temp);
-                tempInCelsius = converted;
-                printf("%.2f Fahrenheit = %.2f Celsius\n", temp, converted);
-                break;
-            case 3:
-                converted = celsiusToKelvin(temp);
-                tempInCelsius = temp;
-                printf("%.2f Celsius = %.2f Kelvin\n", temp, converted);
-                break;
-            case 4:
-                converted = kelvinToCelsius(temp);
-                tempInCelsius = converted;
-                printf("%.2f Kelvin = %.2f Celsius\n", temp, converted);
-                break;
-        }
-
-        // Har conversion ke baad temperature ka status (Cold/Normal/Hot) dikhana
-        classifyTemperature(tempInCelsius);
-        printf("------------------------------------\n");
+    if (choice == 1) {
+        converted = celsiusToFahrenheit(temp);
+        printf("Temperature in Fahrenheit: %.2f F\n", converted);
+        classifyTemperature(temp);
+    } 
+    else if (choice == 2) {
+        converted = fahrenheitToCelsius(temp);
+        printf("Temperature in Celsius: %.2f C\n", converted);
+        classifyTemperature(converted);
+    } 
+    else if (choice == 3) {
+        converted = celsiusToKelvin(temp);
+        printf("Temperature in Kelvin: %.2f K\n", converted);
+        classifyTemperature(temp);
+    } 
+    else if (choice == 4) {
+        converted = kelvinToCelsius(temp);
+        printf("Temperature in Celsius: %.2f C\n", converted);
+        classifyTemperature(converted);
+    } 
+    else {
+        printf("Invalid choice! Please select between 1 and 4.\n");
     }
 
     return 0;
 }
+-------------------------------------------------------------------------------------------------
 ==================================================================================================
 Q9. Number Analysis System
 Write a program using separate functions to check whether a number is:
@@ -1348,131 +1331,177 @@ Write a program using recursive functions to calculate:
 
 #include <stdio.h>
 
-// 1. Factorial calculate karne ka recursive function
+// 1. Factorial of a number
 long long factorial(int n) {
-    if (n <= 1) {
-        return 1;
+    long long fact = 1;
+    for (int i = 1; i <= n; i++) {
+        fact = fact * i;
     }
-    return n * factorial(n - 1);
+    return fact;
 }
 
-// 2. Sum of digits calculate karne ka recursive function
+// 2. Sum of digits
 int sumOfDigits(int n) {
-    if (n == 0) {
-        return 0;
+    int sum = 0;
+    while (n > 0) {
+        sum = sum + (n % 10);
+        n = n / 10;
     }
-    return (n % 10) + sumOfDigits(n / 10);
+    return sum;
 }
 
-// 3. Power (base^exp) calculate karne ka recursive function
+// 3. Power of a number (base^exp)
 long long power(int base, int exp) {
-    if (exp == 0) {
-        return 1;
+    long long result = 1;
+    for (int i = 1; i <= exp; i++) {
+        result = result * base;
     }
-    return base * power(base, exp - 1);
+    return result;
 }
 
-// 4. Fibonacci series ka nth term nikalne ka recursive function
-int fibonacci(int n) {
-    if (n == 0) {
-        return 0;
+// 4. Fibonacci series up to n terms
+void fibonacci(int n) {
+    int a = 0, b = 1, next;
+    printf("Fibonacci Series: ");
+    for (int i = 1; i <= n; i++) {
+        printf("%d ", a);
+        next = a + b;
+        a = b;
+        b = next;
     }
-    if (n == 1) {
-        return 1;
-    }
-    return fibonacci(n - 1) + fibonacci(n - 2);
+    printf("\n");
 }
 
-// 5. Greatest Common Divisor (GCD) nikalne ka recursive function
+// 5. Greatest Common Divisor (GCD)
 int gcd(int a, int b) {
-    if (b == 0) {
-        return a;
+    int result = 1;
+    for (int i = 1; i <= a && i <= b; i++) {
+        if (a % i == 0 && b % i == 0) {
+            result = i;
+        }
     }
-    return gcd(b, a % b);
+    return result;
 }
 
 int main() {
-    int choice, num, base, exp, terms, num1, num2;
+    int choice, num, base, exp, num1, num2;
 
-    while (1) {
-        printf("\n========================================\n");
-        printf("      RECURSIVE NUMBER CALCULATOR       \n");
-        printf("========================================\n");
-        printf("1. Factorial of a number\n");
-        printf("2. Sum of digits\n");
-        printf("3. Power of a number\n");
-        printf("4. Fibonacci series\n");
-        printf("5. Greatest Common Divisor (GCD)\n");
-        printf("6. Exit\n");
-        printf("Apni choice enter karein (1-6): ");
-        scanf("%d", &choice);
+    printf("--- Math Operations Menu ---\n");
+    printf("1. Factorial of a number\n");
+    printf("2. Sum of digits\n");
+    printf("3. Power of a number\n");
+    printf("4. Fibonacci series\n");
+    printf("5. Greatest Common Divisor (GCD)\n");
+    printf("Enter your choice (1-5): ");
+    scanf("%d", &choice);
 
-        if (choice == 6) {
-            printf("Program exit ho raha hai. Thank you!\n");
-            break;
-        }
-
-        printf("----------------------------------------\n");
-        switch (choice) {
-            case 1:
-                printf("Number enter karein (non-negative): ");
-                scanf("%d", &num);
-                if (num < 0) {
-                    printf("Negative number ka factorial nahi hota!\n");
-                } else {
-                    printf("%d ka Factorial = %lld\n", num, factorial(num));
-                }
-                break;
-
-            case 2:
-                printf("Number enter karein: ");
-                scanf("%d", &num);
-                if (num < 0) num = -num; // Negative number ko positive bana kar sum nikalna
-                printf("Digits ka Sum = %d\n", sumOfDigits(num));
-                break;
-
-            case 3:
-                printf("Base number enter karein: ");
-                scanf("%d", &base);
-                printf("Exponent (power) enter karein (non-negative): ");
-                scanf("%d", &exp);
-                if (exp < 0) {
-                    printf("Negative exponent supported nahi hai!\n");
-                } else {
-                    printf("%d ^ %d = %lld\n", base, exp, power(base, exp));
-                }
-                break;
-
-            case 4:
-                printf("Fibonacci series ke kitne terms print karne hain? ");
-                scanf("%d", &terms);
-                if (terms <= 0) {
-                    printf("Kripya 1 ya usse zyada terms enter karein!\n");
-                } else {
-                    printf("Fibonacci Series: ");
-                    for (int i = 0; i < terms; i++) {
-                        printf("%d ", fibonacci(i));
-                    }
-                    printf("\n");
-                }
-                break;
-
-            case 5:
-                printf("Do numbers enter karein (space dekar): ");
-                scanf("%d %d", &num1, &num2);
-                if (num1 < 0) num1 = -num1;
-                if (num2 < 0) num2 = -num2;
-                printf("%d aur %d ka GCD = %d\n", num1, num2, gcd(num1, num2));
-                break;
-
-            default:
-                printf("Invalid choice! Kripya 1 se 6 ke beech number chunein.\n");
-        }
-        printf("----------------------------------------\n");
+    if (choice == 1) {
+        printf("Enter a number: ");
+        scanf("%d", &num);
+        printf("Factorial = %lld\n", factorial(num));
+    } 
+    else if (choice == 2) {
+        printf("Enter a number: ");
+        scanf("%d", &num);
+        printf("Sum of digits = %d\n", sumOfDigits(num));
+    } 
+    else if (choice == 3) {
+        printf("Enter base and exponent: ");
+        scanf("%d %d", &base, &exp);
+        printf("Power = %lld\n", power(base, exp));
+    } 
+    else if (choice == 4) {
+        printf("Enter number of terms: ");
+        scanf("%d", &num);
+        fibonacci(num);
+    } 
+    else if (choice == 5) {
+        printf("Enter two numbers: ");
+        scanf("%d %d", &num1, &num2);
+        printf("GCD = %d\n", gcd(num1, num2));
+    } 
+    else {
+        printf("Invalid choice! Please select 1 to 5.\n");
     }
 
     return 0;
 }
+
+---------------------------------------------------------------------------------------------------
+# 1. Factorial of a number
+def factorial(n):
+    fact = 1
+    for i in range(1, n + 1):
+        fact = fact * i
+    return fact
+
+# 2. Sum of digits
+def sum_of_digits(n):
+    total = 0
+    while n > 0:
+        total = total + (n % 10)
+        n = n // 10
+    return total
+
+# 3. Power of a number (base^exp)
+def power(base, exp):
+    result = 1
+    for i in range(exp):
+        result = result * base
+    return result
+
+# 4. Fibonacci series up to n terms
+def fibonacci(n):
+    a, b = 0, 1
+    print("Fibonacci Series:", end=" ")
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+    print()
+
+# 5. Greatest Common Divisor (GCD)
+def gcd(a, b):
+    result = 1
+    for i in range(1, min(a, b) + 1):
+        if a % i == 0 and b % i == 0:
+            result = i
+    return result
+
+# --- Main Menu ---
+print("--- Math Operations Menu ---")
+print("1. Factorial of a number")
+print("2. Sum of digits")
+print("3. Power of a number")
+print("4. Fibonacci series")
+print("5. Greatest Common Divisor (GCD)")
+
+choice = int(input("Enter your choice (1-5): "))
+
+if choice == 1:
+    num = int(input("Enter a number: "))
+    print("Factorial =", factorial(num))
+
+elif choice == 2:
+    num = int(input("Enter a number: "))
+    print("Sum of digits =", sum_of_digits(num))
+
+elif choice == 3:
+    base = int(input("Enter base: "))
+    exp = int(input("Enter exponent: "))
+    print("Power =", power(base, exp))
+
+elif choice == 4:
+    num = int(input("Enter number of terms: "))
+    fibonacci(num)
+
+elif choice == 5:
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    print("GCD =", gcd(num1, num2))
+
+else:
+    print("Invalid choice! Please select 1 to 5.")
+
 ===================================================================================================
 Q15. Employee Performance Analysis
 Create a program to manage performance records of 10 employees.
@@ -1723,6 +1752,94 @@ int main() {
 
     return 0;
 }
+-------------------------------------------------------------------------------------------------------
+# 1. Accept customer details
+def get_customer_details():
+    print("--- Enter Customer Details ---")
+    name = input("Customer Name: ")
+    phone = input("Phone Number: ")
+    days = int(input("Number of Days: "))
+    
+    print("\nRoom Types:")
+    print("1. Standard (₹1500/day)")
+    print("2. Deluxe   (₹2500/day)")
+    print("3. Suite    (₹4000/day)")
+    room_choice = int(input("Select Room Type (1-3): "))
+    
+    return name, phone, days, room_choice
+
+# 2. Calculate room charges based on room type
+def calculate_room_charges(room_choice, days):
+    if room_choice == 1:
+        room_type = "Standard"
+        rate = 1500
+    elif room_choice == 2:
+        room_type = "Deluxe"
+        rate = 2500
+    elif room_choice == 3:
+        room_type = "Suite"
+        rate = 4000
+    else:
+        room_type = "Standard (Default)"
+        rate = 1500
+        
+    room_total = rate * days
+    return room_type, room_total
+
+# 3. Calculate food and laundry charges
+def calculate_extra_charges():
+    print("\n--- Extra Services ---")
+    food = float(input("Enter Food Charges (₹): "))
+    laundry = float(input("Enter Laundry Charges (₹): "))
+    return food, laundry
+
+# 4. Apply discount based on number of booking days
+def calculate_discount(subtotal, days):
+    if days >= 7:
+        discount_rate = 0.15   # 15% discount for 7 or more days
+    elif days >= 3:
+        discount_rate = 0.10   # 10% discount for 3 to 6 days
+    else:
+        discount_rate = 0.0    # No discount for less than 3 days
+        
+    return subtotal * discount_rate
+
+# 5. Add 12% tax
+def calculate_tax(amount):
+    return amount * 0.12
+
+# 6 & 7. Calculate final bill and display complete reservation summary
+def display_summary(name, phone, days, room_type, room_total, food, laundry):
+    subtotal = room_total + food + laundry
+    discount = calculate_discount(subtotal, days)
+    after_discount = subtotal - discount
+    tax = calculate_tax(after_discount)
+    final_bill = after_discount + tax
+
+    print("\n=========================================")
+    print("        HOTEL RESERVATION SUMMARY        ")
+    print("=========================================")
+    print(f"Customer Name   : {name}")
+    print(f"Phone Number    : {phone}")
+    print(f"Room Type       : {room_type}")
+    print(f"Booking Days    : {days}")
+    print("-----------------------------------------")
+    print(f"Room Charges    : ₹{room_total:.2f}")
+    print(f"Food Charges    : ₹{food:.2f}")
+    print(f"Laundry Charges : ₹{laundry:.2f}")
+    print(f"Subtotal        : ₹{subtotal:.2f}")
+    print(f"Discount        : -₹{discount:.2f}")
+    print(f"Tax (12% GST)   : +₹{tax:.2f}")
+    print("-----------------------------------------")
+    print(f"FINAL BILL      : ₹{final_bill:.2f}")
+    print("=========================================")
+
+# --- Main Program ---
+name, phone, days, room_choice = get_customer_details()
+room_type, room_total = calculate_room_charges(room_choice, days)
+food, laundry = calculate_extra_charges()
+display_summary(name, phone, days, room_type, room_total, food, laundry)
+
 =======================================================================================================
 Q17. Matrix Operations Using Functions
 Write a C program using separate functions to perform:
