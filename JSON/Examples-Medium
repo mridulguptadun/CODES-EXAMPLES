@@ -5,18 +5,18 @@ from datetime import datetime
 nested_str = '{"user": {"id": 10, "profile": {"username": "coder_01"}}}'
 nested_data = json.loads(nested_str)
 print("Q26:", nested_data["user"]["profile"]["username"])
-
+=================================================================================
 # 27. Loop through students in JSON
 students_str = '{"students": [{"name": "Riya"}, {"name": "Kabir"}, {"name": "Sneha"}]}'
 students_data = json.loads(students_str)
 print("Q27 Students:")
 for s in students_data["students"]:
     print("-", s["name"])
-
+=================================================================================
 # 28. Add new student and convert back to JSON
 students_data["students"].append({"name": "Aarav"})
 print("Q28:", json.dumps(students_data))
-
+=================================================================================
 # 29. Filter employees with salary > 50000
 emp_json = '''[
     {"name": "Anil", "salary": 45000},
@@ -27,7 +27,7 @@ emp_json = '''[
 employees = json.loads(emp_json)
 high_earners = [e["name"] for e in employees if e["salary"] > 50000]
 print("Q29:", high_earners)
-
+=================================================================================
 # 30. Update inventory.json
 with open("inventory.json", "w") as f:
     json.dump({"pen": 10, "book": 5}, f)
@@ -41,17 +41,17 @@ if item_name in inv and inv[item_name] > 0:
     with open("inventory.json", "w") as f:
         json.dump(inv, f, indent=4)
 print("Q30 Updated Inventory:", inv)
-
+=================================================================================
 # 31. Merge two JSON strings
 d1 = json.loads('{"a": 1, "b": 2}')
 d2 = json.loads('{"c": 3, "d": 4}')
 merged = {**d1, **d2}
 print("Q31:", json.dumps(merged))
-
+=================================================================================
 # 32. Check if Python is in skills
 dev = json.loads('{"name": "Vikram", "skills": ["Java", "C++", "Python"]}')
 print("Q32 Has Python:", "Python" in dev["skills"])
-
+=================================================================================
 # 33. Function to validate JSON
 def is_valid_json(text):
     try:
@@ -61,18 +61,18 @@ def is_valid_json(text):
         return False
 
 print("Q33:", is_valid_json('{"a": 1}'), is_valid_json("{bad json}"))
-
+=================================================================================
 # 34. Average price of products
 prods = json.loads('[{"name": "A", "price": 100}, {"name": "B", "price": 200}, {"name": "C", "price": 300}]')
 avg_price = sum(p["price"] for p in prods) / len(prods)
 print("Q34 Average Price:", avg_price)
-
+=================================================================================
 # 35. List of tuples to list of dicts in JSON file
 tuples_data = [("Ram", 85), ("Shyam", 92)]
 dict_list = [{"name": name, "marks": marks} for name, marks in tuples_data]
 with open("marks.json", "w") as f:
     json.dump(dict_list, f, indent=4)
-
+=================================================================================
 # 36. Update task status in tasks.json
 tasks = [{"id": 1, "task": "Study", "done": False}, {"id": 2, "task": "Code", "done": False}]
 with open("tasks.json", "w") as f:
@@ -85,7 +85,7 @@ for t in loaded_tasks:
         t["done"] = True
 with open("tasks.json", "w") as f:
     json.dump(loaded_tasks, f, indent=4)
-
+=================================================================================
 # 37. Extract all "id" values recursively from nested JSON
 def extract_ids(obj, found=None):
     if found is None:
@@ -102,18 +102,18 @@ def extract_ids(obj, found=None):
 
 complex_data = {"id": 1, "items": [{"id": 2}, {"sub": {"id": 3}}]}
 print("Q37 All IDs:", extract_ids(complex_data))
-
+=================================================================================
 # 38. Delete a key from JSON file and save
 with open("product.json", "r") as f:
     p_data = json.load(f)
 p_data.pop("price", None)
 with open("product.json", "w") as f:
     json.dump(p_data, f, indent=4)
-
+=================================================================================
 # 39. Convert set to list before JSON serialization
 data_with_set = {"tags": list({1, 2, 3})}
 print("Q39:", json.dumps(data_with_set))
-
+=================================================================================
 # 40. Reusable function to save pretty JSON
 def save_pretty_json(json_str, filename):
     parsed = json.loads(json_str)
@@ -121,7 +121,7 @@ def save_pretty_json(json_str, filename):
         json.dump(parsed, f, indent=4)
 
 save_pretty_json('{"status":"ok","code":200}', "pretty.json")
-
+=================================================================================
 # 41. Weather API forecast loop
 weather_json = '''{
     "city": "Dehradun",
@@ -136,7 +136,7 @@ weather = json.loads(weather_json)
 print("Q41 Forecast:")
 for day in weather["forecast"]:
     print(f"{day['day']}: {day['temp']}°C")
-
+=================================================================================
 # 42. Prevent duplicate email before adding user
 users = [{"name": "Raj", "email": "raj@test.com"}]
 new_user = {"name": "Raj2", "email": "raj@test.com"}
@@ -144,22 +144,22 @@ if not any(u["email"] == new_user["email"] for u in users):
     users.append(new_user)
 else:
     print("Q42: Email already exists!")
-
+=================================================================================
 # 43. Sort JSON array by age ascending
 people = json.loads('[{"name": "A", "age": 30}, {"name": "B", "age": 20}, {"name": "C", "age": 25}]')
 sorted_people = sorted(people, key=lambda x: x["age"])
 print("Q43 Sorted:", json.dumps(sorted_people))
-
+=================================================================================
 # 44. Serialize datetime using default=str
 event = {"event": "Exam", "time": datetime.now()}
 print("Q44:", json.dumps(event, default=str))
-
+=================================================================================
 # 45. Filter specific keys from JSON
 raw = json.loads('{"id": 101, "name": "Neha", "email": "neha@mail.com", "password": "secret"}')
 allowed_keys = ["name", "email"]
 filtered = {k: raw[k] for k in allowed_keys if k in raw}
 print("Q45 Filtered:", filtered)
-
+=================================================================================
 # 46. Remove duplicate objects by 'id'
 dup_list = [{"id": 1, "val": "A"}, {"id": 2, "val": "B"}, {"id": 1, "val": "A"}]
 seen_ids = set()
@@ -169,14 +169,14 @@ for item in dup_list:
         seen_ids.add(item["id"])
         unique_list.append(item)
 print("Q46 Unique:", unique_list)
-
+=================================================================================
 # 47. Compare two JSON files
 with open("f1.json", "w") as f: json.dump({"a": 1, "b": 2}, f)
 with open("f2.json", "w") as f: json.dump({"b": 2, "a": 1}, f)
 
 with open("f1.json") as f1, open("f2.json") as f2:
     print("Q47 Files Equal:", json.load(f1) == json.load(f2))
-
+=================================================================================
 # 48. Backup JSON file
 def backup_json(src, dest):
     with open(src, "r") as f:
@@ -185,11 +185,11 @@ def backup_json(src, dest):
         json.dump(content, f, indent=4)
 
 backup_json("f1.json", "f1_backup.json")
-
+=================================================================================
 # 49. Safe parsing with .get()
 profile = json.loads('{"name": "Karan"}')
 print("Q49 Phone:", profile.get("phone", "Not Available"))
-
+=================================================================================
 # 50. Mini Project: Contact Book using JSON
 def contact_book():
     filename = "contacts.json"
