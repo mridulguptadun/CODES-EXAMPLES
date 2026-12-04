@@ -1,0 +1,108 @@
+import json
+
+# 1. Import built-in json module
+import json
+
+# 2. Dict to JSON string
+data = {"name": "Amit", "age": 22}
+json_str = json.dumps(data)
+print("Q2:", json_str)
+
+# 3. Check data type of JSON string
+print("Q3:", type(json_str))
+
+# 4. JSON string to Python dict & print city
+city_json = '{"city": "Delhi", "pin": 110001}'
+city_dict = json.loads(city_json)
+print("Q4:", city_dict["city"])
+
+# 5. Python list to JSON array
+fruits = ["Apple", "Banana", "Mango"]
+print("Q5:", json.dumps(fruits))
+
+# 6. Booleans and None to JSON
+py_vals = {"is_valid": True, "is_admin": False, "bonus": None}
+print("Q6:", json.dumps(py_vals))
+
+# 7. Pretty print using indent=4
+print("Q7:\n", json.dumps(py_vals, indent=4))
+
+# 8. Sort keys alphabetically
+unsorted_dict = {"zebra": 1, "apple": 2, "mango": 3}
+print("Q8:", json.dumps(unsorted_dict, sort_keys=True))
+
+# 9. Tuple to JSON (converts to square brackets [])
+tup = (10, 20, 30)
+print("Q9:", json.dumps(tup))
+
+# 10. JSON array to Python list & sum
+nums_json = "[10, 20, 30, 40]"
+nums_list = json.loads(nums_json)
+print("Q10 Sum:", sum(nums_list))
+
+# 11. Write dict to product.json
+product = {"product": "Laptop", "price": 50000}
+with open("product.json", "w") as f:
+    json.dump(product, f, indent=4)
+
+# 12. Read product.json
+with open("product.json", "r") as f:
+    loaded_product = json.load(f)
+print("Q12:", loaded_product)
+
+# 13. Check false and null conversion
+status_json = '{"is_student": false, "marks": null}'
+status_dict = json.loads(status_json)
+print("Q13:", status_dict)  # False and None
+
+# 14. Custom separators
+print("Q14:", json.dumps({"a": 1, "b": 2}, separators=(", ", " = ")))
+
+# 15. Empty dict to JSON
+print("Q15:", json.dumps({}))
+
+# 16. Int and Float to JSON
+print("Q16:", json.dumps(42), "|", json.dumps(3.14))
+
+# 17. Print keys from JSON string
+abc_dict = json.loads('{"a": 1, "b": 2, "c": 3}')
+print("Q17 Keys:", list(abc_dict.keys()))
+
+# 18. Sum of values
+print("Q18 Sum:", sum(abc_dict.values()))
+
+# 19. Save list to colors.json
+with open("colors.json", "w") as f:
+    json.dump(["Red", "Green", "Blue"], f)
+
+# 20. Read colors.json, append Yellow, and save back
+with open("colors.json", "r") as f:
+    colors = json.load(f)
+colors.append("Yellow")
+with open("colors.json", "w") as f:
+    json.dump(colors, f)
+print("Q20:", colors)
+
+# 21. Invalid JSON with single quotes (raises JSONDecodeError)
+# json.loads("{'name': 'Rohan'}")  # Uncomment to see error
+
+# 22. Handle JSONDecodeError using try-except
+try:
+    json.loads("{'name': 'Rohan'}")
+except json.JSONDecodeError:
+    print("Q22: Invalid JSON")
+
+# 23. User input to user.json
+name = input("Enter name: ")
+age = int(input("Enter age: "))
+with open("user.json", "w") as f:
+    json.dump({"name": name, "age": age}, f)
+
+# 24. Read user.json and format output
+with open("user.json", "r") as f:
+    u = json.load(f)
+print(f"Q24: Hello {u['name']}, you are {u['age']} years old.")
+
+# 25. Special characters with ensure_ascii=False
+price_data = {"item": "Book", "cost": "₹500"}
+print("Q25:", json.dumps(price_data, ensure_ascii=False))
