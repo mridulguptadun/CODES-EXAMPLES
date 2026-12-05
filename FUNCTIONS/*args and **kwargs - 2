@@ -1,0 +1,202 @@
+1. Print Both Tuples and Dictionaries
+Question: Write a function show_all(*args, **kwargs) that prints all positional items and all keyword items separately.
+
+def show_all(*args, **kwargs):
+    print("Positional:", args)
+    print("Keyword:", kwargs)
+
+show_all("Apple", "Banana", color="Yellow", count=5)
+==========================================================================================================
+2. Student Info and Hobbies
+Question: Create a function student_card(*hobbies, **details) that prints a student's details and lists their hobbies.
+
+def student_card(*hobbies, **details):
+    for key, val in details.items():
+        print(f"{key.title()}: {val}")
+    print("Hobbies:", ", ".join(hobbies))
+
+student_card("Reading", "Cricket", name="Rohan", course="BCA", year=2)
+==========================================================================================================
+3. Food Order Summary
+Question: Write a function place_order(*items, **customer) that displays the customer's name and address along with the ordered food items.
+
+def place_order(*items, **customer):
+    print(f"Order for {customer.get('name')} ({customer.get('city')})")
+    for item in items:
+        print("-", item)
+
+place_order("Burger", "Fries", "Coke", name="Neha", city="Dehradun")
+==========================================================================================================
+4. Count Total Inputs Passed
+Question: Write a function total_inputs(*args, **kwargs) that returns the combined count of positional and keyword arguments.
+
+def total_inputs(*args, **kwargs):
+    return len(args) + len(kwargs)
+
+print(total_inputs("a", "b", x=1, y=2, z=3))  # Output: 5
+==========================================================================================================
+5. Greeting with Custom Settings
+Question: Create a function greet_people(*names, **options) that greets each person using a "greeting" word from options (defaulting to "Hello").
+
+def greet_people(*names, **options):
+    greeting = options.get("greeting", "Hello")
+    for name in names:
+        print(f"{greeting}, {name}!")
+
+greet_people("Aman", "Priya", greeting="Welcome")
+==========================================================================================================
+6. Event Registration
+Question: Write a function register_event(event_name, *guests, **organizer) that prints the event title, organizer info, and guest list.
+
+def register_event(event_name, *guests, **organizer):
+    print(f"Event: {event_name}")
+    print("Organizer:", organizer)
+    print("Guests:", guests)
+
+register_event("Tech Fest", "Anu", "Dev", head="Mr. Verma", hall="Auditorium")
+==========================================================================================================
+7. Build a Custom Sentence
+Question: Create a function format_text(*words, **style) that joins words with a custom "sep" (default " ") and ends with "end" (default ".").
+
+def format_text(*words, **style):
+    sep = style.get("sep", " ")
+    end = style.get("end", ".")
+    return sep.join(words) + end
+
+print(format_text("Python", "is", "fun", sep="-", end="!"))  # Output: Python-is-fun!
+==========================================================================================================
+8. Check Required Key and Positional Value
+Question: Write a function verify_access(*roles, **user) that checks if "admin" is in roles and "active" is True in user.
+
+def verify_access(*roles, **user):
+    return "admin" in roles and user.get("active") is True
+
+print(verify_access("editor", "admin", username="kiran", active=True))  # Output: True
+==========================================================================================================
+9. Movie Ticket Booking
+Question: Create a function book_tickets(*seats, **booking_info) that prints the movie name, screen, and booked seat numbers.
+
+def book_tickets(*seats, **booking_info):
+    print(f"Movie: {booking_info.get('movie')} | Screen: {booking_info.get('screen')}")
+    print("Seats:", list(seats))
+
+book_tickets("A1", "A2", "A3", movie="Inception", screen=2)
+==========================================================================================================
+10. Log Message Formatter
+Question: Write a function write_log(*messages, **meta) that prints metadata tags followed by all log messages.
+
+def write_log(*messages, **meta):
+    print(f"[{meta.get('level', 'INFO')}] User: {meta.get('user', 'System')}")
+    for msg in messages:
+        print(" ->", msg)
+
+write_log("Login successful", "Dashboard loaded", level="DEBUG", user="Admin")
+==========================================================================================================
+
+11. Merge Everything into a Single Dictionary
+Question: Write a function pack_data(*args, **kwargs) that returns a dictionary storing positional values under "items" and keyword values under "details".
+
+def pack_data(*args, **kwargs):
+    return {"items": list(args), "details": kwargs}
+
+print(pack_data("pen", "notebook", brand="Classmate", color="Blue"))
+==========================================================================================================
+12. Filter Strings from *args and Print with **kwargs Prefix
+Question: Create a function print_tags(*args, **kwargs) that extracts only string items from *args and prints them with a "prefix" from **kwargs.
+
+def print_tags(*args, **kwargs):
+    prefix = kwargs.get("prefix", "#")
+    for item in args:
+        if isinstance(item, str):
+            print(f"{prefix}{item}")
+
+print_tags("python", 101, "coding", True, prefix="@")
+==========================================================================================================
+13. User Profile Updater
+Question: Write a function update_user(user_dict, *keys_to_remove, **new_fields) that removes listed keys from user_dict and adds new_fields.
+
+def update_user(user_dict, *keys_to_remove, **new_fields):
+    for key in keys_to_remove:
+        user_dict.pop(key, None)
+    user_dict.update(new_fields)
+    return user_dict
+
+user = {"name": "Sam", "temp_id": 99, "city": "Delhi"}
+print(update_user(user, "temp_id", city="Mumbai", role="Developer"))
+==========================================================================================================
+14. Email Composer
+Question: Create a function send_email(*recipients, **content) that prints the "subject", "body", and sends it to each recipient.
+
+def send_email(*recipients, **content):
+    subject = content.get("subject", "No Subject")
+    body = content.get("body", "")
+    for person in recipients:
+        print(f"To: {person} | Subject: {subject} | Body: {body}")
+
+send_email("a@mail.com", "b@mail.com", subject="Meeting", body="Starts at 10 AM")
+==========================================================================================================
+15. Search Key-Value Matches
+Question: Write a function match_keys(*search_keys, **data) that returns a new dictionary containing only the keys listed in search_keys if they exist in data.
+
+def match_keys(*search_keys, **data):
+    return {k: data[k] for k in search_keys if k in data}
+
+print(match_keys("name", "city", name="Riya", age=20, city="Pune"))
+# Output: {'name': 'Riya', 'city': 'Pune'}
+==========================================================================================================
+16. Build a URL with Path Segments and Query Parameters
+Question: Write a function build_url(base_url, *paths, **params) that joins paths with / and appends query parameters using ? and &.
+
+def build_url(base_url, *paths, **params):
+    full_path = "/".join([base_url.strip("/")] + [p.strip("/") for p in paths])
+    if params:
+        query = "&".join(f"{k}={v}" for k, v in params.items())
+        return f"{full_path}?{query}"
+    return full_path
+
+print(build_url("https://example.com", "users", "profile", id=42, tab="posts"))
+# Output: https://example.com
+==========================================================================================================
+17. Dynamic Report Generator
+Question: Create a function generate_report(*sections, **header) that prints report headers in uppercase and numbers each section.
+
+def generate_report(*sections, **header):
+    for k, v in header.items():
+        print(f"{k.upper()}: {v}")
+    print("-" * 20)
+    for idx, sec in enumerate(sections, start=1):
+        print(f"{idx}. {sec}")
+
+generate_report("Introduction", "Sales Data", "Conclusion", title="Annual Report", year=2026)
+==========================================================================================================
+18. Unpacking List and Dictionary Together
+Question: Unpack a list skills = ["Python", "SQL"] and a dictionary info = {"name": "Dev", "exp": "2 yrs"} into a single function resume(*skills, **info).
+
+def resume(*skills, **info):
+    print("Candidate:", info)
+    print("Skills:", list(skills))
+
+skills = ["Python", "SQL"]
+info = {"name": "Dev", "exp": "2 yrs"}
+resume(*skills, **info)
+==========================================================================================================
+19. Validate Form Fields
+Question: Write a function validate_form(*required_fields, **submitted_data) that returns a list of any required fields missing from submitted_data.
+
+def validate_form(*required_fields, **submitted_data):
+    return [field for field in required_fields if field not in submitted_data]
+
+missing = validate_form("username", "email", "password", username="amit12", email="amit@mail.com")
+print("Missing fields:", missing)  # Output: Missing fields: ['password']
+==========================================================================================================
+20. Forwarding Arguments to Another Function
+Question: Write a wrapper function log_and_call(func, *args, **kwargs) that prints a message before calling func with all passed *args and **kwargs.
+
+def create_account(*roles, **user_info):
+    print("Created:", user_info, "with roles:", roles)
+
+def log_and_call(func, *args, **kwargs):
+    print("Executing function...")
+    return func(*args, **kwargs)
+
+log_and_call(create_account, "Viewer", "Editor", name="Pooja", dept="IT")
