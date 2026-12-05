@@ -166,57 +166,38 @@ Write a program using functions to:
 
 #include <stdio.h>
 
-// 6 subjects ke marks input lene ka function
-void acceptMarks(float marks[]) {
-    printf("6 subjects ke marks enter karein (out of 100):\n");
-    for (int i = 0; i < 6; i++) {
-        printf("Subject %d: ", i + 1);
-        scanf("%f", &marks[i]);
-    }
+float calculateTotal(float m1, float m2, float m3, float m4, float m5, float m6) {
+    return m1 + m2 + m3 + m4 + m5 + m6;
 }
 
-// Total marks calculate karne ka function
-float calculateTotal(float marks[]) {
-    float total = 0;
-    for (int i = 0; i < 6; i++) {
-        total += marks[i];
-    }
-    return total;
-}
-
-// Percentage calculate karne ka function
-float calculatePercentage(float total) {
-    return (total / 600.0) * 100.0;
-}
-
-// Average marks calculate karne ka function
 float calculateAverage(float total) {
     return total / 6.0;
 }
 
-// Highest marks find karne ka function
-float findHighest(float marks[]) {
-    float highest = marks[0];
-    for (int i = 1; i < 6; i++) {
-        if (marks[i] > highest) {
-            highest = marks[i];
-        }
-    }
-    return highest;
+float calculatePercentage(float total) {
+    return (total / 600.0) * 100.0;
 }
 
-// Lowest marks find karne ka function
-float findLowest(float marks[]) {
-    float lowest = marks[0];
-    for (int i = 1; i < 6; i++) {
-        if (marks[i] < lowest) {
-            lowest = marks[i];
-        }
-    }
-    return lowest;
+float findHighest(float m1, float m2, float m3, float m4, float m5, float m6) {
+    float max = m1;
+    if (m2 > max) max = m2;
+    if (m3 > max) max = m3;
+    if (m4 > max) max = m4;
+    if (m5 > max) max = m5;
+    if (m6 > max) max = m6;
+    return max;
 }
 
-// Grade determine karne ka function
+float findLowest(float m1, float m2, float m3, float m4, float m5, float m6) {
+    float min = m1;
+    if (m2 < min) min = m2;
+    if (m3 < min) min = m3;
+    if (m4 < min) min = m4;
+    if (m5 < min) min = m5;
+    if (m6 < min) min = m6;
+    return min;
+}
+
 char determineGrade(float percentage) {
     if (percentage >= 90) return 'A';
     else if (percentage >= 75) return 'B';
@@ -225,58 +206,39 @@ char determineGrade(float percentage) {
     else return 'F';
 }
 
-// Pass ya Fail status display karne ka function
-void displayStatus(float marks[]) {
-    int isPass = 1;
-    for (int i = 0; i < 6; i++) {
-        if (marks[i] < 33) { // Har subject mein minimum 33 marks zaroori hain
-            isPass = 0;
-            break;
-        }
-    }
-    
-    if (isPass) {
-        printf("Result Status      : PASS\n");
+void displayStatus(float m1, float m2, float m3, float m4, float m5, float m6) {
+    if (m1 >= 33 && m2 >= 33 && m3 >= 33 && m4 >= 33 && m5 >= 33 && m6 >= 33) {
+        printf("Result Status: PASS\n");
     } else {
-        printf("Result Status      : FAIL\n");
+        printf("Result Status: FAIL\n");
     }
-}
-
-// Poora result display karne ka function
-void displayResult(float marks[], float total, float percentage, float average, float highest, float lowest, char grade) {
-    printf("\n====================================\n");
-    printf("        STUDENT RESULT CARD         \n");
-    printf("====================================\n");
-    printf("Total Marks        : %.2f / 600\n", total);
-    printf("Percentage         : %.2f%%\n", percentage);
-    printf("Average Marks      : %.2f\n", average);
-    printf("Highest Marks      : %.2f\n", highest);
-    printf("Lowest Marks       : %.2f\n", lowest);
-    printf("Grade              : %c\n", grade);
-    printf("------------------------------------\n");
-    displayStatus(marks);
-    printf("====================================\n");
 }
 
 int main() {
-    float marks[6];
+    float s1, s2, s3, s4, s5, s6;
 
-    // Marks input lena
-    acceptMarks(marks);
+    printf("Enter marks of 6 subjects (out of 100 each):\n");
+    scanf("%f %f %f %f %f %f", &s1, &s2, &s3, &s4, &s5, &s6);
 
-    // Separate functions se calculations
-    float total = calculateTotal(marks);
-    float percentage = calculatePercentage(total);
+    float total = calculateTotal(s1, s2, s3, s4, s5, s6);
     float average = calculateAverage(total);
-    float highest = findHighest(marks);
-    float lowest = findLowest(marks);
+    float percentage = calculatePercentage(total);
+    float highest = findHighest(s1, s2, s3, s4, s5, s6);
+    float lowest = findLowest(s1, s2, s3, s4, s5, s6);
     char grade = determineGrade(percentage);
 
-    // Result display karna
-    displayResult(marks, total, percentage, average, highest, lowest, grade);
+    printf("\n--- Student Result ---\n");
+    printf("Total Marks  : %.2f / 600\n", total);
+    printf("Average Marks: %.2f\n", average);
+    printf("Percentage   : %.2f%%\n", percentage);
+    printf("Highest Marks: %.2f\n", highest);
+    printf("Lowest Marks : %.2f\n", lowest);
+    printf("Grade        : %c\n", grade);
+    displayStatus(s1, s2, s3, s4, s5, s6);
 
     return 0;
 }
+
 ====================================================================================
 Q4. Bank Account Management System
 Create a banking program using functions to perform:
