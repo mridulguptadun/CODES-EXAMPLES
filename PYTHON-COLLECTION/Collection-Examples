@@ -1,0 +1,165 @@
+1. Append and Extend
+Question: Create a list nums = [10, 20]. Add 30 as a single element, and then add [40, 50] as individual elements to the list.
+python
+nums = [10, 20]
+nums.append(30)
+nums.extend([40, 50])
+print(nums)  # Output: [10, 20, 30, 40, 50]
+================================================================================================================
+2. Insert and Pop
+Question: Given colors = ["red", "blue", "green"], insert "yellow" at index 1 and remove the last item while storing it in a variable.
+python
+colors = ["red", "blue", "green"]
+colors.insert(1, "yellow")
+removed_color = colors.pop()
+print(colors)         # Output: ['red', 'yellow', 'blue']
+print(removed_color)  # Output: green
+================================================================================================================
+3. Count and Index
+Question: Given marks = [85, 90, 75, 90, 88, 90], find how many times 90 appears and find the index of its first occurrence.
+python
+marks = [85, 90, 75, 90, 88, 90]
+print("Count:", marks.count(90))  # Output: Count: 3
+print("Index:", marks.index(90))  # Output: Index: 1
+================================================================================================================
+4. Remove and Reverse
+Question: Given items = ["pen", "book", "eraser", "book"], remove the first occurrence of "book" and reverse the remaining list in place.
+python
+items = ["pen", "book", "eraser", "book"]
+items.remove("book")
+items.reverse()
+print(items)  # Output: ['book', 'eraser', 'pen']
+================================================================================================================
+5. Sort and Copy
+Question: Create a copy of scores = [45, 12, 89, 33] so the original remains unchanged, then sort the copied list in descending order.
+python
+scores = [45, 12, 89, 33]
+sorted_scores = scores.copy()
+sorted_scores.sort(reverse=True)
+print("Original:", scores)       # Output: Original: [45, 12, 89, 33]
+print("Sorted:", sorted_scores)  # Output: Sorted: [89, 45, 33, 12]
+================================================================================================================
+
+Part 2: Tuple methods & operations (Easy to Medium)
+
+(Note: Tuples are immutable and only have two built-in methods: count() and index(). The remaining questions combine these methods with standard tuple operations).
+6. Basic Count
+Question: Given t = (1, 2, 3, 2, 4, 2, 5), count how many times the number 2 appears in the tuple.
+python
+t = (1, 2, 3, 2, 4, 2, 5)
+print(t.count(2))  # Output: 3
+================================================================================================================
+7. Basic Index
+Question: Given fruits = ("apple", "banana", "cherry", "mango"), find the index position of "cherry".
+python
+fruits = ("apple", "banana", "cherry", "mango")
+print(fruits.index("cherry"))  # Output: 2
+================================================================================================================
+8. Index with Start and End Range
+Question: Given nums = (10, 20, 30, 20, 40, 20), find the index of 20 starting the search from index 2.
+python
+nums = (10, 20, 30, 20, 40, 20)
+print(nums.index(20, 2))  # Output: 3
+================================================================================================================
+9. Check Duplicates Using Count
+Question: Write a program to check if "python" appears more than once in langs = ("java", "python", "c++", "python").
+python
+langs = ("java", "python", "c++", "python")
+if langs.count("python") > 1:
+    print("Duplicate found")  # Output: Duplicate found
+================================================================================================================
+10. Modify a Tuple via List Conversion
+Question: Since tuples cannot be modified directly, convert t = (10, 20, 30) to a list, append 40, and convert it back to a tuple.
+python
+t = (10, 20, 30)
+temp = list(t)
+temp.append(40)
+t = tuple(temp)
+print(t)  # Output: (10, 20, 30, 40)
+================================================================================================================
+
+Part 3: Dictionary methods (Easy to Medium)
+
+11. Get and Setdefault
+Question: Given student = {"name": "Amit", "age": 20}, safely retrieve "grade" (returning "Not Assigned" if missing) and add "city": "Delhi" only if "city" does not exist.
+python
+student = {"name": "Amit", "age": 20}
+print(student.get("grade", "Not Assigned"))  # Output: Not Assigned
+student.setdefault("city", "Delhi")
+print(student)  # Output: {'name': 'Amit', 'age': 20, 'city': 'Delhi'}
+================================================================================================================
+12. Keys, Values, and Items
+Question: Given prices = {"apple": 100, "banana": 40}, print all keys, all values, and all key-value pairs as lists.
+python
+prices = {"apple": 100, "banana": 40}
+print(list(prices.keys()))    # Output: ['apple', 'banana']
+print(list(prices.values()))  # Output: [100, 40]
+print(list(prices.items()))   # Output: [('apple', 100), ('banana', 40)]
+================================================================================================================
+13. Update Dictionary
+Question: Merge d2 = {"b": 20, "c": 30} into d1 = {"a": 1, "b": 2} using a dictionary method.
+python
+d1 = {"a": 1, "b": 2}
+d2 = {"b": 20, "c": 30}
+d1.update(d2)
+print(d1)  # Output: {'a': 1, 'b': 20, 'c': 30}
+================================================================================================================
+14. Pop and Popitem
+Question: Given emp = {"id": 101, "name": "Riya", "role": "Dev"}, remove "role" by key and then remove the last inserted item.
+python
+emp = {"id": 101, "name": "Riya", "role": "Dev"}
+emp.pop("role")
+emp.popitem()
+print(emp)  # Output: {'id': 101}
+================================================================================================================
+15. Fromkeys
+Question: Create a dictionary where keys are ["math", "science", "english"] and every key has an initial default value of 0.
+python
+subjects = ["math", "science", "english"]
+marks_dict = dict.fromkeys(subjects, 0)
+print(marks_dict)  # Output: {'math': 0, 'science': 0, 'english': 0}
+================================================================================================================
+
+Part 4: Set methods (Easy to Medium)
+
+16. Add and Update
+Question: Create a set s = {1, 2}. Add 3 to it, and then add multiple elements [4, 5, 2] into the set.
+python
+s = {1, 2}
+s.add(3)
+s.update([4, 5, 2])
+print(s)  # Output: {1, 2, 3, 4, 5}
+================================================================================================================
+17. Remove vs Discard
+Question: Given s = {10, 20, 30}, remove 20 using remove(), and safely attempt to remove 50 without raising an error.
+python
+s = {10, 20, 30}
+s.remove(20)
+s.discard(50)  # Does not raise KeyError
+print(s)       # Output: {10, 30}
+================================================================================================================
+18. Union and Intersection
+Question: Given a = {1, 2, 3, 4} and b = {3, 4, 5, 6}, find all unique elements from both sets and the common elements between them.
+python
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print("Union:", a.union(b))                # Output: {1, 2, 3, 4, 5, 6}
+print("Intersection:", a.intersection(b))  # Output: {3, 4}
+================================================================================================================
+19. Difference and Symmetric Difference
+Question: Given a = {1, 2, 3, 4} and b = {3, 4, 5, 6}, find elements present only in a, and elements not common to both sets.
+python
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print("Difference (a - b):", a.difference(b))              # Output: {1, 2}
+print("Symmetric Diff:", a.symmetric_difference(b))        # Output: {1, 2, 5, 6}
+================================================================================================================
+20. Issubset and Isdisjoint
+Question: Check if x = {1, 2} is a subset of y = {1, 2, 3, 4}, and check if x has no elements in common with z = {5, 6}.
+python
+x = {1, 2}
+y = {1, 2, 3, 4}
+z = {5, 6}
+print("Is subset:", x.issubset(y))      # Output: True
+print("Is disjoint:", x.isdisjoint(z))  # Output: True
+================================================================================================================
