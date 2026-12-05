@@ -1,0 +1,585 @@
+1. Append an element
+Question: Add "mango" to the end of fruits = ["apple", "banana"].
+
+fruits = ["apple", "banana"]
+fruits.append("mango")
+print(fruits)  # Output: ['apple', 'banana', 'mango']
+========================================================================================================
+2. Extend a list
+Question: Add all elements from [4, 5, 6] into nums = [1, 2, 3].
+
+nums = [1, 2, 3]
+nums.extend([4, 5, 6])
+print(nums)  # Output: [1, 2, 3, 4, 5, 6]
+========================================================================================================
+3. Insert at a specific index
+Question: Insert "green" at index 1 in colors = ["red", "blue"].
+
+colors = ["red", "blue"]
+colors.insert(1, "green")
+print(colors)  # Output: ['red', 'green', 'blue']
+========================================================================================================
+4. Remove by value
+Question: Remove the first occurrence of "cat" from pets = ["dog", "cat", "bird", "cat"].
+
+pets = ["dog", "cat", "bird", "cat"]
+pets.remove("cat")
+print(pets)  # Output: ['dog', 'bird', 'cat']
+========================================================================================================
+5. Pop the last element
+Question: Remove and print the last item from stack = [10, 20, 30].
+
+stack = [10, 20, 30]
+last = stack.pop()
+print("Popped:", last)  # Output: Popped: 30
+print("List:", stack)   # Output: List: [10, 20]
+========================================================================================================
+6. Pop by index
+Question: Remove the element at index 0 from queue = ["A", "B", "C"].
+
+queue = ["A", "B", "C"]
+first = queue.pop(0)
+print(first)  # Output: A
+print(queue)  # Output: ['B', 'C']
+========================================================================================================
+7. Clear all items
+Question: Empty the list data = [100, 200, 300] completely.
+
+data = [100, 200, 300]
+data.clear()
+print(data)  # Output: []
+========================================================================================================
+8. Count occurrences
+Question: Count how many times 5 appears in nums = [5, 1, 5, 2, 5, 3].
+
+nums = [5, 1, 5, 2, 5, 3]
+print(nums.count(5))  # Output: 3
+========================================================================================================
+9. Find index
+Question: Find the index of "Delhi" in cities = ["Mumbai", "Delhi", "Pune"].
+
+cities = ["Mumbai", "Delhi", "Pune"]
+print(cities.index("Delhi"))  # Output: 1
+========================================================================================================
+10. Reverse a list
+Question: Reverse the order of elements in letters = ["a", "b", "c", "d"].
+
+letters = ["a", "b", "c", "d"]
+letters.reverse()
+print(letters)  # Output: ['d', 'c', 'b', 'a']
+========================================================================================================
+
+Medium Level (11–20)
+
+11. Sort ascending
+Question: Sort scores = [78, 45, 92, 60] in ascending order in place.
+
+scores = [78, 45, 92, 60]
+scores.sort()
+print(scores)  # Output: [45, 60, 78, 92]
+========================================================================================================
+12. Sort descending
+Question: Sort prices = [250, 100, 500, 150] from highest to lowest.
+
+prices = [250, 100, 500, 150]
+prices.sort(reverse=True)
+print(prices)  # Output: [500, 250, 150, 100]
+========================================================================================================
+13. Sort strings by length
+Question: Sort words = ["python", "c", "java", "html"] based on string length using key=len.
+
+words = ["python", "c", "java", "html"]
+words.sort(key=len)
+print(words)  # Output: ['c', 'java', 'html', 'python']
+========================================================================================================
+14. Shallow copy independence
+Question: Create a copy of a = [1, 2, 3], append 4 to the copy, and verify a is unchanged.
+
+a = [1, 2, 3]
+b = a.copy()
+b.append(4)
+print("Original:", a)  # Output: Original: [1, 2, 3]
+print("Copy:", b)      # Output: Copy: [1, 2, 3, 4]
+========================================================================================================
+15. Index search within a range
+Question: Find the index of 20 in nums = [10, 20, 30, 20, 40] starting after index 2.
+
+nums = [10, 20, 30, 20, 40]
+print(nums.index(20, 2))  # Output: 3
+========================================================================================================
+16. Append vs Extend difference
+Question: Show the result of appending [3, 4] vs extending [3, 4] to [1, 2].
+
+l1 = [1, 2]
+l2 = [1, 2]
+l1.append([3, 4])
+l2.extend([3, 4])
+print("Append:", l1)  # Output: Append: [1, 2, [3, 4]]
+print("Extend:", l2)  # Output: Extend: [1, 2, 3, 4]
+========================================================================================================
+17. Remove all occurrences of an item
+Question: Remove every 0 from nums = [0, 1, 0, 3, 0, 5] using count() and remove().
+
+nums = [0, 1, 0, 3, 0, 5]
+while nums.count(0) > 0:
+    nums.remove(0)
+print(nums)  # Output: [1, 3, 5]
+========================================================================================================
+18. Case-insensitive sort
+Question: Sort names = ["bob", "Alice", "charlie"] alphabetically regardless of uppercase/lowercase.
+
+names = ["bob", "Alice", "charlie"]
+names.sort(key=str.lower)
+print(names)  # Output: ['Alice', 'bob', 'charlie']
+========================================================================================================
+19. Insert at the second-to-last position
+Question: Insert 99 right before the last element of arr = [10, 20, 30, 40].
+
+arr = [10, 20, 30, 40]
+arr.insert(-1, 99)
+print(arr)  # Output: [10, 20, 30, 99, 40]
+========================================================================================================
+20. Move first element to the end
+Question: Remove the first item of items = ["first", "second", "third"] using pop() and add it to the end using append().
+
+items = ["first", "second", "third"]
+items.append(items.pop(0))
+print(items)  # Output: ['second', 'third', 'first']
+========================================================================================================
+
+Part 2: Tuple methods & operations (20 Questions)
+
+(Tuples are immutable and only have count() and index() methods. Questions 11–20 combine these methods with standard tuple operations).
+
+Easy Level (1–10)
+
+1. Count a number
+Question: Count how many times 10 appears in t = (10, 20, 10, 30, 10).
+
+t = (10, 20, 10, 30, 10)
+print(t.count(10))  # Output: 3
+========================================================================================================
+2. Count a string
+Question: Count occurrences of "yes" in votes = ("yes", "no", "yes", "yes").
+
+votes = ("yes", "no", "yes", "yes")
+print(votes.count("yes"))  # Output: 3
+========================================================================================================
+3. Count non-existent item
+Question: Check the output of counting 99 in t = (1, 2, 3).
+
+t = (1, 2, 3)
+print(t.count(99))  # Output: 0
+========================================================================================================
+4. Find basic index
+Question: Find the index of "blue" in colors = ("red", "green", "blue").
+
+colors = ("red", "green", "blue")
+print(colors.index("blue"))  # Output: 2
+========================================================================================================
+5. First occurrence index
+Question: Find the index of the first 5 in nums = (2, 5, 8, 5, 9).
+
+nums = (2, 5, 8, 5, 9)
+print(nums.index(5))  # Output: 1
+========================================================================================================
+6. Index with start parameter
+Question: Find the index of "a" in chars = ("a", "b", "c", "a", "d") starting from index 1.
+
+chars = ("a", "b", "c", "a", "d")
+print(chars.index("a", 1))  # Output: 3
+========================================================================================================
+7. Index with start and stop parameters
+Question: Find the index of 30 in t = (10, 20, 30, 40, 30) between index 1 and 4.
+
+t = (10, 20, 30, 40, 30)
+print(t.index(30, 1, 4))  # Output: 2
+========================================================================================================
+8. Count booleans and integers
+Question: Count 1 in mixed = (1, True, 0, False, 1) (Note: True evaluates as 1 in Python).
+
+mixed = (1, True, 0, False, 1)
+print(mixed.count(1))  # Output: 3
+========================================================================================================
+9. Single-element tuple count
+Question: Create a single-element tuple (50,) and count 50.
+
+single = (50,)
+print(single.count(50))  # Output: 1
+========================================================================================================
+10. Nested tuple count
+Question: Count how many times the inner tuple (1, 2) appears in nested = ((1, 2), (3, 4), (1, 2)).
+
+nested = ((1, 2), (3, 4), (1, 2))
+print(nested.count((1, 2)))  # Output: 2
+========================================================================================================
+11. Safe index lookup
+Question: Check if "kiwi" exists before calling index() on fruits = ("apple", "mango") to avoid a ValueError.
+
+fruits = ("apple", "mango")
+if "kiwi" in fruits:
+    print(fruits.index("kiwi"))
+else:
+    print("Not found")  # Output: Not found
+========================================================================================================
+12. Check if all elements are unique
+Question: Verify if t = (4, 8, 12, 8) has duplicates using count().
+
+t = (4, 8, 12, 8)
+has_duplicates = any(t.count(x) > 1 for x in t)
+print("Duplicates:", has_duplicates)  # Output: Duplicates: True
+========================================================================================================
+13. Find the second occurrence index
+Question: Find the index of the second "py" in tags = ("py", "js", "py", "cpp").
+
+tags = ("py", "js", "py", "cpp")
+first_idx = tags.index("py")
+second_idx = tags.index("py", first_idx + 1)
+print(second_idx)  # Output: 2
+========================================================================================================
+14. Update tuple item via list conversion
+Question: Replace "java" with "python" in langs = ("c", "java", "go") using index() and list conversion.
+
+langs = ("c", "java", "go")
+idx = langs.index("java")
+temp = list(langs)
+temp[idx] = "python"
+langs = tuple(temp)
+print(langs)  # Output: ('c', 'python', 'go')
+========================================================================================================
+15. Remove an item from a tuple
+Question: Remove 30 from t = (10, 20, 30, 40) by converting to a list and using remove().
+
+t = (10, 20, 30, 40)
+temp = list(t)
+temp.remove(30)
+t = tuple(temp)
+print(t)  # Output: (10, 20, 40)
+========================================================================================================
+16. Find most frequent element
+Question: Find the item that appears most often in t = (1, 2, 2, 3, 2, 4) using max() with key=t.count.
+
+t = (1, 2, 2, 3, 2, 4)
+most_freq = max(t, key=t.count)
+print(most_freq)  # Output: 2
+========================================================================================================
+17. Concatenate and count
+Question: Combine t1 = (1, 2) and t2 = (2, 3, 2) and count occurrences of 2.
+
+t1 = (1, 2)
+t2 = (2, 3, 2)
+combined = t1 + t2
+print(combined.count(2))  # Output: 3
+========================================================================================================
+18. Slice up to a specific value
+Question: Slice t = (10, 20, 30, 40, 50) from the start up to the index of 40.
+
+t = (10, 20, 30, 40, 50)
+print(t[:t.index(40)])  # Output: (10, 20, 30)
+========================================================================================================
+19. Find all indices of an element
+Question: Get a list of all indices where 7 appears in t = (7, 1, 7, 2, 7).
+
+t = (7, 1, 7, 2, 7)
+indices = [i for i in range(len(t)) if t[i] == 7]
+print(indices)  # Output: [0, 2, 4]
+========================================================================================================
+20. Unpack after finding index
+Question: Find the index of "admin" in roles = ("guest", "user", "admin") and print its position (1-based).
+
+roles = ("guest", "user", "admin")
+pos = roles.index("admin") + 1
+print("Position:", pos)  # Output: Position: 3
+========================================================================================================
+1. Safe value lookup with get()
+Question: Retrieve "age" from user = {"name": "Sam"} with a default value of 18.
+
+user = {"name": "Sam"}
+print(user.get("age", 18))  # Output: 18
+========================================================================================================
+2. Get all keys
+Question: Print all keys of car = {"brand": "Ford", "year": 2022} as a list.
+
+car = {"brand": "Ford", "year": 2022}
+print(list(car.keys()))  # Output: ['brand', 'year']
+========================================================================================================
+3. Get all values
+Question: Print all values of marks = {"math": 88, "sci": 92} as a list.
+
+marks = {"math": 88, "sci": 92}
+print(list(marks.values()))  # Output: [88, 92]
+========================================================================================================
+4. Get key-value pairs
+Question: Print all key-value tuples from d = {"a": 1, "b": 2} using items().
+
+d = {"a": 1, "b": 2}
+print(list(d.items()))  # Output: [('a', 1), ('b', 2)]
+========================================================================================================
+5. Update existing and add new keys
+Question: Update info = {"name": "Asha", "city": "Pune"} with {"city": "Mumbai", "age": 24}.
+
+info = {"name": "Asha", "city": "Pune"}
+info.update({"city": "Mumbai", "age": 24})
+print(info)  # Output: {'name': 'Asha', 'city': 'Mumbai', 'age': 24}
+========================================================================================================
+6. Remove a specific key with pop()
+Question: Remove "b" from d = {"a": 10, "b": 20, "c": 30} and print the removed value.
+
+d = {"a": 10, "b": 20, "c": 30}
+val = d.pop("b")
+print("Removed:", val)  # Output: Removed: 20
+print("Dict:", d)       # Output: Dict: {'a': 10, 'c': 30}
+========================================================================================================
+7. Remove the last inserted item
+Question: Remove and print the last item from d = {"x": 1, "y": 2} using popitem().
+
+d = {"x": 1, "y": 2}
+item = d.popitem()
+print(item)  # Output: ('y', 2)
+========================================================================================================
+8. Clear a dictionary
+Question: Remove all items from settings = {"theme": "dark", "sound": True}.
+
+settings = {"theme": "dark", "sound": True}
+settings.clear()
+print(settings)  # Output: {}
+========================================================================================================
+9. Copy a dictionary
+Question: Make a copy of orig = {"k": 100}, change "k" in the copy to 200, and print both.
+
+orig = {"k": 100}
+clone = orig.copy()
+clone["k"] = 200
+print("Original:", orig)  # Output: Original: {'k': 100}
+print("Clone:", clone)    # Output: Clone: {'k': 200}
+========================================================================================================
+10. Create dictionary with fromkeys()
+Question: Create a dictionary from keys = ["p1", "p2", "p3"] with default value "pending".
+
+keys = ["p1", "p2", "p3"]
+status = dict.fromkeys(keys, "pending")
+print(status)  # Output: {'p1': 'pending', 'p2': 'pending', 'p3': 'pending'}
+========================================================================================================
+
+11. Insert only if key is missing
+Question: Use setdefault() on emp = {"name": "Raj", "dept": "IT"} so "dept" stays "IT", while "bonus" is added as 5000.
+
+emp = {"name": "Raj", "dept": "IT"}
+emp.setdefault("dept", "HR")
+emp.setdefault("bonus", 5000)
+print(emp)  # Output: {'name': 'Raj', 'dept': 'IT', 'bonus': 5000}
+========================================================================================================
+12. Pop with fallback default
+Question: Safely remove "discount" from cart = {"item": "Book", "price": 300} without raising a KeyError.
+
+cart = {"item": "Book", "price": 300}
+disc = cart.pop("discount", 0)
+print("Discount:", disc)  # Output: Discount: 0
+========================================================================================================
+13. Character frequency counter using get()
+Question: Count the frequency of each letter in "banana" using get().
+
+word = "banana"
+freq = {}
+for ch in word:
+    freq[ch] = freq.get(ch, 0) + 1
+print(freq)  # Output: {'b': 1, 'a': 3, 'n': 2}
+========================================================================================================
+14. Group items using setdefault()
+Question: Group pairs = [("fruit", "apple"), ("veg", "carrot"), ("fruit", "banana")] into a dictionary of lists.
+
+pairs = [("fruit", "apple"), ("veg", "carrot"), ("fruit", "banana")]
+grouped = {}
+for category, item in pairs:
+    grouped.setdefault(category, []).append(item)
+print(grouped)  # Output: {'fruit': ['apple', 'banana'], 'veg': ['carrot']}
+========================================================================================================
+15. Sum all dictionary values
+Question: Calculate the total bill from bill = {"milk": 50, "bread": 40, "eggs": 60} using values().
+
+bill = {"milk": 50, "bread": 40, "eggs": 60}
+print("Total:", sum(bill.values()))  # Output: Total: 150
+========================================================================================================
+16. Update dictionary using list of tuples
+Question: Add [("c", 3), ("d", 4)] to d = {"a": 1, "b": 2} using update().
+
+d = {"a": 1, "b": 2}
+d.update([("c", 3), ("d", 4)])
+print(d)  # Output: {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+========================================================================================================
+17. Swap keys and values
+Question: Create an inverted dictionary from codes = {"IN": "India", "US": "USA"} using items().
+
+codes = {"IN": "India", "US": "USA"}
+inverted = {v: k for k, v in codes.items()}
+print(inverted)  # Output: {'India': 'IN', 'USA': 'US'}
+========================================================================================================
+18. Find key with maximum value
+Question: Find the student with the highest score in scores = {"Anu": 85, "Dev": 94, "Kiran": 89} using get.
+
+scores = {"Anu": 85, "Dev": 94, "Kiran": 89}
+topper = max(scores, key=scores.get)
+print(topper)  # Output: Dev
+========================================================================================================
+19. Rename a dictionary key
+Question: Rename key "old_name" to "new_name" in d = {"old_name": "Test", "id": 1} using pop().
+
+d = {"old_name": "Test", "id": 1}
+d["new_name"] = d.pop("old_name")
+print(d)  # Output: {'id': 1, 'new_name': 'Test'}
+========================================================================================================
+20. Filter dictionary by value
+Question: Create a new dictionary containing only items with values above 50 from data = {"a": 30, "b": 70, "c": 90} using items().
+
+data = {"a": 30, "b": 70, "c": 90}
+filtered = {k: v for k, v in data.items() if v > 50}
+print(filtered)  # Output: {'b': 70, 'c': 90}
+========================================================================================================
+
+1. Add a single element
+Question: Add 40 to s = {10, 20, 30}.
+
+s = {10, 20, 30}
+s.add(40)
+print(s)  # Output: {40, 10, 20, 30}
+========================================================================================================
+2. Update with multiple elements
+Question: Add [4, 5, 6] into s = {1, 2, 3} using update().
+
+s = {1, 2, 3}
+s.update([4, 5, 6])
+print(s)  # Output: {1, 2, 3, 4, 5, 6}
+========================================================================================================
+3. Remove an existing element
+Question: Remove "red" from colors = {"red", "green", "blue"} using remove().
+
+colors = {"red", "green", "blue"}
+colors.remove("red")
+print(colors)  # Output: {'green', 'blue'}
+========================================================================================================
+4. Safely remove with discard()
+Question: Attempt to remove 100 from s = {1, 2, 3} using discard() without raising an error.
+
+s = {1, 2, 3}
+s.discard(100)
+print(s)  # Output: {1, 2, 3}
+========================================================================================================
+5. Pop an arbitrary element
+Question: Remove and print an element from s = {"a", "b", "c"} using pop().
+
+s = {"a", "b", "c"}
+removed = s.pop()
+print("Removed:", removed)
+print("Remaining:", s)
+========================================================================================================
+6. Clear a set
+Question: Remove all elements from s = {5, 10, 15}.
+
+s = {5, 10, 15}
+s.clear()
+print(s)  # Output: set()
+========================================================================================================
+7. Copy a set
+Question: Copy s1 = {1, 2} to s2, add 3 to s2, and verify s1 is unchanged.
+
+s1 = {1, 2}
+s2 = s1.copy()
+s2.add(3)
+print("s1:", s1)  # Output: s1: {1, 2}
+print("s2:", s2)  # Output: s2: {1, 2, 3}
+========================================================================================================
+8. Union of two sets
+Question: Combine all unique elements from a = {1, 2, 3} and b = {3, 4, 5} using union().
+
+a = {1, 2, 3}
+b = {3, 4, 5}
+print(a.union(b))  # Output: {1, 2, 3, 4, 5}
+========================================================================================================
+9. Intersection of two sets
+Question: Find common elements between a = {10, 20, 30} and b = {20, 30, 40}.
+
+a = {10, 20, 30}
+b = {20, 30, 40}
+print(a.intersection(b))  # Output: {20, 30}
+========================================================================================================
+10. Difference of two sets
+Question: Find elements in a = {1, 2, 3, 4} that are not in b = {3, 4, 5}.
+
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a.difference(b))  # Output: {1, 2}
+========================================================================================================
+11. Symmetric difference
+Question: Find elements that are in either a = {1, 2, 3} or b = {2, 3, 4}, but not both.
+
+a = {1, 2, 3}
+b = {2, 3, 4}
+print(a.symmetric_difference(b))  # Output: {1, 4}
+========================================================================================================
+12. Check subset
+Question: Check if small = {2, 4} is a subset of large = {1, 2, 3, 4, 5}.
+
+small = {2, 4}
+large = {1, 2, 3, 4, 5}
+print(small.issubset(large))  # Output: True
+========================================================================================================
+13. Check superset
+Question: Check if large = {1, 2, 3, 4} is a superset of small = {1, 3}.
+
+large = {1, 2, 3, 4}
+small = {1, 3}
+print(large.issuperset(small))  # Output: True
+========================================================================================================
+14. Check disjoint sets
+Question: Verify that s1 = {1, 3, 5} and s2 = {2, 4, 6} have zero elements in common.
+
+s1 = {1, 3, 5}
+s2 = {2, 4, 6}
+print(s1.isdisjoint(s2))  # Output: True
+========================================================================================================
+15. In-place intersection update
+Question: Modify a = {1, 2, 3, 4} so it keeps only elements also present in b = {2, 4, 6}.
+
+a = {1, 2, 3, 4}
+b = {2, 4, 6}
+a.intersection_update(b)
+print(a)  # Output: {2, 4}
+========================================================================================================
+16. In-place difference update
+Question: Remove all elements from a = {10, 20, 30, 40} that appear in b = {20, 40}.
+
+a = {10, 20, 30, 40}
+b = {20, 40}
+a.difference_update(b)
+print(a)  # Output: {10, 30}
+========================================================================================================
+17. In-place symmetric difference update
+Question: Update a = {1, 2, 3} with elements not shared with b = {3, 4, 5}.
+
+a = {1, 2, 3}
+b = {3, 4, 5}
+a.symmetric_difference_update(b)
+print(a)  # Output: {1, 2, 4, 5}
+========================================================================================================
+18. Union across multiple sets
+Question: Find the union of three sets s1 = {1}, s2 = {2}, and s3 = {3} in a single method call.
+
+s1 = {1}
+s2 = {2}
+s3 = {3}
+print(s1.union(s2, s3))  # Output: {1, 2, 3}
+========================================================================================================
+19. Update set with a string and tuple
+Question: Update s = set() with "hi" and (1, 2) to see how update() unpacks iterables.
+
+s = set()
+s.update("hi", (1, 2))
+print(s)  # Output: {1, 2, 'h', 'i'}
+========================================================================================================
+20. Find missing items between two lists using sets
+Question: Given required = ["id", "name", "email"] and provided = ["id", "email"], find missing fields using difference().
+
+required = ["id", "name", "email"]
+provided = ["id", "email"]
+missing = set(required).difference(provided)
+print(missing)  # Output: {'name'}
