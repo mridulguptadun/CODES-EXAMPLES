@@ -1,0 +1,191 @@
+1. Sum of Variable Numbers (*args)
+Question: Write a function add_numbers(*args) that accepts any number of integers and returns their total sum.
+
+def add_numbers(*args):
+    return sum(args)
+
+print(add_numbers(10, 20, 30))      # Output: 60
+print(add_numbers(5, 15, 25, 35))   # Output: 80
+===========================================================================================================
+2. Print Each Argument (*args)
+Question: Create a function show_items(*args) that prints each passed item on a new line.
+
+def show_items(*args):
+    for item in args:
+        print(item)
+
+show_items("Pen", "Book", "Laptop")
+===========================================================================================================
+3. Count Total Arguments (*args)
+Question: Write a function count_args(*args) that returns how many arguments were passed to it.
+
+def count_args(*args):
+    return len(args)
+
+print(count_args(1, "hello", 3.5, True))  # Output: 4
+===========================================================================================================
+4. Multiply All Numbers (*args)
+Question: Write a function multiply_all(*args) that multiplies all given numbers together and returns the result.
+
+def multiply_all(*args):
+    result = 1
+    for num in args:
+        result *= num
+    return result
+
+print(multiply_all(2, 3, 4))  # Output: 24
+===========================================================================================================
+5. Display Key-Value Pairs (**kwargs)
+Question: Create a function print_details(**kwargs) that prints each key and value in the format key: value.
+
+def print_details(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+print_details(name="Amit", age=21, city="Dehradun")
+===========================================================================================================
+6. Count Keyword Arguments (**kwargs)
+Question: Write a function count_kwargs(**kwargs) that returns the total number of keyword arguments passed.
+
+def count_kwargs(**kwargs):
+    return len(kwargs)
+
+print(count_kwargs(a=1, b=2, c=3))  # Output: 3
+===========================================================================================================
+7. Check for a Specific Key (**kwargs)
+Question: Write a function has_email(**kwargs) that checks if the "email" key exists in kwargs and returns True or False.
+
+def has_email(**kwargs):
+    return "email" in kwargs
+
+print(has_email(name="Riya", email="riya@example.com"))  # Output: True
+===========================================================================================================
+8. Find Maximum Value (*args)
+Question: Write a function find_max(*args) that returns the largest number among all arguments, or None if no arguments are passed.
+
+def find_max(*args):
+    if not args:
+        return None
+    return max(args)
+
+print(find_max(12, 45, 7, 89, 23))  # Output: 89
+===========================================================================================================
+9. Join Strings with a Space (*args)
+Question: Create a function make_sentence(*args) that joins multiple words into a single sentence separated by spaces.
+
+def make_sentence(*args):
+    return " ".join(args)
+
+print(make_sentence("Python", "is", "very", "easy"))  # Output: Python is very easy
+===========================================================================================================
+10. Get Value with Default Fallback (**kwargs)
+Question: Write a function get_role(**kwargs) that returns the value of "role" if provided, otherwise returns "Guest".
+
+def get_role(**kwargs):
+    return kwargs.get("role", "Guest")
+
+print(get_role(name="Sam", role="Admin"))  # Output: Admin
+print(get_role(name="Sam"))                # Output: Guest
+===========================================================================================================
+
+11. Regular Parameter + *args
+Question: Write a function greet_students(teacher, *students) that prints the teacher's name followed by a greeting for each student.
+
+def greet_students(teacher, *students):
+    print(f"Teacher: {teacher}")
+    for student in students:
+        print(f"Hello, {student}!")
+
+greet_students("Mr. Sharma", "Anu", "Dev", "Kiran")
+===========================================================================================================
+12. Regular Parameter + **kwargs
+Question: Create a function create_profile(username, **info) that returns a single dictionary containing "username" merged with info.
+
+def create_profile(username, **info):
+    profile = {"username": username}
+    profile.update(info)
+    return profile
+
+print(create_profile("rahul99", age=22, course="BCA"))
+===========================================================================================================
+13. Combine *args and **kwargs Together
+Question: Write a function order_summary(*items, **customer) that prints all ordered items and then prints the customer's details.
+
+def order_summary(*items, **customer):
+    print("Items Ordered:", items)
+    print("Customer Info:", customer)
+
+order_summary("Pizza", "Burger", name="Neha", table=5)
+===========================================================================================================
+14. Filter Even Numbers (*args)
+Question: Write a function get_evens(*args) that returns a list containing only the even numbers from the passed arguments.
+
+def get_evens(*args):
+    return [num for num in args if num % 2 == 0]
+
+print(get_evens(1, 2, 3, 4, 5, 6, 7, 8))  # Output: [2, 4, 6, 8]
+===========================================================================================================
+15. Sum Numeric Values in **kwargs
+Question: Create a function calculate_bill(**kwargs) that sums all prices passed as keyword arguments.
+
+def calculate_bill(**kwargs):
+    return sum(kwargs.values())
+
+print("Total Bill:", calculate_bill(milk=50, bread=40, eggs=60))  # Output: Total Bill: 150
+===========================================================================================================
+16. Unpacking a List into *args
+Question: Given nums = [5, 10, 15, 20], pass it into a function average(*args) using the * unpacking operator to calculate the average.
+
+def average(*args):
+    return sum(args) / len(args)
+
+nums = [5, 10, 15, 20]
+print(average(*nums))  # Output: 12.5
+===========================================================================================================
+17. Unpacking a Dictionary into **kwargs
+Question: Given student = {"name": "Pooja", "marks": 92}, pass it into a function show_result(**kwargs) using the ** unpacking operator.
+
+def show_result(**kwargs):
+    print(f"{kwargs['name']} scored {kwargs['marks']} marks.")
+
+student = {"name": "Pooja", "marks": 92}
+show_result(**student)  # Output: Pooja scored 92 marks.
+===========================================================================================================
+18. Filter **kwargs by Value
+Question: Write a function passed_subjects(**kwargs) that returns a dictionary of subjects where marks are 40 or above.
+
+def passed_subjects(**kwargs):
+    return {sub: mark for sub, mark in kwargs.items() if mark >= 40}
+
+print(passed_subjects(math=85, english=32, science=74, history=28))
+# Output: {'math': 85, 'science': 74}
+===========================================================================================================
+19. Separate Strings and Numbers (*args)
+Question: Write a function separate_types(*args) that separates passed arguments into two lists: one for integers/floats and one for strings.
+
+def separate_types(*args):
+    numbers = []
+    strings = []
+    for item in args:
+        if isinstance(item, (int, float)):
+            numbers.append(item)
+        elif isinstance(item, str):
+            strings.append(item)
+    return numbers, strings
+
+nums, words = separate_types(10, "apple", 25.5, "banana", 40)
+print("Numbers:", nums)  # Output: Numbers: [10, 25.5, 40]
+print("Strings:", words) # Output: Strings: ['apple', 'banana']
+===========================================================================================================
+20. Build an HTML Tag Generator (*args and **kwargs)
+Question: Write a function make_tag(tag_name, *content, **attributes) that wraps content inside an HTML tag with optional attributes.
+
+def make_tag(tag_name, *content, **attributes):
+    attrs = " ".join(f'{k}="{v}"' for k, v in attributes.items())
+    inner_text = " ".join(content)
+    if attrs:
+        return f"<{tag_name} {attrs}>{inner_text}</{tag_name}>"
+    return f"<{tag_name}>{inner_text}</{tag_name}>"
+
+print(make_tag("p", "Welcome to Python", id="intro", style="color:blue"))
+# Output: <p id="intro" style="color:blue">Welcome to Python</p>
