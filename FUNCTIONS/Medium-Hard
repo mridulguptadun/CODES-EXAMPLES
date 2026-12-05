@@ -68,6 +68,46 @@ int main() {
     return 0;
 }
 =====================================================================================================
+def calculate_hra(basic):
+    return basic * 0.20
+
+def calculate_da(basic):
+    return basic * 0.10
+
+def calculate_gross_salary(basic, hra, da):
+    return basic + hra + da
+
+def calculate_pf(basic):
+    return basic * 0.12
+
+def calculate_tax(gross):
+    return gross * 0.05
+
+def calculate_net_salary(gross, pf, tax):
+    return gross - (pf + tax)
+
+def display_salary_slip(basic, hra, da, gross, pf, tax, net):
+    print("\n--- Employee Salary Slip ---")
+    print(f"Basic Salary : Rs. {basic:.2f}")
+    print(f"HRA (20%)    : Rs. {hra:.2f}")
+    print(f"DA (10%)     : Rs. {da:.2f}")
+    print(f"Gross Salary : Rs. {gross:.2f}")
+    print(f"PF (12%)     : Rs. {pf:.2f}")
+    print(f"Tax (5%)     : Rs. {tax:.2f}")
+    print(f"Net Salary   : Rs. {net:.2f}")
+
+# Main program
+basic_salary = 45000.0
+
+hra = calculate_hra(basic_salary)
+da = calculate_da(basic_salary)
+gross_salary = calculate_gross_salary(basic_salary, hra, da)
+pf = calculate_pf(basic_salary)
+tax = calculate_tax(gross_salary)
+net_salary = calculate_net_salary(gross_salary, pf, tax)
+
+display_salary_slip(basic_salary, hra, da, gross_salary, pf, tax, net_salary)
+-----------------------------------------------------------------------------------------------
 
 Q2. Shopping Mall Billing System
 Create a billing program using functions that calculates:
@@ -154,6 +194,53 @@ int main() {
 }
 
 =======================================================================================
+def calculate_total(p1, p2, p3, p4, p5):
+    return p1 + p2 + p3 + p4 + p5
+
+def calculate_discount(total):
+    if total >= 5000:
+        return total * 0.15   # 15% discount for 5000+
+    elif total >= 2000:
+        return total * 0.10   # 10% discount for 2000-4999
+    elif total >= 1000:
+        return total * 0.05   # 5% discount for 1000-1999
+    else:
+        return 0.0            # No discount below 1000
+
+def calculate_gst(amount_after_discount):
+    return amount_after_discount * 0.18
+
+def calculate_final_amount(amount_after_discount, gst):
+    return amount_after_discount + gst
+
+def calculate_average(total):
+    return total / 5.0
+
+def display_bill(total, discount, after_disc, gst, final_amt, avg):
+    print("\n--- Shopping Mall Bill ---")
+    print(f"Total Price       : Rs. {total:.2f}")
+    print(f"Discount          : Rs. {discount:.2f}")
+    print(f"After Discount    : Rs. {after_disc:.2f}")
+    print(f"GST (18%)         : Rs. {gst:.2f}")
+    print(f"Final Payable Amt : Rs. {final_amt:.2f}")
+    print(f"Average Item Price: Rs. {avg:.2f}")
+
+# Main program
+p1 = float(input("Enter price of product 1: "))
+p2 = float(input("Enter price of product 2: "))
+p3 = float(input("Enter price of product 3: "))
+p4 = float(input("Enter price of product 4: "))
+p5 = float(input("Enter price of product 5: "))
+
+total = calculate_total(p1, p2, p3, p4, p5)
+discount = calculate_discount(total)
+after_disc = total - discount
+gst = calculate_gst(after_disc)
+final_amt = calculate_final_amount(after_disc, gst)
+avg = calculate_average(total)
+
+display_bill(total, discount, after_disc, gst, final_amt, avg)
+----------------------------------------------------------------------------
 
 Q3. Student Result Management System
 Write a program using functions to:
@@ -249,103 +336,61 @@ Create a banking program using functions to perform:
 
 #include <stdio.h>
 
-// Paise deposit karne ka function
-float depositMoney(float balance) {
-    float amount;
-    printf("Deposit karne ke liye amount enter karein: Rs. ");
-    scanf("%f", &amount);
-
+float depositMoney(float balance, float amount) {
     if (amount > 0) {
-        balance += amount;
-        printf("Rs. %.2f successfully deposit ho gaye!\n", amount);
+        balance = balance + amount;
+        printf("Deposited: %.2f\n", amount);
     } else {
-        printf("Invalid amount! Positive value enter karein.\n");
+        printf("Invalid deposit amount!\n");
     }
     return balance;
 }
 
-// Paise withdraw karne ka function
-float withdrawMoney(float balance) {
-    float amount;
-    printf("Withdraw karne ke liye amount enter karein: Rs. ");
-    scanf("%f", &amount);
-
-    if (amount > balance) {
-        printf("Insufficient balance! Aapke account mein sirf Rs. %.2f hain.\n", balance);
-    } else if (amount <= 0) {
-        printf("Invalid amount! Positive value enter karein.\n");
+float withdrawMoney(float balance, float amount) {
+    if (amount > 0 && amount <= balance) {
+        balance = balance - amount;
+        printf("Withdrawn: %.2f\n", amount);
+    } else if (amount > balance) {
+        printf("Insufficient balance!\n");
     } else {
-        balance -= amount;
-        printf("Rs. %.2f successfully withdraw ho gaye!\n", amount);
+        printf("Invalid withdrawal amount!\n");
     }
     return balance;
 }
 
-// Interest calculate karne ka function (4% per annum)
-void calculateInterest(float balance) {
-    float rate = 4.0; // 4% annual interest rate
-    float years;
-    printf("Kitne saal (years) ke liye interest calculate karna hai? ");
-    scanf("%f", &years);
-
-    if (years > 0) {
-        float interest = (balance * rate * years) / 100.0;
-        printf("%.1f saal ka Interest (at %.1f%% rate) : Rs. %.2f\n", years, rate, interest);
-        printf("Interest ke baad Total Balance          : Rs. %.2f\n", balance + interest);
-    } else {
-        printf("Invalid time! Saal 0 se zyada hona chahiye.\n");
-    }
+float calculateInterest(float balance, float rate, int years) {
+    return (balance * rate * years) / 100.0;
 }
 
-// Current balance display karne ka function
 void displayBalance(float balance) {
-    printf("\n====================================\n");
-    printf("Current Account Balance : Rs. %.2f\n", balance);
-    printf("====================================\n");
+    printf("Current Balance: %.2f\n", balance);
 }
 
 int main() {
-    float balance = 10000.0; // Initial default balance Rs. 10,000
-    int choice;
+    float balance, depAmount, withAmount, rate, interest;
+    int years;
 
-    printf("====================================\n");
-    printf("   BANK ACCOUNT MANAGEMENT SYSTEM   \n");
-    printf("====================================\n");
-    printf("Initial Balance: Rs. %.2f\n", balance);
+    printf("Enter initial account balance: ");
+    scanf("%f", &balance);
 
-    while (1) {
-        printf("\n--- MENU ---\n");
-        printf("1. Deposit Money\n");
-        printf("2. Withdraw Money\n");
-        printf("3. Calculate Interest\n");
-        printf("4. Display Current Balance\n");
-        printf("5. Exit\n");
-        printf("Apni choice enter karein (1-5): ");
-        scanf("%d", &choice);
+    printf("Enter amount to deposit: ");
+    scanf("%f", &depAmount);
+    balance = depositMoney(balance, depAmount);
+    displayBalance(balance);
 
-        switch (choice) {
-            case 1:
-                balance = depositMoney(balance);
-                break;
-            case 2:
-                balance = withdrawMoney(balance);
-                break;
-            case 3:
-                calculateInterest(balance);
-                break;
-            case 4:
-                displayBalance(balance);
-                break;
-            case 5:
-                printf("Thank you for banking with us!\n");
-                return 0;
-            default:
-                printf("Invalid choice! Kripya 1 se 5 ke beech number chunein.\n");
-        }
-    }
+    printf("\nEnter amount to withdraw: ");
+    scanf("%f", &withAmount);
+    balance = withdrawMoney(balance, withAmount);
+    displayBalance(balance);
+
+    printf("\nEnter interest rate (%%) and time (in years): ");
+    scanf("%f %d", &rate, &years);
+    interest = calculateInterest(balance, rate, years);
+    printf("Calculated Interest: %.2f\n", interest);
 
     return 0;
 }
+
 =================================================================================================
 Q5. Electricity Bill Calculator
 Write a C program using multiple functions to calculate an electricity bill.
@@ -358,8 +403,7 @@ Display the complete bill.
 
 #include <stdio.h>
 
-// Units ke hisab se basic bill calculate karne ka function
-float calculateUnitCharge(int units) {
+float calculateEnergyCharge(int units) {
     float charge = 0;
     if (units <= 100) {
         charge = units * 2.0;
@@ -371,59 +415,75 @@ float calculateUnitCharge(int units) {
     return charge;
 }
 
-// Fixed meter charge (Rs. 150) add karne ka function
-float addMeterCharge(float unitCharge) {
-    return unitCharge + 150.0;
+float addMeterCharge(float energyCharge) {
+    return energyCharge + 150.0;
 }
 
-// 5% tax calculate karne ka function
 float calculateTax(float subTotal) {
-    return 0.05 * subTotal;
+    return subTotal * 0.05;
 }
 
-// Final payable bill calculate karne ka function
-float calculateFinalBill(float subTotal, float tax) {
-    return subTotal + tax;
-}
-
-// Complete electricity bill display karne ka function
-void displayBill(int units, float unitCharge, float subTotal, float tax, float finalBill) {
-    printf("\n====================================\n");
-    printf("          ELECTRICITY BILL          \n");
-    printf("====================================\n");
-    printf("Total Units Consumed : %d units\n", units);
-    printf("Unit Charges         : Rs. %.2f\n", unitCharge);
-    printf("Fixed Meter Charge   : Rs. 150.00\n");
-    printf("------------------------------------\n");
-    printf("Sub-Total            : Rs. %.2f\n", subTotal);
-    printf("Tax (5%%)             : Rs. %.2f\n", tax);
-    printf("------------------------------------\n");
-    printf("Final Payable Bill   : Rs. %.2f\n", finalBill);
-    printf("====================================\n");
+void displayBill(int units, float energyCharge, float subTotal, float tax, float finalBill) {
+    printf("\n--- Electricity Bill ---\n");
+    printf("Units Consumed   : %d\n", units);
+    printf("Energy Charge    : Rs. %.2f\n", energyCharge);
+    printf("Fixed Meter Fee  : Rs. 150.00\n", subTotal);
+    printf("Sub-Total        : Rs. %.2f\n", subTotal);
+    printf("Tax (5%%)         : Rs. %.2f\n", tax);
+    printf("Total Bill Amount: Rs. %.2f\n", finalBill);
 }
 
 int main() {
     int units;
+    float energyCharge, subTotal, tax, finalBill;
 
-    printf("Total consumed electricity units enter karein: ");
+    printf("Enter total electricity units consumed: ");
     scanf("%d", &units);
 
-    if (units < 0) {
-        printf("Invalid units! Negative value allowed nahi hai.\n");
-        return 0;
-    }
+    energyCharge = calculateEnergyCharge(units);
+    subTotal = addMeterCharge(energyCharge);
+    tax = calculateTax(subTotal);
+    finalBill = subTotal + tax;
 
-    // Separate functions se calculations
-    float unitCharge = calculateUnitCharge(units);
-    float subTotal = addMeterCharge(unitCharge);
-    float tax = calculateTax(subTotal);
-    float finalBill = calculateFinalBill(subTotal, tax);
-
-    // Complete bill display karna
-    displayBill(units, unitCharge, subTotal, tax, finalBill);
+    displayBill(units, energyCharge, subTotal, tax, finalBill);
 
     return 0;
 }
+-----------------------------------------------------------------------------------
+def calculate_energy_charge(units):
+    if units <= 100:
+        charge = units * 2.0
+    elif units <= 200:
+        charge = (100 * 2.0) + ((units - 100) * 3.0)
+    else:
+        charge = (100 * 2.0) + (100 * 3.0) + ((units - 200) * 5.0)
+    return charge
+
+def add_meter_charge(energy_charge):
+    return energy_charge + 150.0
+
+def calculate_tax(sub_total):
+    return sub_total * 0.05
+
+def display_bill(units, energy_charge, sub_total, tax, final_bill):
+    print("\n--- Electricity Bill ---")
+    print(f"Units Consumed   : {units}")
+    print(f"Energy Charge    : Rs. {energy_charge:.2f}")
+    print(f"Fixed Meter Fee  : Rs. 150.00")
+    print(f"Sub-Total        : Rs. {sub_total:.2f}")
+    print(f"Tax (5%)         : Rs. {tax:.2f}")
+    print(f"Total Bill Amount: Rs. {final_bill:.2f}")
+
+# Main program
+units = int(input("Enter total electricity units consumed: "))
+
+energy_charge = calculate_energy_charge(units)
+sub_total = add_meter_charge(energy_charge)
+tax = calculate_tax(sub_total)
+final_bill = sub_total + tax
+
+display_bill(units, energy_charge, sub_total, tax, final_bill)
+
 ===================================================================================
 Q6. Employee Bonus and Promotion System
 Create a program that accepts employee salary, experience, and performance rating.
@@ -436,96 +496,121 @@ Use separate functions to calculate:
 
 #include <stdio.h>
 
-// Experience ke basis par bonus calculate karne ka function
-float calculateExperienceBonus(float annualSalary, int experience) {
-    if (experience >= 10) {
-        return 0.15 * annualSalary; // 15% bonus for 10+ years
-    } else if (experience >= 5) {
-        return 0.10 * annualSalary; // 10% bonus for 5-9 years
-    } else if (experience >= 2) {
-        return 0.05 * annualSalary; // 5% bonus for 2-4 years
+float calculateExpBonus(float salary, int exp) {
+    if (exp >= 5) {
+        return salary * 0.15;   // 15% bonus for 5+ years
+    } else if (exp >= 2) {
+        return salary * 0.08;   // 8% bonus for 2-4 years
     } else {
-        return 0.0;                 // 2 saal se kam par koi experience bonus nahi
+        return 0;               // No bonus for less than 2 years
     }
 }
 
-// Performance rating (1 to 5) ke basis par bonus calculate karne ka function
-float calculatePerformanceBonus(float annualSalary, int rating) {
+float calculatePerfBonus(float salary, int rating) {
     if (rating == 5) {
-        return 0.20 * annualSalary; // 20% bonus for Rating 5
+        return salary * 0.20;   // 20% bonus for rating 5
     } else if (rating == 4) {
-        return 0.12 * annualSalary; // 12% bonus for Rating 4
+        return salary * 0.10;   // 10% bonus for rating 4
     } else if (rating == 3) {
-        return 0.05 * annualSalary; // 5% bonus for Rating 3
+        return salary * 0.05;   // 5% bonus for rating 3
     } else {
-        return 0.0;                 // Rating 1 ya 2 par koi performance bonus nahi
+        return 0;               // No bonus for rating below 3
     }
 }
 
-// Promotion eligibility check karne ka function
-void checkPromotionEligibility(int experience, int rating) {
-    if (experience >= 3 && rating >= 4) {
-        printf("Promotion Status      : ELIGIBLE for Promotion!\n");
+void checkPromotion(int exp, int rating) {
+    if (exp >= 3 && rating >= 4) {
+        printf("Promotion Status : ELIGIBLE\n");
     } else {
-        printf("Promotion Status      : NOT ELIGIBLE (Min 3 yrs exp & 4+ rating required)\n");
+        printf("Promotion Status : NOT ELIGIBLE\n");
     }
 }
 
-// Final annual salary calculate karne ka function
-float calculateFinalAnnualSalary(float annualSalary, float expBonus, float perfBonus) {
-    return annualSalary + expBonus + perfBonus;
+float calculateFinalAnnual(float salary, float expBonus, float perfBonus) {
+    return salary + expBonus + perfBonus;
 }
 
-// Bonuses ke baad monthly salary calculate karne ka function
-float calculateMonthlySalary(float finalAnnualSalary) {
-    return finalAnnualSalary / 12.0;
-}
-
-// Saari details display karne ka function
-void displayEmployeeReport(float annualSalary, float expBonus, float perfBonus, float finalAnnual, float monthlySalary, int experience, int rating) {
-    printf("\n=============================================\n");
-    printf("     EMPLOYEE BONUS & PROMOTION REPORT       \n");
-    printf("=============================================\n");
-    printf("Base Annual Salary    : Rs. %.2f\n", annualSalary);
-    printf("Experience Bonus      : Rs. %.2f\n", expBonus);
-    printf("Performance Bonus     : Rs. %.2f\n", perfBonus);
-    printf("---------------------------------------------\n");
-    printf("Final Annual Salary   : Rs. %.2f\n", finalAnnual);
-    printf("Monthly Salary        : Rs. %.2f\n", monthlySalary);
-    printf("---------------------------------------------\n");
-    checkPromotionEligibility(experience, rating);
-    printf("=============================================\n");
+float calculateMonthlySalary(float finalAnnual) {
+    return finalAnnual / 12.0;
 }
 
 int main() {
-    float annualSalary;
-    int experience, rating;
+    float annualSalary, expBonus, perfBonus, finalAnnual, monthlySalary;
+    int exp, rating;
 
-    printf("Employee ki Annual Salary enter karein: Rs. ");
+    printf("Enter current annual salary: ");
     scanf("%f", &annualSalary);
 
-    printf("Total Experience (in years) enter karein: ");
-    scanf("%d", &experience);
+    printf("Enter years of experience: ");
+    scanf("%d", &exp);
 
-    printf("Performance Rating enter karein (1 se 5 ke beech): ");
+    printf("Enter performance rating (1 to 5): ");
     scanf("%d", &rating);
 
-    if (annualSalary < 0 || experience < 0 || rating < 1 || rating > 5) {
-        printf("Invalid input! Kripya sahi values enter karein.\n");
-        return 0;
-    }
+    expBonus = calculateExpBonus(annualSalary, exp);
+    perfBonus = calculatePerfBonus(annualSalary, rating);
+    finalAnnual = calculateFinalAnnual(annualSalary, expBonus, perfBonus);
+    monthlySalary = calculateMonthlySalary(finalAnnual);
 
-    // Separate functions se calculations
-    float expBonus = calculateExperienceBonus(annualSalary, experience);
-    float perfBonus = calculatePerformanceBonus(annualSalary, rating);
-    float finalAnnualSalary = calculateFinalAnnualSalary(annualSalary, expBonus, perfBonus);
-    float monthlySalary = calculateMonthlySalary(finalAnnualSalary);
-
-    // Report display karna
-    displayEmployeeReport(annualSalary, expBonus, perfBonus, finalAnnualSalary, monthlySalary, experience, rating);
+    printf("\n--- Employee Appraisal Summary ---\n");
+    printf("Base Annual Salary : %.2f\n", annualSalary);
+    printf("Experience Bonus   : %.2f\n", expBonus);
+    printf("Performance Bonus  : %.2f\n", perfBonus);
+    printf("Final Annual Salary: %.2f\n", finalAnnual);
+    printf("New Monthly Salary : %.2f\n", monthlySalary);
+    checkPromotion(exp, rating);
 
     return 0;
 }
+----------------------------------------------------------------------------------------
+def calculate_exp_bonus(salary, exp):
+    if exp >= 5:
+        return salary * 0.15   # 15% bonus for 5+ years
+    elif exp >= 2:
+        return salary * 0.08   # 8% bonus for 2-4 years
+    else:
+        return 0.0             # No bonus for less than 2 years
+
+def calculate_perf_bonus(salary, rating):
+    if rating == 5:
+        return salary * 0.20   # 20% bonus for rating 5
+    elif rating == 4:
+        return salary * 0.10   # 10% bonus for rating 4
+    elif rating == 3:
+        return salary * 0.05   # 5% bonus for rating 3
+    else:
+        return 0.0             # No bonus for rating below 3
+
+def check_promotion(exp, rating):
+    if exp >= 3 and rating >= 4:
+        print("Promotion Status : ELIGIBLE")
+    else:
+        print("Promotion Status : NOT ELIGIBLE")
+
+def calculate_final_annual(salary, exp_bonus, perf_bonus):
+    return salary + exp_bonus + perf_bonus
+
+def calculate_monthly_salary(final_annual):
+    return final_annual / 12.0
+
+# Main program
+annual_salary = float(input("Enter current annual salary: "))
+exp = int(input("Enter years of experience: "))
+rating = int(input("Enter performance rating (1 to 5): "))
+
+exp_bonus = calculate_exp_bonus(annual_salary, exp)
+perf_bonus = calculate_perf_bonus(annual_salary, rating)
+final_annual = calculate_final_annual(annual_salary, exp_bonus, perf_bonus)
+monthly_salary = calculate_monthly_salary(final_annual)
+
+print("\n--- Employee Appraisal Summary ---")
+print(f"Base Annual Salary : {annual_salary:.2f}")
+print(f"Experience Bonus   : {exp_bonus:.2f}")
+print(f"Performance Bonus  : {perf_bonus:.2f}")
+print(f"Final Annual Salary: {final_annual:.2f}")
+print(f"New Monthly Salary : {monthly_salary:.2f}")
+check_promotion(exp, rating)
+
 ========================================================================================
 Q7. Hospital Patient Billing System
 Create a hospital billing system using functions.
