@@ -1,0 +1,196 @@
+Question 1: Create Database & Table
+Write a Python program to create a database named company.db and a table named employees with columns emp_id (Primary Key), name (Text), department (Text), and salary (Real).
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS employees (
+    emp_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    department TEXT,
+    salary REAL
+)
+""")
+
+conn.commit()
+conn.close()
+print("Table created successfully.")
+=================================================================================================================
+
+Question 2: Insert Multiple Records
+Write a Python script to insert 4 employee records into the employees table at once using executemany().
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+emp_data = [
+    (101, "Rohan", "IT", 55000.0),
+    (102, "Meera", "HR", 45000.0),
+    (103, "Kabir", "IT", 62000.0),
+    (104, "Anjali", "Finance", 50000.0)
+]
+
+cursor.executemany("INSERT INTO employees VALUES (?, ?, ?, ?)", emp_data)
+conn.commit()
+conn.close()
+print("Records inserted successfully.")
+=================================================================================================================
+
+Question 3: Fetch Employees by Condition (WHERE)
+Write a Python program to fetch and print the names and salaries of all employees working in the 'IT' department.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("SELECT name, salary FROM employees WHERE department = ?", ("IT",))
+records = cursor.fetchall()
+
+for row in records:
+    print(f"Name: {row[0]}, Salary: {row[1]}")
+
+conn.close()
+=================================================================================================================
+
+Question 4: Update a Record
+Write a Python program to increase the salary of employee ID 102 to 52000.0 and print the number of rows updated.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("UPDATE employees SET salary = ? WHERE emp_id = ?", (52000.0, 102))
+conn.commit()
+
+print(f"Rows updated: {cursor.rowcount}")
+conn.close()
+=================================================================================================================
+
+Question 5: Delete Specific Records
+Write a Python program to delete all employees whose salary is less than 50000.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("DELETE FROM employees WHERE salary < ?", (50000,))
+conn.commit()
+
+print(f"Rows deleted: {cursor.rowcount}")
+conn.close()
+=================================================================================================================
+
+Question 6: Aggregate Functions (COUNT & AVG)
+Write a Python program to calculate and display the total number of employees and the average salary from the employees table.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("SELECT COUNT(*), AVG(salary) FROM employees")
+result = cursor.fetchone()
+
+print(f"Total Employees: {result[0]}")
+print(f"Average Salary: {result[1]:.2f}")
+
+conn.close()
+=================================================================================================================
+
+Question 7: Search Records Using Pattern Matching (LIKE)
+Write a Python function search_employee(letter) that takes a starting letter from the user and prints all employees whose names start with that letter.
+
+import sqlite3
+
+def search_employee(letter):
+    conn = sqlite3.connect("company.db")
+    cursor = conn.cursor()
+    
+    pattern = letter + "%"
+    cursor.execute("SELECT * FROM employees WHERE name LIKE ?", (pattern,))
+    rows = cursor.fetchall()
+    
+    if rows:
+        for row in rows:
+            print(row)
+    else:
+        print("No matching employee found.")
+        
+    conn.close()
+
+ch = input("Enter starting letter of name: ")
+search_employee(ch)
+=================================================================================================================
+
+Question 8: Sorting and Limiting Results (ORDER BY & LIMIT)
+Write a Python program to display the top 2 highest-paid employees sorted by salary in descending order.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("SELECT name, department, salary FROM employees ORDER BY salary DESC LIMIT 2")
+top_employees = cursor.fetchall()
+
+print("Top 2 Highest Paid Employees:")
+for emp in top_employees:
+    print(f"{emp[0]} ({emp[1]}) - {emp[2]}")
+
+conn.close()
+=================================================================================================================
+
+Question 9: Exception Handling with User Input
+Write a Python program to insert a new employee using user input. Handle sqlite3.IntegrityError if the emp_id already exists, and ensure the database connection always closes.
+
+import sqlite3
+
+conn = None
+try:
+    conn = sqlite3.connect("company.db")
+    emp_id = int(input("Enter Employee ID: "))
+    name = input("Enter Name: ")
+    dept = input("Enter Department: ")
+    salary = float(input("Enter Salary: "))
+
+    with conn:
+        conn.execute("INSERT INTO employees VALUES (?, ?, ?, ?)", (emp_id, name, dept, salary))
+    print("Employee added successfully!")
+
+except sqlite3.IntegrityError:
+    print("Error: Employee ID already exists in the database.")
+except ValueError:
+    print("Error: Invalid input type entered.")
+finally:
+    if conn:
+        conn.close()
+=================================================================================================================
+
+Question 10: GROUP BY Department Summary
+Write a Python program to group employees by department and display each department's name along with the total salary spent on that department.
+
+import sqlite3
+
+conn = sqlite3.connect("company.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+SELECT department, SUM(salary) 
+FROM employees 
+GROUP BY department
+""")
+
+summary = cursor.fetchall()
+print("Department-wise Salary Expense:")
+for dept, total_sal in summary:
+    print(f"{dept}: {total_sal}")
+
+conn.close()
