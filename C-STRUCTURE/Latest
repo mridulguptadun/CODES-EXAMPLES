@@ -494,3 +494,292 @@ int main() {
     }
     return 0;
 }
+========================================================================================================
+
+21. Sort 4 Students in descending order of Marks (Merit List)
+
+#include <stdio.h>
+struct Student {
+    int roll;
+    char name[40];
+    float marks;
+};
+
+int main() {
+    struct Student s[4], temp;
+    for (int i = 0; i < 4; i++) {
+        printf("Enter Roll, Name, Marks for Student %d: ", i + 1);
+        scanf("%d %s %f", &s[i].roll, s[i].name, &s[i].marks);
+    }
+
+    // Bubble sort in descending order
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3 - i; j++) {
+            if (s[j].marks < s[j + 1].marks) {
+                temp = s[j];
+                s[j] = s[j + 1];
+                s[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n--- Merit List ---\n");
+    for (int i = 0; i < 4; i++) {
+        printf("Rank %d: %s (Roll: %d) - %.2f\n", i + 1, s[i].name, s[i].roll, s[i].marks);
+    }
+    return 0;
+}
+========================================================================================================
+
+22. Sort 4 Employees alphabetically by Name
+
+#include <stdio.h>
+#include <string.h>
+struct Employee {
+    int id;
+    char name[40];
+};
+
+int main() {
+    struct Employee e[4], temp;
+    for (int i = 0; i < 4; i++) {
+        printf("Enter ID and Name: ");
+        scanf("%d %s", &e[i].id, e[i].name);
+    }
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3 - i; j++) {
+            if (strcmp(e[j].name, e[j + 1].name) > 0) {
+                temp = e[j];
+                e[j] = e[j + 1];
+                e[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n--- Alphabetical Order ---\n");
+    for (int i = 0; i < 4; i++) {
+        printf("%s (ID: %d)\n", e[i].name, e[i].id);
+    }
+    return 0;
+}
+========================================================================================================
+
+23. Calculate the difference between two Time periods (Hours, Minutes, Seconds)
+
+#include <stdio.h>
+struct Time {
+    int hrs, mins, secs;
+};
+
+int main() {
+    struct Time t1, t2, diff;
+    printf("Enter Stop Time (HH MM SS): ");
+    scanf("%d %d %d", &t1.hrs, &t1.mins, &t1.secs);
+    printf("Enter Start Time (HH MM SS): ");
+    scanf("%d %d %d", &t2.hrs, &t2.mins, &t2.secs);
+
+    if (t2.secs > t1.secs) {
+        t1.mins--;
+        t1.secs += 60;
+    }
+    diff.secs = t1.secs - t2.secs;
+
+    if (t2.mins > t1.mins) {
+        t1.hrs--;
+        t1.mins += 60;
+    }
+    diff.mins = t1.mins - t2.mins;
+    diff.hrs = t1.hrs - t2.hrs;
+
+    printf("Time Difference: %02d:%02d:%02d\n", diff.hrs, diff.mins, diff.secs);
+    return 0;
+}
+========================================================================================================
+
+24. Search and filter Employees living in a specific City (Array of Nested Structures)
+
+#include <stdio.h>
+#include <string.h>
+struct Address {
+    char city[30];
+    int pin;
+};
+
+struct Employee {
+    char name[40];
+    struct Address addr;
+};
+
+int main() {
+    struct Employee e[3];
+    char target_city[30];
+
+    for (int i = 0; i < 3; i++) {
+        printf("Enter Name, City, Pincode: ");
+        scanf("%s %s %d", e[i].name, e[i].addr.city, &e[i].addr.pin);
+    }
+
+    printf("Enter City to filter: ");
+    scanf("%s", target_city);
+
+    printf("\nEmployees in %s:\n", target_city);
+    for (int i = 0; i < 3; i++) {
+        if (strcmp(e[i].addr.city, target_city) == 0) {
+            printf("- %s (Pin: %d)\n", e[i].name, e[i].addr.pin);
+        }
+    }
+    return 0;
+}
+========================================================================================================
+
+25. Pass a Structure to a Function to display Student details
+
+#include <stdio.h>
+struct Student {
+    int roll;
+    char name[40];
+    float marks;
+};
+
+void display(struct Student s) {
+    printf("\n--- Student Info ---\n");
+    printf("Roll: %d | Name: %s | Marks: %.2f\n", s.roll, s.name, s.marks);
+}
+
+int main() {
+    struct Student s1 = {105, "Kabir", 91.5};
+    display(s1);
+    return 0;
+}
+========================================================================================================
+
+26. Return a Structure from a Function (Add two complex numbers)
+
+#include <stdio.h>
+struct Complex {
+    float real, imag;
+};
+
+struct Complex add(struct Complex a, struct Complex b) {
+    struct Complex temp;
+    temp.real = a.real + b.real;
+    temp.imag = a.imag + b.imag;
+    return temp;
+}
+
+int main() {
+    struct Complex c1 = {2.5, 3.0}, c2 = {1.5, 4.5}, sum;
+    sum = add(c1, c2);
+    printf("Sum = %.1f + %.1fi\n", sum.real, sum.imag);
+    return 0;
+}
+========================================================================================================
+
+27. Access and modify Structure members using a Pointer (-> arrow operator)
+
+#include <stdio.h>
+struct Product {
+    int id;
+    float price;
+};
+
+int main() {
+    struct Product p1 = {101, 250.0};
+    struct Product *ptr = &p1;
+
+    // Modifying price using pointer
+    ptr->price = 300.0;
+
+    printf("Product ID: %d\nUpdated Price: %.2f\n", ptr->id, ptr->price);
+    return 0;
+}
+========================================================================================================
+
+28. Pass an Array of Structures to a Function to calculate Class Average
+
+#include <stdio.h>
+struct Student {
+    char name[40];
+    float marks;
+};
+
+float getAverage(struct Student arr[], int n) {
+    float sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += arr[i].marks;
+    }
+    return sum / n;
+}
+
+int main() {
+    struct Student s[3] = {{"Aarav", 80}, {"Diya", 90}, {"Rohan", 85}};
+    printf("Class Average: %.2f\n", getAverage(s, 3));
+    return 0;
+}
+========================================================================================================
+
+29. Menu-driven Bank Deposit and Withdrawal using Structure
+
+#include <stdio.h>
+struct Account {
+    int acc_no;
+    float balance;
+};
+
+int main() {
+    struct Account a = {1001, 5000.0};
+    int choice;
+    float amount;
+
+    printf("1. Deposit\n2. Withdraw\nEnter choice: ");
+    scanf("%d", &choice);
+    printf("Enter amount: ");
+    scanf("%f", &amount);
+
+    if (choice == 1) {
+        a.balance += amount;
+        printf("Deposited! New Balance: %.2f\n", a.balance);
+    } else if (choice == 2 && amount <= a.balance) {
+        a.balance -= amount;
+        printf("Withdrawn! New Balance: %.2f\n", a.balance);
+    } else {
+        printf("Invalid choice or insufficient balance.\n");
+    }
+    return 0;
+}
+========================================================================================================
+
+30. Find the oldest Employee using Nested Date of Birth structure
+
+#include <stdio.h>
+struct Date {
+    int d, m, y;
+};
+
+struct Employee {
+    char name[40];
+    struct Date dob;
+};
+
+int main() {
+    struct Employee e[3];
+    int oldest = 0;
+
+    for (int i = 0; i < 3; i++) {
+        printf("Enter Name and DOB (DD MM YYYY): ");
+        scanf("%s %d %d %d", e[i].name, &e[i].dob.d, &e[i].dob.m, &e[i].dob.y);
+    }
+
+    for (int i = 1; i < 3; i++) {
+        if (e[i].dob.y < e[oldest].dob.y ||
+           (e[i].dob.y == e[oldest].dob.y && e[i].dob.m < e[oldest].dob.m) ||
+           (e[i].dob.y == e[oldest].dob.y && e[i].dob.m == e[oldest].dob.m && e[i].dob.d < e[oldest].dob.d)) {
+            oldest = i;
+        }
+    }
+
+    printf("\nOldest Employee: %s (DOB: %02d-%02d-%d)\n",
+           e[oldest].name, e[oldest].dob.d, e[oldest].dob.m, e[oldest].dob.y);
+    return 0;
+}
