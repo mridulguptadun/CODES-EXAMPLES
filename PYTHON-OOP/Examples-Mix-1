@@ -17,6 +17,52 @@ class Student:
 s1 = Student("Riya", [85, 78, 92])
 print(f"{s1.name}'s Grade:", s1.calculate_grade())
 ===================================================================================================================
+class Student:
+    # Constructor to initialize the student's name and list of marks
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    # Method to compute the average and return the corresponding grade
+    def calculate_grade(self):
+        # Calculate average by dividing the sum of marks by total number of subjects
+        average = sum(self.marks) / len(self.marks)
+        
+        # Check conditions and return the grade
+        if average >= 80:
+            return 'A'
+        elif average >= 60:
+            return 'B'
+        else:
+            return 'C'
+
+    # Method to display student details along with average and grade
+    def display_result(self):
+        avg = sum(self.marks) / len(self.marks)
+        grade = self.calculate_grade()
+        
+        print("\n========= STUDENT RESULT =========")
+        print(f"Name    : {self.name}")
+        print(f"Marks   : {self.marks}")
+        print(f"Average : {avg:.2f}")
+        print(f"Grade   : {grade}")
+        print("==================================")
+
+# --- Taking User Input ---
+student_name = input("Enter student name: ")
+num_subjects = int(input("Enter number of subjects: "))
+
+marks_list = []  # Empty list to store marks
+for i in range(num_subjects):
+    score = float(input(f"Enter marks for subject {i + 1}: "))
+    marks_list.append(score)
+
+# Create an object of the Student class
+s1 = Student(student_name, marks_list)
+
+# Display the final result
+s1.display_result()
+================================================================================================
 
 2. Rectangle Area & Perimeter Comparison
 Question: Create a Rectangle class with length and width. Add methods area(), perimeter(), and is_square() which returns True if length equals width.
