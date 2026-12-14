@@ -1,0 +1,157 @@
+1. Grade System (4 Categories: A, B, C, F)
+Question: Convert a list of marks into grades: 'A' (>=90), 'B' (>=75), 'C' (>=50), or 'F' (<50).
+python
+marks = [95, 82, 67, 45, 76, 50]
+grades = ['A' if m >= 90 else ('B' if m >= 75 else ('C' if m >= 50 else 'F')) for m in marks]
+print(grades)  # Output: ['A', 'B', 'C', 'F', 'B', 'C']
+=========================================================================================================
+
+2. Temperature Weather Tagging
+Question: Label temperatures (°C) as 'Freezing' (<0), 'Cold' (0–15), 'Warm' (16–30), or 'Hot' (>30).
+
+temps = [-5, 10, 22, 35, 0, 28]
+weather = ['Freezing' if t < 0 else ('Cold' if t <= 15 else ('Warm' if t <= 30 else 'Hot')) for t in temps]
+print(weather)  # Output: ['Freezing', 'Cold', 'Warm', 'Hot', 'Cold', 'Warm']
+=========================================================================================================
+
+3. Age Group Classification
+Question: Categorize ages into 'Child' (<13), 'Teen' (13–19), 'Adult' (20–59), or 'Senior' (60+).
+
+ages = [8, 16, 25, 65, 13, 45]
+groups = ['Child' if a < 13 else ('Teen' if a <= 19 else ('Adult' if a <= 59 else 'Senior')) for a in ages]
+print(groups)  # Output: ['Child', 'Teen', 'Adult', 'Senior', 'Teen', 'Adult']
+=========================================================================================================
+
+4. FizzBuzz Challenge
+Question: For numbers 1 to 15, replace multiples of both 3 and 5 with 'FizzBuzz', multiples of 3 with 'Fizz', multiples of 5 with 'Buzz', else keep the number.
+
+fizzbuzz = ['FizzBuzz' if (n % 3 == 0 and n % 5 == 0) else ('Fizz' if n % 3 == 0 else ('Buzz' if n % 5 == 0 else n)) for n in range(1, 16)]
+print(fizzbuzz)  # Output: [1, 2, 'Fizz', 4, 'Buzz', 'Fizz', 7, 8, 'Fizz', 'Buzz', 11, 'Fizz', 13, 14, 'FizzBuzz']
+=========================================================================================================
+
+5. Number Size Categorization
+Question: Classify integers as 'Zero' (==0), 'Negative' (<0), 'Small' (1–50), 'Medium' (51–100), or 'Large' (>100).
+
+nums = [-10, 0, 25, 75, 150]
+labels = ['Zero' if n == 0 else ('Negative' if n < 0 else ('Small' if n <= 50 else ('Medium' if n <= 100 else 'Large'))) for n in nums]
+print(labels)  # Output: ['Negative', 'Zero', 'Small', 'Medium', 'Large']
+=========================================================================================================
+
+6. Salary Tax Slab Calculator
+Question: Calculate tax amount based on salary: 0 if <= 250000, 5% if <= 500000, 20% if <= 1000000, else 30%.
+
+salaries = [200000, 400000, 800000, 1200000]
+taxes = [0 if s <= 250000 else (s * 0.05 if s <= 500000 else (s * 0.20 if s <= 1000000 else s * 0.30)) for s in salaries]
+print(taxes)  # Output: [0, 20000.0, 160000.0, 360000.0]
+=========================================================================================================
+
+7. Traffic Light Action
+Question: Map signal colors 'Red', 'Yellow', 'Green', or any other color to 'Stop', 'Ready', 'Go', or 'Invalid'.
+
+signals = ['Red', 'Green', 'Yellow', 'Blue']
+actions = ['Stop' if s == 'Red' else ('Ready' if s == 'Yellow' else ('Go' if s == 'Green' else 'Invalid')) for s in signals]
+print(actions)  # Output: ['Stop', 'Go', 'Ready', 'Invalid']
+=========================================================================================================
+
+8. Word Length Tagging
+Question: Tag words as 'Short' (<=3 chars), 'Medium' (4–6 chars), 'Long' (7–9 chars), or 'Very Long' (>9 chars).
+
+words = ["hi", "code", "python", "developer", "extraordinary"]
+tags = ['Short' if len(w) <= 3 else ('Medium' if len(w) <= 6 else ('Long' if len(w) <= 9 else 'Very Long')) for w in words]
+print(tags)  # Output: ['Short', 'Medium', 'Medium', 'Long', 'Very Long']
+=========================================================================================================
+
+9. Divisible by Both 3 and 4
+Question: Extract numbers between 1 and 50 that are divisible by both 3 and 4.
+
+div_3_4 = [x for x in range(1, 51) if x % 3 == 0 and x % 4 == 0]
+print(div_3_4)  # Output: [12, 24, 36, 48]
+=========================================================================================================
+
+10. Odd Numbers Greater Than 20
+Question: Filter numbers from a list that are odd and strictly greater than 20.
+
+nums = [12, 21, 19, 34, 45, 20, 53]
+filtered = [n for n in nums if n > 20 and n % 2 != 0]
+print(filtered)  # Output: [21, 45, 53]
+=========================================================================================================
+
+11. Square Even Numbers, Cube Odd Numbers
+Question: From 1 to 10, square the number if it is even, and cube it if it is odd.
+
+powers = [x**2 if x % 2 == 0 else x**3 for x in range(1, 11)]
+print(powers)  # Output: [1, 4, 27, 16, 125, 36, 343, 64, 729, 100]
+=========================================================================================================
+
+12. Common Elements Between Two Lists
+Question: Find elements that exist in both list_a and list_b.
+
+list_a = [10, 20, 30, 40, 50]
+list_b = [30, 40, 60, 70, 10]
+common = [x for x in list_a if x in list_b]
+print(common)  # Output: [10, 30, 40]
+=========================================================================================================
+
+13. Non-Zero Positive Numbers Doubled
+Question: Take only positive numbers (> 0) from a list and double their values.
+
+data = [-5, 0, 3, -2, 8, 12]
+doubled_pos = [x * 2 for x in data if x > 0]
+print(doubled_pos)  # Output: [6, 16, 24]
+=========================================================================================================
+
+14. Filter Valid Exam Scores and Add Bonus
+Question: Filter scores between 40 and 95 (inclusive) and add 5 bonus marks to each.
+
+scores = [35, 50, 88, 98, 72, 40]
+updated = [s + 5 for s in scores if 40 <= s <= 95]
+print(updated)  # Output: [55, 93, 77, 45]
+=========================================================================================================
+
+15. Extract Vowels from a String
+Question: Extract all vowels from a given string in lowercase.
+
+text = "List Comprehension"
+vowels = [ch.lower() for ch in text if ch.lower() in 'aeiou']
+print(vowels)  # Output: ['i', 'o', 'e', 'e', 'i', 'o']
+=========================================================================================================
+
+16. Words Starting with 'P' and Length > 4
+Question: Filter words starting with 'P' (case-insensitive) that have more than 4 characters, and convert them to uppercase.
+
+words = ["pen", "Python", "play", "Program", "apple", "Planet"]
+res = [w.upper() for w in words if w.lower().startswith('p') and len(w) > 4]
+print(res)  # Output: ['PYTHON', 'PROGRAM', 'PLANET']
+=========================================================================================================
+
+17. Reverse Only Palindrome Words
+Question: Keep only words that read the same backward (palindromes) from a list.
+
+words = ["madam", "python", "level", "world", "radar"]
+palindromes = [w for w in words if w == w[::-1]]
+print(palindromes)  # Output: ['madam', 'level', 'radar']
+=========================================================================================================
+
+18. Extract Digits from a Mixed String
+Question: Extract all numeric digits from a mixed alphanumeric string and convert them to integers.
+
+code = "A1B2C3D49"
+digits = [int(ch) for ch in code if ch.isdigit()]
+print(digits)  # Output: [1, 2, 3, 4, 9]
+=========================================================================================================
+
+19. Flatten a 2D Matrix (Nested Loop)
+Question: Convert a 2D list (matrix) into a single flat 1D list.
+
+matrix = [[1, 2], [3, 4], [5, 6]]
+flat = [num for row in matrix for num in row]
+print(flat)  # Output: [1, 2, 3, 4, 5, 6]
+=========================================================================================================
+
+20. Pair Combinations Where Sum is Even (Nested Loop + Condition)
+Question: Generate (x, y) pairs from two lists where x + y is an even number.
+python
+list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+even_pairs = [(x, y) for x in list1 for y in list2 if (x + y) % 2 == 0]
+print(even_pairs)  # Output: [(1, 5), (2, 4), (2, 6), (3, 5)]
