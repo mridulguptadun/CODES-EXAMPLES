@@ -1,0 +1,297 @@
+Question 1: Bank Account System
+Problem Statement: Create a BankAccount class with attributes holder_name and balance. Implement methods deposit(amount), withdraw(amount) (with insufficient balance check), and show_summary().
+
+class BankAccount:
+    def __init__(self, holder_name, initial_balance):
+        self.name = holder_name
+        self.balance = initial_balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited: \u20b9{amount} | New Balance: \u20b9{self.balance}")
+        else:
+            print("Invalid deposit amount.")
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print(f"Insufficient Balance! Available: \u20b9{self.balance}")
+        elif amount <= 0:
+            print("Invalid withdrawal amount.")
+        else:
+            self.balance -= amount
+            print(f"Withdrawn: \u20b9{amount} | Remaining Balance: \u20b9{self.balance}")
+
+    def show_summary(self):
+        print("\n--- Account Summary ---")
+        print(f"Account Holder : {self.name}")
+        print(f"Current Balance: \u20b9{self.balance}")
+
+# User Input & Execution
+u_name = input("Enter account holder name: ")
+u_bal = float(input("Enter initial balance: "))
+acc = BankAccount(u_name, u_bal)
+
+acc.deposit(float(input("Enter amount to deposit: ")))
+acc.withdraw(float(input("Enter amount to withdraw: ")))
+acc.show_summary()
+========================================================================================================
+
+Question 2: Employee Salary Calculator
+Problem Statement: Create an Employee class with attributes name, emp_id, and basic_salary. Write methods calculate_hra() (20% of basic salary), calculate_da() (10% of basic salary), and display() to print the total net salary.
+
+class Employee:
+    def __init__(self, name, emp_id, bs):
+        self.name = name
+        self.emp_id = emp_id
+        self.bs = bs
+
+    def calculate_hra(self):
+        return self.bs * 0.20
+
+    def calculate_da(self):
+        return self.bs * 0.10
+
+    def display(self):
+        hra = self.calculate_hra()
+        da = self.calculate_da()
+        total = self.bs + hra + da
+
+        print("\n--- Salary Slip ---")
+        print(f"Employee Name : {self.name}")
+        print(f"Employee ID   : {self.emp_id}")
+        print(f"Total Salary  : \u20b9{total}")
+
+# User Input & Execution
+name = input("Enter Employee Name: ")
+emp_id = int(input("Enter Employee ID: "))
+bs = float(input("Enter Basic Salary: "))
+
+emp = Employee(name, emp_id, bs)
+emp.display()
+========================================================================================================
+
+Question 3: Shopping Cart & Discount System
+Problem Statement: Create a ShoppingCart class with attributes item_name, price, and quantity. Write methods total_cost(), apply_discount() (10% discount if total cost > 1000), and generate_bill().
+
+class ShoppingCart:
+    def __init__(self, name, price, qty):
+        self.name = name
+        self.price = price
+        self.qty = qty
+
+    def total_cost(self):
+        return self.price * self.qty
+
+    def apply_discount(self):
+        cost = self.total_cost()
+        if cost > 1000:
+            cost -= cost * 0.10
+        return cost
+
+    def generate_bill(self):
+        original = self.total_cost()
+        final_amt = self.apply_discount()
+        discount = original - final_amt
+
+        print("\n========= SHOPPING BILL =========")
+        print(f"Item Name      : {self.name}")
+        print(f"Price x Qty    : \u20b9{self.price} x {self.qty}")
+        print(f"Original Total : \u20b9{original}")
+        print(f"Discount       : -\u20b9{discount}")
+        print(f"Final Payable  : \u20b9{final_amt}")
+
+# User Input & Execution
+p_name = input("Enter product name: ")
+p_price = float(input("Enter unit price: "))
+p_qty = int(input("Enter quantity: "))
+
+cart = ShoppingCart(p_name, p_price, p_qty)
+cart.generate_bill()
+========================================================================================================
+
+Question 4: Electricity Bill Generator
+Problem Statement: Create an ElectricityBill class with attributes consumer_name, prev_reading, and curr_reading. Calculate units consumed and compute the bill at ₹5/unit for the first 100 units and ₹8/unit for units above 100.
+
+class ElectricityBill:
+    def __init__(self, name, prev_reading, curr_reading):
+        self.name = name
+        self.prev_reading = prev_reading
+        self.curr_reading = curr_reading
+
+    def units_consumed(self):
+        return self.curr_reading - self.prev_reading
+
+    def calculate_bill(self):
+        units = self.units_consumed()
+        if units <= 100:
+            return units * 5
+        else:
+            return (100 * 5) + ((units - 100) * 8)
+
+    def print_bill(self):
+        print("\n======== ELECTRICITY BILL ========")
+        print(f"Consumer Name : {self.name}")
+        print(f"Total Units   : {self.units_consumed()}")
+        print(f"Total Bill    : \u20b9{self.calculate_bill()}")
+
+# User Input & Execution
+name = input("Enter Consumer Name: ")
+prev_reading = float(input("Enter Previous Reading: "))
+curr_reading = float(input("Enter Current Reading: "))
+
+bill = ElectricityBill(name, prev_reading, curr_reading)
+bill.print_bill()
+========================================================================================================
+
+Question 5: Student Grade Calculator (Using List Attribute)
+Problem Statement: Create a Student class with attributes name and a list of marks. Write a method calculate_grade() that computes the average and returns 'A' (>=80), 'B' (>=60), or 'C' (<60).
+
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def calculate_grade(self):
+        average = sum(self.marks) / len(self.marks)
+        if average >= 80:
+            return 'A'
+        elif average >= 60:
+            return 'B'
+        else:
+            return 'C'
+
+    def display_result(self):
+        avg = sum(self.marks) / len(self.marks)
+        print("\n========= STUDENT RESULT =========")
+        print(f"Name    : {self.name}")
+        print(f"Marks   : {self.marks}")
+        print(f"Average : {avg:.2f}")
+        print(f"Grade   : {self.calculate_grade()}")
+
+# User Input & Execution
+s_name = input("Enter student name: ")
+n = int(input("Enter number of subjects: "))
+marks_list = [float(input(f"Enter marks for subject {i + 1}: ")) for i in range(n)]
+
+s1 = Student(s_name, marks_list)
+s1.display_result()
+========================================================================================================
+
+Question 6: Cricket Player Stats
+Problem Statement: Create a Player class with attributes name and runs (a list of scores). Write methods total_runs(), batting_avg(), count_fifties() (scores >= 50), and display().
+
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    def total_runs(self):
+        return sum(self.runs)
+
+    def batting_avg(self):
+        return round(self.total_runs() / len(self.runs), 2)
+
+    def count_fifties(self):
+        count = 0
+        for r in self.runs:
+            if r >= 50:
+                count += 1
+        return count
+
+    def display(self):
+        print("\n====== Player Info =======")
+        print(f"Name        : {self.name}")
+        print(f"Runs        : {self.runs}")
+        print(f"Total Runs  : {self.total_runs()}")
+        print(f"Average     : {self.batting_avg()}")
+        print(f"50+ Scores  : {self.count_fifties()}")
+
+# User Input & Execution
+p_name = input("Enter player name: ")
+matches = int(input("Enter number of matches: "))
+runs_list = [int(input(f"Enter runs for match {i + 1}: ")) for i in range(matches)]
+
+p1 = Player(p_name, runs_list)
+p1.display()
+========================================================================================================
+
+Question 7: Library Book Management
+Problem Statement: Create a Book class with attributes title, author, and is_available=True. Implement borrow_book(), return_book(days_late) (calculating a fine of ₹10 per late day), and book_status().
+
+class Book:
+    def __init__(self, title, author, is_available=True):
+        self.title = title
+        self.author = author
+        self.is_available = is_available
+
+    def borrow_book(self):
+        if self.is_available:
+            self.is_available = False
+            print("Book Issued!")
+        else:
+            print("Sorry, book is already issued.")
+
+    def return_book(self, days_late):
+        self.is_available = True
+        if days_late > 0:
+            fine = days_late * 10
+            print(f"Book Returned! Late Fine: \u20b9{fine}")
+        else:
+            print("Book Returned on time! No fine.")
+
+    def book_status(self):
+        status = "Available" if self.is_available else "Issued"
+        print("\n===== Book Information ======")
+        print(f"Title  : {self.title}")
+        print(f"Author : {self.author}")
+        print(f"Status : {status}")
+
+# User Input & Execution
+b_title = input("Enter Book Title: ")
+b_author = input("Enter Book Author: ")
+
+b = Book(b_title, b_author)
+b.book_status()
+b.borrow_book()
+b.book_status()
+
+late = int(input("Enter late days while returning: "))
+b.return_book(late)
+b.book_status()
+========================================================================================================
+
+Question 8: Movie Ticket Booking System
+Problem Statement: Create a MovieTicket class with attributes movie_name, ticket_price, and available_seats. Implement book_tickets(num_tickets) (updating seats and calculating total bill if enough seats exist) and show_info().
+
+class MovieTicket:
+    def __init__(self, movie_name, ticket_price, available_seats):
+        self.movie_name = movie_name
+        self.ticket_price = ticket_price
+        self.available_seats = available_seats
+
+    def book_tickets(self, num_tickets):
+        if num_tickets <= self.available_seats:
+            self.available_seats -= num_tickets
+            total_bill = num_tickets * self.ticket_price
+            print(f"\n{num_tickets} Tickets Booked! Total Bill: \u20b9{total_bill}")
+        else:
+            print("\nHousefull / Not enough seats available!")
+
+    def show_info(self):
+        print("\n==== MOVIE INFORMATION ====")
+        print(f"Movie Name      : {self.movie_name}")
+        print(f"Ticket Price    : \u20b9{self.ticket_price}")
+        print(f"Available Seats : {self.available_seats}")
+
+# User Input & Execution
+name = input("Enter Movie Name: ")
+price = float(input("Enter Ticket Price: "))
+seats = int(input("Enter Total Available Seats: "))
+
+movie = MovieTicket(name, price, seats)
+movie.show_info()
+
+want_tickets = int(input("\nHow many tickets do you want to book? "))
+movie.book_tickets(want_tickets)
+movie.show_info()
