@@ -1,0 +1,369 @@
+Question 1: Single Inheritance (Person -> Student)
+Problem Statement: Create a parent class Person with name and age, and a child class Student that adds roll_no and marks using super(). Display all details.
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show_person(self):
+        print(f"Name    : {self.name}")
+        print(f"Age     : {self.age}")
+
+
+class Student(Person):
+    def __init__(self, name, age, roll_no, marks):
+        super().__init__(name, age)
+        self.roll_no = roll_no
+        self.marks = marks
+
+    def show_student(self):
+        print("\n--- Student Details ---")
+        self.show_person()
+        print(f"Roll No : {self.roll_no}")
+        print(f"Marks   : {self.marks}")
+
+
+name = input("Enter name: ")
+age = int(input("Enter age: "))
+roll = int(input("Enter roll number: "))
+marks = float(input("Enter marks: "))
+
+s = Student(name, age, roll, marks)
+s.show_student()
+===================================================================================================================
+
+Question 2: Single Inheritance with Calculation (Vehicle -> RentalCar)
+Problem Statement: Create a parent class Vehicle with brand and daily_rate, and a child class RentalCar with days that calculates total rent (daily_rate * days).
+
+class Vehicle:
+    def __init__(self, brand, daily_rate):
+        self.brand = brand
+        self.daily_rate = daily_rate
+
+
+class RentalCar(Vehicle):
+    def __init__(self, brand, daily_rate, days):
+        super().__init__(brand, daily_rate)
+        self.days = days
+
+    def total_rent(self):
+        return self.daily_rate * self.days
+
+    def print_receipt(self):
+        print("\n--- Rental Receipt ---")
+        print(f"Brand      : {self.brand}")
+        print(f"Daily Rate : \u20b9{self.daily_rate:.2f}")
+        print(f"Days       : {self.days}")
+        print(f"Total Rent : \u20b9{self.total_rent():.2f}")
+
+
+brand = input("Enter car brand: ")
+rate = float(input("Enter daily rate: "))
+days = int(input("Enter number of rental days: "))
+
+car = RentalCar(brand, rate, days)
+car.print_receipt()
+===================================================================================================================
+
+Question 3: Single Inheritance with Discount (Product -> ElectronicItem)
+Problem Statement: Create a parent class Product with name and price, and a child class ElectronicItem with warranty_years and a method that applies a flat 10% discount when price >= 10000.
+
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+
+class ElectronicItem(Product):
+    def __init__(self, name, price, warranty_years):
+        super().__init__(name, price)
+        self.warranty_years = warranty_years
+
+    def final_price(self):
+        if self.price >= 10000:
+            return self.price - (self.price * 0.10)
+        return self.price
+
+    def show_bill(self):
+        print("\n--- Electronic Item Bill ---")
+        print(f"Item     : {self.name}")
+        print(f"MRP      : \u20b9{self.price:.2f}")
+        print(f"Warranty : {self.warranty_years} year(s)")
+        print(f"Payable  : \u20b9{self.final_price():.2f}")
+
+
+item_name = input("Enter item name: ")
+item_price = float(input("Enter item price: "))
+warranty = int(input("Enter warranty in years: "))
+
+item = ElectronicItem(item_name, item_price, warranty)
+item.show_bill()
+===================================================================================================================
+
+Question 4: Multilevel Inheritance (Device -> Computer -> Laptop)
+Problem Statement: Build a three-level chain where Device stores brand, Computer adds ram_gb, and Laptop adds battery_hours.
+
+class Device:
+    def __init__(self, brand):
+        self.brand = brand
+
+
+class Computer(Device):
+    def __init__(self, brand, ram_gb):
+        super().__init__(brand)
+        self.ram_gb = ram_gb
+
+
+class Laptop(Computer):
+    def __init__(self, brand, ram_gb, battery_hours):
+        super().__init__(brand, ram_gb)
+        self.battery_hours = battery_hours
+
+    def show_specs(self):
+        print("\n--- Laptop Specifications ---")
+        print(f"Brand   : {self.brand}")
+        print(f"RAM     : {self.ram_gb} GB")
+        print(f"Battery : {self.battery_hours} hours")
+
+
+brand = input("Enter laptop brand: ")
+ram = int(input("Enter RAM (GB): "))
+battery = float(input("Enter battery backup (hours): "))
+
+lap = Laptop(brand, ram, battery)
+lap.show_specs()
+===================================================================================================================
+
+Question 5: Multilevel Inheritance with Marks (Learner -> Exam -> Result)
+Problem Statement: Create Learner (name), Exam (list of marks entered with a for loop), and Result (calculates total, percentage out of len(marks) * 100, and pass/fail status at 33%).
+
+class Learner:
+    def __init__(self, name):
+        self.name = name
+
+
+class Exam(Learner):
+    def __init__(self, name, marks):
+        super().__init__(name)
+        self.marks = marks
+
+
+class Result(Exam):
+    def __init__(self, name, marks):
+        super().__init__(name, marks)
+
+    def show_result(self):
+        total = sum(self.marks)
+        percentage = total / len(self.marks)
+        status = "Pass" if percentage >= 33 else "Fail"
+
+        print("\n--- Final Result ---")
+        print(f"Name       : {self.name}")
+        print(f"Total      : {total}")
+        print(f"Percentage : {percentage:.2f}%")
+        print(f"Status     : {status}")
+
+
+name = input("Enter learner name: ")
+count = int(input("Enter number of subjects: "))
+marks_list = []
+for i in range(count):
+    score = float(input(f"Enter marks for subject {i + 1}: "))
+    marks_list.append(score)
+
+res = Result(name, marks_list)
+res.show_result()
+===================================================================================================================
+
+Question 6: Multiple Inheritance (Academic + Sports -> AllRounder)
+Problem Statement: Inherit from two independent parent classes Academic (study_score) and Sports (sports_score) in AllRounder, and compute their combined score.
+python
+class Academic:
+    def __init__(self, study_score):
+        self.study_score = study_score
+
+
+class Sports:
+    def __init__(self, sports_score):
+        self.sports_score = sports_score
+
+
+class AllRounder(Academic, Sports):
+    def __init__(self, name, study_score, sports_score):
+        Academic.__init__(self, study_score)
+        Sports.__init__(self, sports_score)
+        self.name = name
+
+    def show_score(self):
+        combined = self.study_score + self.sports_score
+        print("\n--- All-Rounder Summary ---")
+        print(f"Student        : {self.name}")
+        print(f"Academic Score : {self.study_score}")
+        print(f"Sports Score   : {self.sports_score}")
+        print(f"Combined Score : {combined}")
+
+
+name = input("Enter student name: ")
+study = float(input("Enter academic score: "))
+sports = float(input("Enter sports score: "))
+
+player = AllRounder(name, study, sports)
+player.show_score()
+===================================================================================================================
+
+Question 7: Hierarchical Inheritance (Shape -> Rectangle and Circle)
+Problem Statement: Create one parent class Shape with color, and two child classes Rectangle and Circle that each calculate their own area.
+
+class Shape:
+    def __init__(self, color):
+        self.color = color
+
+
+class Rectangle(Shape):
+    def __init__(self, color, length, width):
+        super().__init__(color)
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+
+class Circle(Shape):
+    def __init__(self, color, radius):
+        super().__init__(color)
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius * self.radius
+
+
+r_color = input("Enter rectangle color: ")
+length = float(input("Enter rectangle length: "))
+width = float(input("Enter rectangle width: "))
+rect = Rectangle(r_color, length, width)
+
+c_color = input("Enter circle color: ")
+radius = float(input("Enter circle radius: "))
+circ = Circle(c_color, radius)
+
+print(f"\n{rect.color} Rectangle Area : {rect.area():.2f}")
+print(f"{circ.color} Circle Area    : {circ.area():.2f}")
+===================================================================================================================
+
+Question 8: Hierarchical Inheritance (Staff -> FullTimeStaff and PartTimeStaff)
+Problem Statement: Share name from parent class Staff, compute monthly pay for FullTimeStaff (monthly_salary), and compute hourly pay for PartTimeStaff (hours * rate).
+
+class Staff:
+    def __init__(self, name):
+        self.name = name
+
+
+class FullTimeStaff(Staff):
+    def __init__(self, name, monthly_salary):
+        super().__init__(name)
+        self.monthly_salary = monthly_salary
+
+    def calculate_pay(self):
+        return self.monthly_salary
+
+
+class PartTimeStaff(Staff):
+    def __init__(self, name, hours, hourly_rate):
+        super().__init__(name)
+        self.hours = hours
+        self.hourly_rate = hourly_rate
+
+    def calculate_pay(self):
+        return self.hours * self.hourly_rate
+
+
+ft_name = input("Enter full-time staff name: ")
+ft_sal = float(input("Enter monthly salary: "))
+ft = FullTimeStaff(ft_name, ft_sal)
+
+pt_name = input("Enter part-time staff name: ")
+pt_hours = float(input("Enter hours worked: "))
+pt_rate = float(input("Enter hourly rate: "))
+pt = PartTimeStaff(pt_name, pt_hours, pt_rate)
+
+print(f"\n{ft.name} Pay : \u20b9{ft.calculate_pay():.2f}")
+print(f"{pt.name} Pay : \u20b9{pt.calculate_pay():.2f}")
+===================================================================================================================
+
+Question 9: Method Overriding with super() (Account -> CurrentAccount)
+Problem Statement: Override withdraw(amount) in CurrentAccount so the holder can use an overdraft_limit beyond the available balance.
+
+class Account:
+    def __init__(self, holder, balance):
+        self.holder = holder
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print(f"Withdrawn: \u20b9{amount:.2f} | Balance: \u20b9{self.balance:.2f}")
+        else:
+            print("Insufficient balance.")
+
+
+class CurrentAccount(Account):
+    def __init__(self, holder, balance, overdraft_limit):
+        super().__init__(holder, balance)
+        self.overdraft_limit = overdraft_limit
+
+    def withdraw(self, amount):
+        if amount <= self.balance + self.overdraft_limit:
+            self.balance -= amount
+            print(f"Withdrawn: \u20b9{amount:.2f} | Balance: \u20b9{self.balance:.2f}")
+        else:
+            print("Exceeds balance and overdraft limit.")
+
+
+holder = input("Enter account holder name: ")
+balance = float(input("Enter opening balance: "))
+limit = float(input("Enter overdraft limit: "))
+amount = float(input("Enter withdrawal amount: "))
+
+acc = CurrentAccount(holder, balance, limit)
+acc.withdraw(amount)
+===================================================================================================================
+
+Question 10: Hybrid Inheritance (Member -> Developer, Tester -> TechLead)
+Problem Statement: Combine hierarchical and multiple inheritance using super() cooperatively so TechLead initializes name, code_bonus, qa_bonus, and team_bonus cleanly.
+
+class Member:
+    def __init__(self, name, **kwargs):
+        super().__init__(**kwargs)
+        self.name = name
+
+
+class Developer(Member):
+    def __init__(self, code_bonus, **kwargs):
+        super().__init__(**kwargs)
+        self.code_bonus = code_bonus
+
+
+class Tester(Member):
+    def __init__(self, qa_bonus, **kwargs):
+        super().__init__(**kwargs)
+        self.qa_bonus = qa_bonus
+
+
+class TechLead(Developer, Tester):
+    def __init__(self, name, code_bonus, qa_bonus, team_bonus):
+        super().__init__(name=name, code_bonus=code_bonus, qa_bonus=qa_bonus)
+        self.team_bonus = team_bonus
+
+    def total_bonus(self):
+        return self.code_bonus + self.qa_bonus + self.team_bonus
+
+
+name = input("Enter tech lead name: ")
+code_b = float(input("Enter coding bonus: "))
+qa_b = float(input("Enter testing bonus: "))
+team_b = float(input("Enter team leadership bonus: "))
+
+lead = TechLead(name, code_b, qa_b, team_b)
+print(f"\n{lead.name} Total Bonus : \u20b9{lead.total_bonus():.2f}")
