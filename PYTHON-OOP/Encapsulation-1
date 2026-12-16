@@ -1,1 +1,259 @@
+Question 1: Student Marks Guard (__marks)
+Problem Statement: Create a Student class with a public name and private __marks. Add get_marks() and set_marks(new_marks) that only accepts values from 0 to 100.
 
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.__marks = 0
+        self.set_marks(marks)
+
+    def get_marks(self):
+        return self.__marks
+
+    def set_marks(self, new_marks):
+        if 0 <= new_marks <= 100:
+            self.__marks = new_marks
+        else:
+            print("Invalid marks. Enter a value between 0 and 100.")
+
+name = input("Enter student name: ")
+marks = float(input("Enter marks (0-100): "))
+s = Student(name, marks)
+print("Saved marks:", s.get_marks())
+
+updated = float(input("Enter updated marks: "))
+s.set_marks(updated)
+print("Current marks:", s.get_marks())
+=============================================================================================================
+
+Question 2: Product Price Validation (__price)
+Problem Statement: Create a Product class with a public title and private __price. Implement get_price() and set_price(new_price) so only prices greater than 0 are allowed.
+
+class Product:
+    def __init__(self, title, price):
+        self.title = title
+        self.__price = 0
+        self.set_price(price)
+
+    def get_price(self):
+        return self.__price
+
+    def set_price(self, new_price):
+        if new_price > 0:
+            self.__price = new_price
+        else:
+            print("Price must be greater than 0.")
+
+title = input("Enter product title: ")
+price = float(input("Enter price: "))
+item = Product(title, price)
+print(item.title, "price: \u20b9" + str(item.get_price()))
+
+new_price = float(input("Enter new price: "))
+item.set_price(new_price)
+print("Final price: \u20b9" + str(item.get_price()))
+=============================================================================================================
+
+Question 3: Phone Battery Level Control (__level)
+Problem Statement: Create a PhoneBattery class with a private __level. Write get_level(), charge(amount), and use(amount) so the battery always stays between 0 and 100.
+
+class PhoneBattery:
+    def __init__(self, level):
+        if 0 <= level <= 100:
+            self.__level = level
+        else:
+            self.__level = 0
+
+    def get_level(self):
+        return self.__level
+
+    def charge(self, amount):
+        if amount > 0:
+            self.__level = self.__level + amount
+            if self.__level > 100:
+                self.__level = 100
+
+    def use(self, amount):
+        if amount > 0:
+            self.__level = self.__level - amount
+            if self.__level < 0:
+                self.__level = 0
+
+start = int(input("Enter starting battery level (0-100): "))
+phone = PhoneBattery(start)
+
+add = int(input("Enter charge percent to add: "))
+phone.charge(add)
+print("After charging:", phone.get_level(), "%")
+
+drain = int(input("Enter battery percent used: "))
+phone.use(drain)
+print("After usage:", phone.get_level(), "%")
+=============================================================================================================
+
+Question 4: Employee Salary Protection (_department and __salary)
+Problem Statement: Create an Employee class with public name, protected _department, and private __salary. Add get_salary() and give_raise(percent) that accepts only positive percentages up to 50.
+
+class Employee:
+    def __init__(self, name, department, salary):
+        self.name = name
+        self._department = department
+        self.__salary = salary
+
+    def get_salary(self):
+        return self.__salary
+
+    def give_raise(self, percent):
+        if 0 < percent <= 50:
+            bonus = (self.__salary * percent) / 100
+            self.__salary = self.__salary + bonus
+        else:
+            print("Raise percent must be between 1 and 50.")
+
+name = input("Enter employee name: ")
+dept = input("Enter department: ")
+salary = float(input("Enter salary: "))
+emp = Employee(name, dept, salary)
+
+pct = float(input("Enter raise percentage: "))
+emp.give_raise(pct)
+print("Name:", emp.name)
+print("Department:", emp._department)
+print("Updated Salary: \u20b9" + str(round(emp.get_salary(), 2)))
+=============================================================================================================
+
+Question 5: Digital Wallet Deposit and Spend (__balance)
+Problem Statement: Create a Wallet class with private __balance. Provide get_balance(), add_money(amount), and spend(amount) preventing negative deposits and overspending.
+
+class Wallet:
+    def __init__(self, balance):
+        if balance >= 0:
+            self.__balance = balance
+        else:
+            self.__balance = 0
+
+    def get_balance(self):
+        return self.__balance
+
+    def add_money(self, amount):
+        if amount > 0:
+            self.__balance = self.__balance + amount
+        else:
+            print("Deposit must be positive.")
+
+    def spend(self, amount):
+        if amount <= 0:
+            print("Spend amount must be positive.")
+        elif amount > self.__balance:
+            print("Insufficient wallet balance.")
+        else:
+            self.__balance = self.__balance - amount
+
+opening = float(input("Enter opening wallet balance: "))
+w = Wallet(opening)
+
+dep = float(input("Enter money to add: "))
+w.add_money(dep)
+
+bill = float(input("Enter amount to spend: "))
+w.spend(bill)
+print("Remaining balance: \u20b9" + str(w.get_balance()))
+=============================================================================================================
+
+Question 6: User Password Verification (__password)
+Problem Statement: Create a UserAccount class with public username and private __password. Do not provide a password getter; instead, implement check_password(attempt) and update_password(old_pw, new_pw) requiring at least 6 characters.
+
+class UserAccount:
+    def __init__(self, username, password):
+        self.username = username
+        self.__password = password
+
+    def check_password(self, attempt):
+        return attempt == self.__password
+
+    def update_password(self, old_pw, new_pw):
+        if old_pw != self.__password:
+            print("Old password is incorrect.")
+        elif len(new_pw) < 6:
+            print("New password must be at least 6 characters long.")
+        else:
+            self.__password = new_pw
+            print("Password updated.")
+
+uname = input("Enter username: ")
+pw = input("Set initial password: ")
+user = UserAccount(uname, pw)
+
+old_try = input("Enter old password to change it: ")
+new_try = input("Enter new password (min 6 chars): ")
+user.update_password(old_try, new_try)
+
+verify = input("Re-enter password to verify: ")
+print("Login match:", user.check_password(verify))
+=============================================================================================================
+
+Question 7: Car Speed Limiter (_max_speed and __speed)
+Problem Statement: Create a Car class with protected _max_speed and private __speed starting at 0. Implement accelerate(delta), brake(delta), and get_speed() so speed always stays within 0 to _max_speed.
+
+class Car:
+    def __init__(self, max_speed):
+        self._max_speed = max_speed
+        self.__speed = 0
+
+    def get_speed(self):
+        return self.__speed
+
+    def accelerate(self, delta):
+        if delta > 0:
+            self.__speed = self.__speed + delta
+            if self.__speed > self._max_speed:
+                self.__speed = self._max_speed
+
+    def brake(self, delta):
+        if delta > 0:
+            self.__speed = self.__speed - delta
+            if self.__speed < 0:
+                self.__speed = 0
+
+limit = int(input("Enter car max speed (km/h): "))
+car = Car(limit)
+
+inc = int(input("Enter speed increase: "))
+car.accelerate(inc)
+print("Speed after accelerating:", car.get_speed(), "km/h")
+
+dec = int(input("Enter speed decrease: "))
+car.brake(dec)
+print("Speed after braking:", car.get_speed(), "km/h")
+=============================================================================================================
+
+Question 8: Encapsulated Expense Tracker Using a Loop (__expenses)
+Problem Statement: Create an ExpenseTracker class storing a private list __expenses. Add add_expense(amount) (accepts only positive amounts), get_total(), and get_expenses() (returns a copy so external code cannot mutate the private list directly).
+
+class ExpenseTracker:
+    def __init__(self):
+        self.__expenses = []
+
+    def add_expense(self, amount):
+        if amount > 0:
+            self.__expenses.append(amount)
+        else:
+            print("Ignored invalid expense:", amount)
+
+    def get_total(self):
+        total = 0
+        for amt in self.__expenses:
+            total = total + amt
+        return total
+
+    def get_expenses(self):
+        return self.__expenses.copy()
+
+tracker = ExpenseTracker()
+count = int(input("How many expenses do you want to enter? "))
+for i in range(count):
+    value = float(input("Enter expense " + str(i + 1) + ": "))
+    tracker.add_expense(value)
+
+print("Recorded expenses:", tracker.get_expenses())
+print("Total spent: \u20b9" + str(tracker.get_total()))
