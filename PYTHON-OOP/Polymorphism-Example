@@ -1,0 +1,184 @@
+Question 1: Shape Area Override (Shape -> Square, Triangle)
+Problem Statement: Create a parent class Shape with an area() method returning 0. Override area() in Square (side * side) and Triangle (0.5 * base * height), then print both areas using a for loop.
+
+class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+side = float(input("Enter square side: "))
+base = float(input("Enter triangle base: "))
+height = float(input("Enter triangle height: "))
+
+shapes = [Square(side), Triangle(base, height)]
+for s in shapes:
+    print("Area:", round(s.area(), 2))
+===============================================================================================================
+
+Question 2: Delivery Fee Calculation (Delivery -> StandardDelivery, ExpressDelivery)
+Problem Statement: Create a parent class Delivery with calculate_fee(weight). Override it in StandardDelivery (weight * 20) and ExpressDelivery (weight * 40 + 50).
+
+class Delivery:
+    def calculate_fee(self, weight):
+        return 0
+
+class StandardDelivery(Delivery):
+    def calculate_fee(self, weight):
+        return weight * 20
+
+class ExpressDelivery(Delivery):
+    def calculate_fee(self, weight):
+        return (weight * 40) + 50
+
+weight = float(input("Enter package weight (kg): "))
+choice = input("Choose delivery (standard / express): ")
+
+if choice == "express":
+    service = ExpressDelivery()
+else:
+    service = StandardDelivery()
+
+print("Delivery Fee: \u20b9" + str(service.calculate_fee(weight)))
+===============================================================================================================
+
+Question 3: Duck Typing Media Players (AudioPlayer, VideoPlayer, PodcastPlayer)
+Problem Statement: Create three unrelated classes that each implement play(title). Put objects of all three into a list and call play(title) inside a for loop.
+
+class AudioPlayer:
+    def play(self, title):
+        print("Playing song:", title)
+
+class VideoPlayer:
+    def play(self, title):
+        print("Playing video:", title)
+
+class PodcastPlayer:
+    def play(self, title):
+        print("Playing podcast episode:", title)
+
+media_title = input("Enter title to play: ")
+players = [AudioPlayer(), VideoPlayer(), PodcastPlayer()]
+
+for p in players:
+    p.play(media_title)
+===============================================================================================================
+
+Question 4: Duck Typing Document Exporters (PDFExporter, CSVExporter, TextExporter)
+Problem Statement: Create three independent classes with a shared export(filename) method that prints the exported filename with its format extension.
+
+class PDFExporter:
+    def export(self, filename):
+        print("Saved:", filename + ".pdf")
+
+class CSVExporter:
+    def export(self, filename):
+        print("Saved:", filename + ".csv")
+
+class TextExporter:
+    def export(self, filename):
+        print("Saved:", filename + ".txt")
+
+name = input("Enter base filename: ")
+exporters = [PDFExporter(), CSVExporter(), TextExporter()]
+
+for exp in exporters:
+    exp.export(name)
+===============================================================================================================
+
+Question 5: Ride Fare Override (Ride -> AutoRide, CabRide)
+Problem Statement: Override fare(distance_km) in AutoRide (distance_km * 12) and CabRide (50 + distance_km * 18), then display both fares for the entered distance.
+
+class Ride:
+    def fare(self, distance_km):
+        return 0
+
+class AutoRide(Ride):
+    def fare(self, distance_km):
+        return distance_km * 12
+
+class CabRide(Ride):
+    def fare(self, distance_km):
+        return 50 + (distance_km * 18)
+
+km = float(input("Enter distance (km): "))
+rides = [AutoRide(), CabRide()]
+
+for r in rides:
+    print("Estimated Fare: \u20b9" + str(round(r.fare(km), 2)))
+===============================================================================================================
+
+Question 6: Default Parameters in One Method (BillCalculator)
+Problem Statement: Create a BillCalculator class with a single total(price, qty=1, discount=0) method that works with one, two, or three arguments.
+
+class BillCalculator:
+    def total(self, price, qty=1, discount=0):
+        subtotal = price * qty
+        return subtotal - discount
+
+calc = BillCalculator()
+unit_price = float(input("Enter item price: "))
+quantity = int(input("Enter quantity: "))
+disc = float(input("Enter flat discount: "))
+
+print("Single item:", calc.total(unit_price))
+print("With quantity:", calc.total(unit_price, quantity))
+print("With quantity and discount:", calc.total(unit_price, quantity, disc))
+===============================================================================================================
+
+Question 7: Operator Overloading with __add__ (Wallet)
+Problem Statement: Create a Wallet class with amount and implement __add__(self, other) so using + between two Wallet objects returns a new Wallet containing their combined balance.
+
+class Wallet:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def __add__(self, other):
+        return Wallet(self.amount + other.amount)
+
+first = float(input("Enter first wallet amount: "))
+second = float(input("Enter second wallet amount: "))
+
+w1 = Wallet(first)
+w2 = Wallet(second)
+combined = w1 + w2
+
+print("Combined Wallet Balance: \u20b9" + str(combined.amount))
+===============================================================================================================
+
+Question 8: Method Overriding with super() (Employee -> SalesEmployee)
+Problem Statement: Create Employee with base_salary and monthly_pay(). Override monthly_pay() in SalesEmployee to call super().monthly_pay() and add commission.
+
+class Employee:
+    def __init__(self, base_salary):
+        self.base_salary = base_salary
+
+    def monthly_pay(self):
+        return self.base_salary
+
+class SalesEmployee(Employee):
+    def __init__(self, base_salary, commission):
+        super().__init__(base_salary)
+        self.commission = commission
+
+    def monthly_pay(self):
+        return super().monthly_pay() + self.commission
+
+base = float(input("Enter base salary: "))
+comm = float(input("Enter sales commission: "))
+
+emp = SalesEmployee(base, comm)
+print("Total Monthly Pay: \u20b9" + str(emp.monthly_pay()))
