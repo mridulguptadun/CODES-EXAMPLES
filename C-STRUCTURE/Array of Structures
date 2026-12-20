@@ -442,3 +442,208 @@ int main() {
 
     return 0;
 }
+===================================================================================================================================
+
+11. Create a Product structure (prod_id, name, price). Input details for 4 products, sort them from lowest to highest price using Bubble Sort, and print the sorted list.
+
+#include <stdio.h>
+struct Product {
+    int prod_id;
+    char name[40];
+    float price;
+};
+
+int main() {
+    struct Product p[4], temp;
+    int i, j;
+
+    for(i = 0; i < 4; i++) {
+        printf("\n--- Enter Details for Product %d ---\n", i + 1);
+        printf("Enter Product ID: ");
+        scanf("%d", &p[i].prod_id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", p[i].name);
+        printf("Enter Price: ");
+        scanf("%f", &p[i].price);
+    }
+
+    // Bubble Sort by price
+    for(i = 0; i < 3; i++) {
+        for(j = 0; j < 3 - i; j++) {
+            if(p[j].price > p[j + 1].price) {
+                temp = p[j];
+                p[j] = p[j + 1];
+                p[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n=== Products Sorted by Price (Low to High) ===\n");
+    for(i = 0; i < 4; i++) {
+        printf("ID: %d | Name: %s | Price: %.2f\n", p[i].prod_id, p[i].name, p[i].price);
+    }
+    return 0;
+}
+===================================================================================================================================
+
+12. Create a Student structure (roll_no, name, marks[3], total, percentage). Input details and 3 subject marks for 3 students, calculate each student's total and percentage, and display all results.
+
+#include <stdio.h>
+struct Student {
+    int roll_no;
+    char name[50];
+    float marks[3];
+    float total;
+    float percentage;
+};
+
+int main() {
+    struct Student s[3];
+    int i, j;
+
+    for(i = 0; i < 3; i++) {
+        printf("\n--- Enter Details for Student %d ---\n", i + 1);
+        printf("Enter Roll No: ");
+        scanf("%d", &s[i].roll_no);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", s[i].name);
+
+        s[i].total = 0;
+        for(j = 0; j < 3; j++) {
+            printf("Enter Marks for Subject %d: ", j + 1);
+            scanf("%f", &s[i].marks[j]);
+            s[i].total += s[i].marks[j];
+        }
+        s[i].percentage = (s[i].total / 300.0) * 100;
+    }
+
+    printf("\n=== Class Result Sheet ===\n");
+    for(i = 0; i < 3; i++) {
+        printf("Roll: %d | Name: %s | Total: %.2f | Percentage: %.2f%%\n",
+               s[i].roll_no, s[i].name, s[i].total, s[i].percentage);
+    }
+    return 0;
+}
+===================================================================================================================================
+
+13.Create an Employee structure (emp_id, name, salary). Store 4 employees, give a 15% salary hike to employees earning less than 30,000, and print the updated payroll.
+
+#include <stdio.h>
+struct Employee {
+    int emp_id;
+    char name[50];
+    float salary;
+};
+
+int main() {
+    struct Employee e[4];
+    int i;
+
+    for(i = 0; i < 4; i++) {
+        printf("\n--- Enter Details for Employee %d ---\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &e[i].emp_id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", e[i].name);
+        printf("Enter Salary: ");
+        scanf("%f", &e[i].salary);
+    }
+
+    for(i = 0; i < 4; i++) {
+        if(e[i].salary < 30000) {
+            e[i].salary = e[i].salary + (e[i].salary * 0.15);
+        }
+    }
+
+    printf("\n=== Updated Employee Salaries ===\n");
+    for(i = 0; i < 4; i++) {
+        printf("ID: %d | Name: %s | New Salary: %.2f\n", e[i].emp_id, e[i].name, e[i].salary);
+    }
+    return 0;
+}
+===================================================================================================================================
+
+14.Create a LibraryBook structure (book_id, title, status where 1 = Available, 0 = Issued). Input 3 books, search by book_id to issue the book, and update its status to 0 if available.
+
+#include <stdio.h>
+struct LibraryBook {
+    int book_id;
+    char title[50];
+    int status;
+};
+
+int main() {
+    struct LibraryBook b[3];
+    int i, search_id, found = 0;
+
+    for(i = 0; i < 3; i++) {
+        printf("\n--- Enter Details for Book %d ---\n", i + 1);
+        printf("Enter Book ID: ");
+        scanf("%d", &b[i].book_id);
+        printf("Enter Title: ");
+        scanf(" %[^\n]", b[i].title);
+        printf("Enter Status (1 = Available, 0 = Issued): ");
+        scanf("%d", &b[i].status);
+    }
+
+    printf("\nEnter Book ID to issue: ");
+    scanf("%d", &search_id);
+
+    for(i = 0; i < 3; i++) {
+        if(b[i].book_id == search_id) {
+            found = 1;
+            if(b[i].status == 1) {
+                b[i].status = 0;
+                printf("\nBook '%s' has been successfully issued!\n", b[i].title);
+            } else {
+                printf("\nSorry, '%s' is already issued!\n", b[i].title);
+            }
+            break;
+        }
+    }
+
+    if(found == 0) {
+        printf("\nBook ID not found!\n");
+    }
+    return 0;
+}
+===================================================================================================================================
+
+15.Create a Person structure (name, age, city). Input 4 people and find both the oldest and the youngest person in the list.
+
+#include <stdio.h>
+struct Person {
+    char name[50];
+    int age;
+    char city[30];
+};
+
+int main() {
+    struct Person p[4];
+    int i, max_idx = 0, min_idx = 0;
+
+    for(i = 0; i < 4; i++) {
+        printf("\n--- Enter Details for Person %d ---\n", i + 1);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", p[i].name);
+        printf("Enter Age: ");
+        scanf("%d", &p[i].age);
+        printf("Enter City: ");
+        scanf(" %[^\n]", p[i].city);
+    }
+
+    for(i = 1; i < 4; i++) {
+        if(p[i].age > p[max_idx].age) {
+            max_idx = i;
+        }
+        if(p[i].age < p[min_idx].age) {
+            min_idx = i;
+        }
+    }
+
+    printf("\n=== Age Summary ===\n");
+    printf("Oldest: %s (%d yrs, %s)\n", p[max_idx].name, p[max_idx].age, p[max_idx].city);
+    printf("Youngest: %s (%d yrs, %s)\n", p[min_idx].name, p[min_idx].age, p[min_idx].city);
+
+    return 0;
+}
