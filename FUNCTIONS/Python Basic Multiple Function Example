@@ -1,0 +1,259 @@
+Question 1: Write a program using three functions: calculate_average(m1, m2, m3) to return the average marks, get_grade(avg) to return the grade (A, B, C, or Fail), and check_scholarship(avg, grade) to display whether the student is eligible for a scholarship (average ≥ 85 and grade A).
+
+def calculate_average(m1, m2, m3):
+    return (m1 + m2 + m3) / 3
+
+def get_grade(avg):
+    if avg >= 80:
+        return "A"
+    elif avg >= 60:
+        return "B"
+    elif avg >= 40:
+        return "C"
+    else:
+        return "Fail"
+
+def check_scholarship(avg, grade):
+    print(f"Average: {avg:.2f} | Grade: {grade}")
+    if avg >= 85 and grade == "A":
+        print("Status: Eligible for 50% Scholarship")
+    else:
+        print("Status: Not Eligible for Scholarship")
+
+m1 = float(input("Enter marks for subject 1: "))
+m2 = float(input("Enter marks for subject 2: "))
+m3 = float(input("Enter marks for subject 3: "))
+
+average = calculate_average(m1, m2, m3)
+grade = get_grade(average)
+check_scholarship(average, grade)
+======================================================================================================================
+
+Question 2: Create a program using calculate_allowances(basic) to return HRA (20%) and DA (15%), calculate_tax(gross) to return 10% tax if gross salary exceeds 50,000, and generate_payslip(name, basic) to call both functions and print the final net salary.
+
+def calculate_allowances(basic):
+    hra = basic * 0.20
+    da = basic * 0.15
+    return hra + da
+
+def calculate_tax(gross):
+    if gross > 50000:
+        return gross * 0.10
+    return 0
+
+def generate_payslip(name, basic):
+    allowances = calculate_allowances(basic)
+    gross = basic + allowances
+    tax = calculate_tax(gross)
+    net_salary = gross - tax
+    print(f"\n--- Payslip for {name} ---")
+    print(f"Gross Salary: {gross:.2f}")
+    print(f"Tax Deducted: {tax:.2f}")
+    print(f"Net Salary:   {net_salary:.2f}")
+
+emp_name = input("Enter employee name: ")
+basic_sal = float(input("Enter basic salary: "))
+generate_payslip(emp_name, basic_sal)
+======================================================================================================================
+
+Question 3: Write a program with calculate_subtotal(prices) to sum item prices, apply_coupon(amount, code) to apply a 15% discount for code "SAVE15", and final_bill(prices, code) to add 18% GST after discount and display the payable total.
+
+def calculate_subtotal(prices):
+    total = 0
+    for p in prices:
+        total += p
+    return total
+
+def apply_coupon(amount, code):
+    if code == "SAVE15":
+        return amount * 0.85
+    return amount
+
+def final_bill(prices, code):
+    subtotal = calculate_subtotal(prices)
+    discounted = apply_coupon(subtotal, code)
+    gst = discounted * 0.18
+    grand_total = discounted + gst
+    print(f"Subtotal: {subtotal:.2f}")
+    print(f"After Coupon: {discounted:.2f}")
+    print(f"Grand Total (incl. 18% GST): {grand_total:.2f}")
+
+cart = [1200, 850, 450]
+coupon = input("Enter coupon code (or press Enter): ")
+final_bill(cart, coupon)
+======================================================================================================================
+
+Question 4: Build a program using calculate_unit_cost(units) (first 100 units at ₹5/unit, next 100 at ₹8/unit, above 200 at ₹10/unit), add_surcharge(bill) to add a ₹150 meter charge plus 5% surcharge if the bill exceeds ₹1,500, and print_bill(units) to show the final amount.
+
+def calculate_unit_cost(units):
+    if units <= 100:
+        return units * 5
+    elif units <= 200:
+        return (100 * 5) + ((units - 100) * 8)
+    else:
+        return (100 * 5) + (100 * 8) + ((units - 200) * 10)
+
+def add_surcharge(bill):
+    total = bill + 150  # Fixed meter charge
+    if total > 1500:
+        total += total * 0.05
+    return total
+
+def print_bill(units):
+    energy_charge = calculate_unit_cost(units)
+    final_amount = add_surcharge(energy_charge)
+    print(f"Energy Charge: ₹{energy_charge:.2f}")
+    print(f"Total Payable: ₹{final_amount:.2f}")
+
+u = int(input("Enter electricity units consumed: "))
+print_bill(u)
+======================================================================================================================
+
+Question 5: Write a program using three functions: deposit(balance, amount), withdraw(balance, amount) (which checks for sufficient funds and maintains a ₹500 minimum balance), and atm_menu() to manage user operations and display the updated balance.
+
+def deposit(balance, amount):
+    if amount > 0:
+        balance += amount
+        print(f"Deposited ₹{amount}")
+    return balance
+
+def withdraw(balance, amount):
+    if balance - amount >= 500:
+        balance -= amount
+        print(f"Withdrawn ₹{amount}")
+    else:
+        print("Transaction failed! Minimum ₹500 balance required.")
+    return balance
+
+def atm_menu():
+    balance = 2000
+    balance = deposit(balance, 1500)
+    balance = withdraw(balance, 2800)
+    balance = withdraw(balance, 500)
+    print(f"Final Account Balance: ₹{balance}")
+
+atm_menu()
+======================================================================================================================
+
+Question 6: Create a program with separate helper functions has_uppercase(pwd), has_digit(pwd), and validate_password(pwd) that checks if the password is at least 8 characters long and passes both helper checks.
+
+def has_uppercase(pwd):
+    for ch in pwd:
+        if ch.isupper():
+            return True
+    return False
+
+def has_digit(pwd):
+    for ch in pwd:
+        if ch.isdigit():
+            return True
+    return False
+
+def validate_password(pwd):
+    if len(pwd) >= 8 and has_uppercase(pwd) and has_digit(pwd):
+        print("Strong Password!")
+    else:
+        print("Weak Password! Must be 8+ chars with 1 uppercase and 1 digit.")
+
+user_pwd = input("Create a password: ")
+validate_password(user_pwd)
+======================================================================================================================
+
+Question 7: Write a program using is_prime(n) to check if a number is prime, is_palindrome(n) to check if it reads the same backward, and check_prime_palindrome(n) to verify if a number satisfies both conditions.
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def is_palindrome(n):
+    s = str(n)
+    return s == s[::-1]
+
+def check_prime_palindrome(n):
+    if is_prime(n) and is_palindrome(n):
+        print(f"{n} is a Prime Palindrome.")
+    else:
+        print(f"{n} is NOT a Prime Palindrome.")
+
+num = int(input("Enter a number: "))
+check_prime_palindrome(num)
+======================================================================================================================
+
+Question 8: Build a program using calculate_fine(days_late) (₹2/day for first 5 days, ₹5/day after that), check_suspension(days_late) (returns True if late by more than 30 days), and library_summary(book_name, days_late) to print the complete report.
+
+def calculate_fine(days_late):
+    if days_late <= 0:
+        return 0
+    elif days_late <= 5:
+        return days_late * 2
+    else:
+        return (5 * 2) + ((days_late - 5) * 5)
+
+def check_suspension(days_late):
+    return days_late > 30
+
+def library_summary(book_name, days_late):
+    fine = calculate_fine(days_late)
+    suspended = check_suspension(days_late)
+    print(f"Book: {book_name}")
+    print(f"Fine Amount: ₹{fine}")
+    print("Membership Status:", "Suspended" if suspended else "Active")
+
+b_name = input("Enter book title: ")
+days = int(input("Enter days overdue: "))
+library_summary(b_name, days)
+======================================================================================================================
+
+Question 9: Write a program using get_even_numbers(nums) to filter even numbers, calculate_mean(nums) to return the average of any given list, and analyze_list(nums) to print both the original list's mean and the even numbers' mean.
+
+def get_even_numbers(nums):
+    evens = []
+    for n in nums:
+        if n % 2 == 0:
+            evens.append(n)
+    return evens
+
+def calculate_mean(nums):
+    if len(nums) == 0:
+        return 0
+    return sum(nums) / len(nums)
+
+def analyze_list(nums):
+    even_list = get_even_numbers(nums)
+    overall_mean = calculate_mean(nums)
+    even_mean = calculate_mean(even_list)
+    print(f"Even Numbers: {even_list}")
+    print(f"Overall Mean: {overall_mean:.2f}")
+    print(f"Even Numbers Mean: {even_mean:.2f}")
+
+data = [12, 7, 24, 19, 30, 5, 8]
+analyze_list(data)
+======================================================================================================================
+
+Question 10: Create a program with get_delivery_fee(distance) (free under 3 km, ₹30 for 3–7 km, ₹60 above 7 km), calculate_packaging(items_count) (₹15 per item), and place_order(food_total, distance, items_count) to print the final order receipt.
+
+def get_delivery_fee(distance):
+    if distance < 3:
+        return 0
+    elif distance <= 7:
+        return 30
+    else:
+        return 60
+
+def calculate_packaging(items_count):
+    return items_count * 15
+
+def place_order(food_total, distance, items_count):
+    delivery = get_delivery_fee(distance)
+    packaging = calculate_packaging(items_count)
+    total = food_total + delivery + packaging
+    print(f"Food Cost:      ₹{food_total:.2f}")
+    print(f"Delivery Fee:   ₹{delivery:.2f}")
+    print(f"Packaging Fee:  ₹{packaging:.2f}")
+    print(f"Total Payable:  ₹{total:.2f}")
+
+place_order(480, 5.5, 3)
