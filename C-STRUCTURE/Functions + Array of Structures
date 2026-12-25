@@ -1,0 +1,400 @@
+1. Create a Student structure (roll_no, name, marks). Input details for 3 students in main() and pass the array to a function void displayStudents(struct Student s[], int n) to print all records.
+
+#include <stdio.h>
+
+struct Student {
+    int roll_no;
+    char name[50];
+    float marks;
+};
+
+void displayStudents(struct Student s[], int n) {
+    printf("\n=== Student Records ===\n");
+    for (int i = 0; i < n; i++) {
+        printf("Roll No: %d | Name: %s | Marks: %.2f\n", s[i].roll_no, s[i].name, s[i].marks);
+    }
+}
+
+int main() {
+    struct Student st[3];
+    for (int i = 0; i < 3; i++) {
+        printf("\n--- Enter Student %d Details ---\n", i + 1);
+        printf("Enter Roll No: ");
+        scanf("%d", &st[i].roll_no);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", st[i].name);
+        printf("Enter Marks: ");
+        scanf("%f", &st[i].marks);
+    }
+
+    displayStudents(st, 3);
+    return 0;
+}
+==================================================================================================================
+
+2. Search an Employee by ID Create an Employee structure (emp_id, name, salary). Input 4 employees in main() and pass the array along with a search_id to void searchEmployee(struct Employee e[], int n, int search_id) to find and display the employee.
+
+#include <stdio.h>
+
+struct Employee {
+    int emp_id;
+    char name[50];
+    float salary;
+};
+
+void searchEmployee(struct Employee e[], int n, int search_id) {
+    int found = 0;
+    for (int i = 0; i < n; i++) {
+        if (e[i].emp_id == search_id) {
+            printf("\n=== Employee Found ===\n");
+            printf("ID: %d | Name: %s | Salary: %.2f\n", e[i].emp_id, e[i].name, e[i].salary);
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0) {
+        printf("\nEmployee not found!\n");
+    }
+}
+
+int main() {
+    struct Employee emp[4];
+    int id;
+
+    for (int i = 0; i < 4; i++) {
+        printf("\n--- Enter Employee %d Details ---\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &emp[i].emp_id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", emp[i].name);
+        printf("Enter Salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+
+    printf("\nEnter Employee ID to search: ");
+    scanf("%d", &id);
+
+    searchEmployee(emp, 4, id);
+    return 0;
+}
+==================================================================================================================
+
+3. Find the Cheapest Product Create a Product structure (prod_id, name, price). Input 4 products in main() and pass the array to void findCheapest(struct Product p[], int n) to display the product with the lowest price.
+
+#include <stdio.h>
+
+struct Product {
+    int prod_id;
+    char name[50];
+    float price;
+};
+
+void findCheapest(struct Product p[], int n) {
+    int min_idx = 0;
+    for (int i = 1; i < n; i++) {
+        if (p[i].price < p[min_idx].price) {
+            min_idx = i;
+        }
+    }
+    printf("\n=== Cheapest Product ===\n");
+    printf("ID: %d | Name: %s | Price: %.2f\n", p[min_idx].prod_id, p[min_idx].name, p[min_idx].price);
+}
+
+int main() {
+    struct Product prod[4];
+    for (int i = 0; i < 4; i++) {
+        printf("\n--- Enter Product %d Details ---\n", i + 1);
+        printf("Enter Product ID: ");
+        scanf("%d", &prod[i].prod_id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", prod[i].name);
+        printf("Enter Price: ");
+        scanf("%f", &prod[i].price);
+    }
+
+    findCheapest(prod, 4);
+    return 0;
+}
+==================================================================================================================
+
+4. Calculate Total Company Payroll Create a Worker structure (id, name, salary). Input 3 workers in main() and pass the array to void totalSalary(struct Worker w[], int n) to calculate and print the sum of all salaries.
+
+#include <stdio.h>
+
+struct Worker {
+    int id;
+    char name[50];
+    float salary;
+};
+
+void totalSalary(struct Worker w[], int n) {
+    float sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += w[i].salary;
+    }
+    printf("\nTotal Salary of All Workers: %.2f\n", sum);
+}
+
+int main() {
+    struct Worker w[3];
+    for (int i = 0; i < 3; i++) {
+        printf("\n--- Enter Worker %d Details ---\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &w[i].id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", w[i].name);
+        printf("Enter Salary: ");
+        scanf("%f", &w[i].salary);
+    }
+
+    totalSalary(w, 3);
+    return 0;
+}
+==================================================================================================================
+
+5. Count Passed Students (Marks >= 40) Create a Candidate structure (roll_no, name, marks). Input 5 candidates in main() and pass the array to void countPassed(struct Candidate c[], int n) to count and print how many students passed.
+
+#include <stdio.h>
+
+struct Candidate {
+    int roll_no;
+    char name[50];
+    float marks;
+};
+
+void countPassed(struct Candidate c[], int n) {
+    int count = 0;
+    for (int i = 0; i < n; i++) {
+        if (c[i].marks >= 40) {
+            count++;
+        }
+    }
+    printf("\nNumber of Passed Students: %d\n", count);
+}
+
+int main() {
+    struct Candidate c[5];
+    for (int i = 0; i < 5; i++) {
+        printf("\n--- Enter Candidate %d Details ---\n", i + 1);
+        printf("Enter Roll No: ");
+        scanf("%d", &c[i].roll_no);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", c[i].name);
+        printf("Enter Marks: ");
+        scanf("%f", &c[i].marks);
+    }
+
+    countPassed(c, 5);
+    return 0;
+}
+==================================================================================================================
+
+6. Filter Cars by Budget Create a Car structure (model, brand, price). Input 4 cars in main() and pass the array with a budget to void filterCars(struct Car c[], int n, float budget) to print cars within that price.
+
+#include <stdio.h>
+
+struct Car {
+    char model[40];
+    char brand[30];
+    float price;
+};
+
+void filterCars(struct Car c[], int n, float budget) {
+    int found = 0;
+    printf("\n=== Cars Within Budget (%.2f) ===\n", budget);
+    for (int i = 0; i < n; i++) {
+        if (c[i].price <= budget) {
+            printf("Brand: %s | Model: %s | Price: %.2f\n", c[i].brand, c[i].model, c[i].price);
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        printf("No cars available in this budget.\n");
+    }
+}
+
+int main() {
+    struct Car cars[4];
+    float max_budget;
+
+    for (int i = 0; i < 4; i++) {
+        printf("\n--- Enter Car %d Details ---\n", i + 1);
+        printf("Enter Brand: ");
+        scanf(" %[^\n]", cars[i].brand);
+        printf("Enter Model: ");
+        scanf(" %[^\n]", cars[i].model);
+        printf("Enter Price: ");
+        scanf("%f", &cars[i].price);
+    }
+
+    printf("\nEnter your maximum budget: ");
+    scanf("%f", &max_budget);
+
+    filterCars(cars, 4, max_budget);
+    return 0;
+}
+==================================================================================================================
+
+7. Give 10% Bonus to All Staff Create a Staff structure (id, name, salary). Input 3 staff members in main(), pass the array to void addBonus(struct Staff s[], int n) to increase everyone's salary by 10%, and print the updated salaries in main().
+
+#include <stdio.h>
+
+struct Staff {
+    int id;
+    char name[50];
+    float salary;
+};
+
+void addBonus(struct Staff s[], int n) {
+    for (int i = 0; i < n; i++) {
+        s[i].salary = s[i].salary + (s[i].salary * 0.10);
+    }
+}
+
+int main() {
+    struct Staff st[3];
+    for (int i = 0; i < 3; i++) {
+        printf("\n--- Enter Staff %d Details ---\n", i + 1);
+        printf("Enter ID: ");
+        scanf("%d", &st[i].id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", st[i].name);
+        printf("Enter Salary: ");
+        scanf("%f", &st[i].salary);
+    }
+
+    addBonus(st, 3);
+
+    printf("\n=== Updated Salaries (After 10%% Bonus) ===\n");
+    for (int i = 0; i < 3; i++) {
+        printf("ID: %d | Name: %s | New Salary: %.2f\n", st[i].id, st[i].name, st[i].salary);
+    }
+    return 0;
+}
+==================================================================================================================
+
+8. Low Stock Alert in Store Create an Item structure (code, name, quantity). Input 4 items in main() and pass the array to void checkStock(struct Item it[], int n) to print items where quantity < 5.
+
+#include <stdio.h>
+
+struct Item {
+    int code;
+    char name[40];
+    int quantity;
+};
+
+void checkStock(struct Item it[], int n) {
+    int low = 0;
+    printf("\n=== Low Stock Items (Qty < 5) ===\n");
+    for (int i = 0; i < n; i++) {
+        if (it[i].quantity < 5) {
+            printf("Code: %d | Name: %s | Qty: %d\n", it[i].code, it[i].name, it[i].quantity);
+            low = 1;
+        }
+    }
+    if (low == 0) {
+        printf("All items are well stocked.\n");
+    }
+}
+
+int main() {
+    struct Item items[4];
+    for (int i = 0; i < 4; i++) {
+        printf("\n--- Enter Item %d Details ---\n", i + 1);
+        printf("Enter Item Code: ");
+        scanf("%d", &items[i].code);
+        printf("Enter Item Name: ");
+        scanf(" %[^\n]", items[i].name);
+        printf("Enter Quantity: ");
+        scanf("%d", &items[i].quantity);
+    }
+
+    checkStock(items, 4);
+    return 0;
+}
+Use code with caution.
+
+9. Search Book by Title (Using strcmp)
+
+Create a Book structure (book_id, title, author). Input 3 books in main() and pass the array and a search_title to void searchBook(struct Book b[], int n, char title[]) to check if the book exists.
+c
+#include <stdio.h>
+#include <string.h>
+
+struct Book {
+    int book_id;
+    char title[50];
+    char author[40];
+};
+
+void searchBook(struct Book b[], int n, char title[]) {
+    int found = 0;
+    for (int i = 0; i < n; i++) {
+        if (strcmp(b[i].title, title) == 0) {
+            printf("\n=== Book Found ===\n");
+            printf("ID: %d | Title: %s | Author: %s\n", b[i].book_id, b[i].title, b[i].author);
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0) {
+        printf("\nBook not found!\n");
+    }
+}
+
+int main() {
+    struct Book books[3];
+    char search_title[50];
+
+    for (int i = 0; i < 3; i++) {
+        printf("\n--- Enter Book %d Details ---\n", i + 1);
+        printf("Enter Book ID: ");
+        scanf("%d", &books[i].book_id);
+        printf("Enter Title: ");
+        scanf(" %[^\n]", books[i].title);
+        printf("Enter Author: ");
+        scanf(" %[^\n]", books[i].author);
+    }
+
+    printf("\nEnter Book Title to search: ");
+    scanf(" %[^\n]", search_title);
+
+    searchBook(books, 3, search_title);
+    return 0;
+}
+==================================================================================================================
+
+10. Calculate Average Age of Patients Create a Patient structure (id, name, age). Input 4 patients in main() and pass the array to void averageAge(struct Patient p[], int n) to calculate and print the average age.
+
+#include <stdio.h>
+
+struct Patient {
+    int id;
+    char name[50];
+    int age;
+};
+
+void averageAge(struct Patient p[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += p[i].age;
+    }
+    float avg = (float)sum / n;
+    printf("\nAverage Age of Patients: %.2f years\n", avg);
+}
+
+int main() {
+    struct Patient pat[4];
+    for (int i = 0; i < 4; i++) {
+        printf("\n--- Enter Patient %d Details ---\n", i + 1);
+        printf("Enter Patient ID: ");
+        scanf("%d", &pat[i].id);
+        printf("Enter Name: ");
+        scanf(" %[^\n]", pat[i].name);
+        printf("Enter Age: ");
+        scanf("%d", &pat[i].age);
+    }
+
+    averageAge(pat, 4);
+    return 0;
+}
